@@ -109,6 +109,10 @@ describe("createLead", () => {
   });
 
   it("refuses to overwrite a corrupt leads file, and later writes still succeed", async () => {
+    await writeFile(leadsFile, '[{"contact": "secret@example.com"');
+    await expect(createLead(validArgs, { leadsFile })).rejects.toThrow(/^leads\.json is not valid JSON$/);
+    expect(await readFile(leadsFile, "utf8")).toBe('[{"contact": "secret@example.com"');
+
     await writeFile(leadsFile, "{ not json");
     await expect(createLead(validArgs, { leadsFile })).rejects.toThrow();
     expect(await readFile(leadsFile, "utf8")).toBe("{ not json");

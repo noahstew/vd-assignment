@@ -70,7 +70,13 @@ async function readJsonArray(file: string): Promise<unknown[]> {
     if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
     throw error;
   }
-  const parsed: unknown = JSON.parse(text);
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    // JSON.parse's message quotes the file text, which would put lead details in the server log.
+    throw new Error(`${path.basename(file)} is not valid JSON`);
+  }
   if (!Array.isArray(parsed)) throw new Error(`${path.basename(file)} is not a JSON array`);
   return parsed;
 }
