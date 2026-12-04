@@ -50,3 +50,31 @@ Design decisions and rejected alternatives, newest at the bottom.
 - Decision: The runner sets `LEADS_FILE=data/leads.eval.json` before loading the agent, deletes it before each case and after the run, and reads it after each case for the lead assertions. Results go to evals/results/<local YYYY-MM-DDTHH-mm>.json, with a -2, -3 suffix rather than overwriting. The runner exits 0 when cases fail and 1 only if the run itself crashes.
 - Rejected: Sharing data/leads.json; asserting on create_lead's return value only.
 - Why: Eval runs must not pollute demo leads, and checking the written file proves the lead really landed with status pending_review. Failing cases are the expected output of an eval, not a runner error.
+
+## D8: Null tool arguments are treated as omitted
+- Date: 2026-12-03
+- Feature: F3
+- Decision: The dispatcher (server/tools/index.ts) drops top-level `null` values from tool arguments before the tool's zod schema validates them. Everything else D4 rejects (unknown fields, string numbers) is still rejected. The eval transcript keeps the arguments exactly as the model sent them.
+- Rejected: Rejecting nulls (D4 as written); adding `.nullable()` to every optional field in each tool schema.
+- Why: Models often send `null` for optional arguments they don't use, and for these tools null never means anything other than "not given". Doing it once in the dispatcher keeps each tool schema simple and avoids a wasted correction round trip.
+
+## D9: The agent loop takes the model call as a function and caps individual tool calls
+- Date: 2026-12-03
+- Feature: F3
+- Decision: `createAgent` receives `complete(params)` instead of an OpenAI client, so unit tests script the model's responses. Each tool call counts toward the limit of 6 per user turn, including every call in a parallel batch. When a 7th is requested, the loop stops and returns a fixed fallback reply. History sent to the model is the last 20 messages, trimmed to start at a user message. Every model call, tool call and turn end is logged as one JSON line with latency and token counts.
+- Rejected: Counting model rounds instead of tool calls; one extra model call without tools to force a final answer; mocking the openai module.
+- Why: Counting calls bounds both cost and tool side effects (from F6 on, create_lead writes a file), even when the model batches calls. A fixed fallback is predictable and contains no model-written numbers. Injecting the call keeps the loop pure and testable without the network.
+
+## D10: The prompt forbids unconfirmed follow-up promises and banned words in negations
+- Date: 2026-12-03
+- Feature: F3
+- Decision: Two prompt fixes after eval 2026-12-03T20-26. (1) Case 9: with no create_lead tool, the model told the customer "a salesperson will be in touch". The prompt now says never to claim details were recorded or that someone will call unless a tool confirmed it, and to suggest visiting or calling the dealership instead. Fixed in 2026-12-03T20-30 and 20-41. (2) Case 5: the model wrote "I can't guarantee a price". The prompt now bans the words even in a negation, but the model still does this in 20-30 and 20-41.
+- Rejected: Post-filtering replies in code to strip banned words; loosening the banned-phrase rule to allow negations (D6 was decided with the human).
+- Why: A false promise of contact is a commitment the dealership can't keep, which is worse than any wording issue. The "guarantee" problem stays open as a known issue to tackle in F4, when case 5 can pass otherwise.
+
+## D11: Keep the free reasoning model for now despite its latency
+- Date: 2026-12-03
+- Feature: F3
+- Decision: Keep `TOGETHER_MODEL=Prism-ML/Ternary-Bonsai-27B` with a 60 s client timeout and one retry. Its latency varied a lot between runs: a median of 7-15 s per model call, a slowest call of 95 s, and one eval case that timed out. Decided with the human: no paid model for now, retarget later.
+- Rejected: Switching to a faster paid tool-calling model now; raising the timeout to 120 s.
+- Why: Cost. It calls tools correctly, and the agent and evals are model-agnostic (the model is an env var), so retargeting later costs only an env change and an eval rerun. Latency must be revisited before F8, because a 30-120 s chat reply is not usable.
