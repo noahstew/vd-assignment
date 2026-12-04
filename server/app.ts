@@ -31,6 +31,16 @@ type ErrorCode = "invalid_request" | "forbidden_origin" | "session_expired" | "s
 /** Every error response is a fixed, server-written message: never tool output or a stack trace. */
 const sendError = (res: Response, status: number, code: ErrorCode, error: string) => res.status(status).json({ error, code });
 
+/**
+ * Error name and HTTP status only. Provider error messages can echo request details
+ * (e.g. part of a rejected API key), and CLAUDE.md forbids logging the key.
+ */
+function describeError(error: unknown): { error: string; status?: number } {
+  const name = error instanceof Error ? error.name : "unknown";
+  const status = typeof error === "object" && error !== null && "status" in error && typeof error.status === "number" ? error.status : undefined;
+  return status === undefined ? { error: name } : { error: name, status };
+}
+
 function corsFor(clientOrigin: string): RequestHandler {
   return (req, res, next) => {
     const origin = req.headers.origin;
@@ -94,7 +104,7 @@ export function createApp(options: AppOptions) {
         log({ event: "chat_turn", status: 200, latencyMs: Math.round(performance.now() - started) });
         return res.json({ sessionId: session.id, reply });
       } catch (error) {
-        log({ event: "chat_error", error: error instanceof Error ? `${error.name}: ${error.message}` : "unknown", latencyMs: Math.round(performance.now() - started) });
+        log({ event: "chat_error", ...describeError(error), latencyMs: Math.round(performance.now() - started) });
         return sendError(res, 502, "agent_failed", "Sorry, something went wrong on our side. Please try again.");
       } finally {
         session.busy = false;

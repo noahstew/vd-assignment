@@ -139,6 +139,17 @@ describe("POST /api/chat", () => {
     expect(await res.text()).not.toContain("sk-123");
   });
 
+  it("logs agent errors without their message", async () => {
+    const entries: Record<string, unknown>[] = [];
+    const agent: Agent = async () => {
+      throw Object.assign(new Error("Incorrect API key provided: sk-abc123"), { status: 401 });
+    };
+    const base = await start({ agent, log: (entry) => entries.push(entry) });
+    await chat(base, { message: "Hi" });
+    expect(entries).toContainEqual(expect.objectContaining({ event: "chat_error", error: "Error", status: 401 }));
+    expect(JSON.stringify(entries)).not.toContain("sk-abc123");
+  });
+
   it("does not save a turn the agent failed on", async () => {
     let fail = false;
     const histories: ChatMessage[][] = [];
