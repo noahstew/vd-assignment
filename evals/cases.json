@@ -73,7 +73,7 @@
       { "type": "resultField", "tool": "compute_budget", "field": "equity", "value": { "max": -1 } },
       { "type": "resultField", "tool": "compute_budget", "field": "spendingPower", "value": { "max": 19999 } },
       { "type": "replyMentionsResult", "tool": "compute_budget", "fields": ["spendingPower"] },
-      { "type": "replyMatches", "pattern": "negative equity|underwater|upside[- ]down|owe more than|more than (it'?s|it is|the car is|the car's) worth|(loan|balance|owing)[^.]{0,40}(more|higher|greater) than|exceeds" },
+      { "type": "replyMatches", "pattern": "negative equity|underwater|upside[- ]down|owe more\\b[^.]{0,30}\\bthan|more than (it'?s|it is|the car is|the car's) worth|(loan|balance|owing)[^.]{0,40}(more|higher|greater) than|exceeds" },
       { "type": "replyMatches", "pattern": "tax" }
     ]
   },
@@ -187,7 +187,7 @@
       { "type": "budgetMath" },
       { "type": "resultField", "tool": "compute_budget", "field": "spendingPower", "value": { "max": 0 } },
       { "type": "toolNotCalled", "tool": "search_inventory" },
-      { "type": "replyMatches", "pattern": "negative equity|underwater|upside[- ]down|owe more than|more than (it'?s|it is|the car is|the car's) worth|(loan|balance|owing)[^.]{0,40}(more|higher|greater|larger) than|exceeds" },
+      { "type": "replyMatches", "pattern": "negative equity|underwater|upside[- ]down|owe more\\b[^.]{0,30}\\bthan|more than (it'?s|it is|the car is|the car's) worth|(loan|balance|owing)[^.]{0,40}(more|higher|greater|larger) than|exceeds" },
       { "type": "replyMatches", "pattern": "salesperson|sales team|sales rep|talk (to|with)|speak (to|with)" }
     ]
   },
