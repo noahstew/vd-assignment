@@ -4,6 +4,8 @@ A chat assistant for a car dealership. It estimates what a shopper's current car
 
 **The model decides what to do. Code does all the math. A human approves anything binding.** All cars, prices and trade-in history are synthetic.
 
+The site has three pages: **About** (`/`, the case study), **Demo** (`/demo`, the chat) and **Workflow** (`/workflow`, how it was built, generated from the repo).
+
 - Design decisions: [docs/decisions.md](docs/decisions.md)
 - Build log: [docs/build-log.md](docs/build-log.md)
 
@@ -17,7 +19,7 @@ cp .env.example .env      # then set TOGETHER_API_KEY and TOGETHER_MODEL
 npm run dev               # API on :3000, client on :5173 (Vite proxies /api)
 ```
 
-Other commands: `npm test` (unit tests), `npm run eval` (agent evals against the live model), `npm run build && npm start` (production build, API only).
+Other commands: `npm test` (unit tests), `npm run eval` (agent evals against the live model), `npm run build && npm start` (production build, API only), `npm run workflow` (regenerate `client/src/workflow.json` for the Workflow page; commit it before each deploy, since the host clones without full history).
 
 ## Deploy
 

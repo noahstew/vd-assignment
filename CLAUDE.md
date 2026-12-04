@@ -62,7 +62,11 @@ server/
   index.ts             # Express app: /api/chat, /api/health
 client/                # Vite + React app
   src/
-    App.tsx            # chat UI
+    App.tsx            # site shell: navbar, routes, server status
+    About.tsx          # case study page (/)
+    Demo.tsx           # chat UI (/demo)
+    Workflow.tsx       # build history page (/workflow), reads workflow.json
+    router.ts          # pathname router (no routing library)
     api.ts             # fetch wrapper for /api/chat
   vite.config.ts       # dev proxy: /api -> Express
 evals/
@@ -76,6 +80,7 @@ docs/
   ai-log.md            # log of AI prompts/outputs used during the build (human-maintained)
 scripts/
   build-workflow.ts    # builds client/src/workflow.json from git log + decisions + eval results
+  workflowData.ts      # pure parsers used by build-workflow.ts
 ```
 
 ## Agent behaviour rules (`server/prompt.ts`)
