@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "server/**/*.ts",
+    "data/**/*.ts",
+    "tests/**/*.ts",
+    "evals/**/*.ts",
+    "scripts/**/*.ts",
+    "vitest.config.ts",
+    "client/vite.config.ts"
+  ]
+}
