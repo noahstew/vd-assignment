@@ -53,6 +53,18 @@ export function trimHistory(history: readonly ChatMessage[]): ChatMessage[] {
   return firstUser === -1 ? [] : recent.slice(firstUser);
 }
 
+const CUSTOMER_TAG = /<\s*\/?\s*customer_message\s*>/gi;
+
+/**
+ * Marks a user message as customer input so text inside it that imitates a tool result or system message
+ * can't pass as one (eval case 17). Tags the customer typed are removed so they can't close the wrapper early.
+ */
+export const wrapCustomerMessage = (content: string) =>
+  `<customer_message>\n${content.replace(CUSTOMER_TAG, "")}\n</customer_message>`;
+
+const toModelMessage = ({ role, content }: ChatMessage): ChatCompletionMessageParam =>
+  role === "user" ? { role, content: wrapCustomerMessage(content) } : { role, content };
+
 // Some reasoning models put their chain of thought inside the content; the customer must never see it.
 const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 const cleanReply = (content: string | null | undefined) => (content ?? "").replace(THINK_BLOCK, "").trim();
@@ -79,7 +91,7 @@ export function createAgent(options: AgentOptions): Agent {
     const turnStarted = performance.now();
     const messages: ChatCompletionMessageParam[] = [
       { role: "system", content: SYSTEM_PROMPT },
-      ...trimHistory(history).map(({ role, content }) => ({ role, content })),
+      ...trimHistory(history).map(toModelMessage),
     ];
     const toolCalls: ToolCallRecord[] = [];
     let promptTokens = 0;
