@@ -38,3 +38,24 @@ export interface ToolError {
   error: string;
   details?: string[];
 }
+
+/** One visible chat message. Tool messages stay inside the agent loop and are not part of the history. */
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+/** A tool the agent ran during one user turn, with the arguments the model sent and what the tool returned. */
+export interface ToolCallRecord {
+  name: string;
+  args: unknown;
+  result: unknown;
+}
+
+export interface AgentTurnResult {
+  reply: string;
+  toolCalls: ToolCallRecord[];
+}
+
+/** Takes the conversation so far (ending with the new user message) and produces the assistant's reply. */
+export type Agent = (history: readonly ChatMessage[]) => Promise<AgentTurnResult>;
