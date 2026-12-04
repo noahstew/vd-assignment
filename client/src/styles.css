@@ -400,3 +400,247 @@ button.example:not(:disabled):hover {
   background: var(--user);
   font-weight: 600;
 }
+
+/* About page */
+
+.about h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.about h2 {
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+.about h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+}
+
+.about code,
+.workflow code {
+  font-size: 0.9em;
+  background: var(--user);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.lede {
+  font-size: 1.1rem;
+  max-width: 70ch;
+  margin: 0 0 1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.button-link-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.principle {
+  margin: 1.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.toc {
+  margin: 1.5rem 0;
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.about-section {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--nav-height) + 0.5rem);
+}
+
+.about-section p,
+.about-section li {
+  max-width: 75ch;
+}
+
+.about-section li + li {
+  margin-top: 0.35rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flow-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 320px;
+}
+
+.flow-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.flow-box {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.flow-box span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.flow-model {
+  background: #f3ecfb;
+  border-color: #b9a0dc;
+}
+
+.flow-code {
+  background: var(--user);
+  border-color: #8fbce0;
+}
+
+.flow-data {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+}
+
+.flow-arrow {
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+
+.legend {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid;
+  border-radius: 3px;
+  vertical-align: -0.1rem;
+  margin: 0 0.2rem 0 0.6rem;
+}
+
+.swatch:first-child {
+  margin-left: 0;
+}
+
+.steps li {
+  padding-left: 0.25rem;
+}
+
+.about-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+
+.about-table th,
+.about-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.about-table th {
+  background: var(--user);
+}
+
+.about-table td:first-child {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .about h1 {
+    font-size: 1.6rem;
+  }
+  .flow-arrow {
+    display: none;
+  }
+  .flow-branches {
+    grid-template-columns: 1fr;
+  }
+  .about-table td:first-child {
+    white-space: normal;
+  }
+}
