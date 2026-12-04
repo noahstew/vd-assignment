@@ -57,5 +57,26 @@ export interface AgentTurnResult {
   toolCalls: ToolCallRecord[];
 }
 
+/** One structured step-log line from the agent loop. Printed as JSON so it can be grepped or parsed. */
+export type AgentLogEntry =
+  | {
+      event: "model_call";
+      round: number;
+      finishReason: string;
+      toolCalls: number;
+      promptTokens?: number;
+      completionTokens?: number;
+      latencyMs: number;
+    }
+  | { event: "tool_call"; tool: string; args: unknown; result: string; latencyMs: number }
+  | {
+      event: "turn_end";
+      outcome: "reply" | "tool_limit" | "empty_reply";
+      toolCalls: number;
+      promptTokens: number;
+      completionTokens: number;
+      latencyMs: number;
+    };
+
 /** Takes the conversation so far (ending with the new user message) and produces the assistant's reply. */
 export type Agent = (history: readonly ChatMessage[]) => Promise<AgentTurnResult>;

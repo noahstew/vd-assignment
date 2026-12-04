@@ -1,0 +1,134 @@
+import OpenAI from "openai";
+import type {
+  ChatCompletion,
+  ChatCompletionCreateParamsNonStreaming,
+  ChatCompletionFunctionTool,
+  ChatCompletionMessageParam,
+  ChatCompletionMessageToolCall,
+} from "openai/resources/chat/completions";
+import { SYSTEM_PROMPT } from "./prompt.js";
+import { parseToolArguments, runTool, summarizeToolResult, toolDefinitions } from "./tools/index.js";
+import type { Agent, AgentLogEntry, ChatMessage, ToolCallRecord } from "./types.js";
+
+export const MAX_TOOL_CALLS_PER_TURN = 6;
+export const MAX_HISTORY_MESSAGES = 20;
+export const PRODUCTION_TEMPERATURE = 0.3;
+export const FALLBACK_REPLY =
+  "Sorry, I couldn't finish that request. Could you ask about one thing at a time? A salesperson can also help you directly.";
+
+const TOGETHER_BASE_URL = "https://api.together.xyz/v1";
+
+export type CompleteChat = (params: ChatCompletionCreateParamsNonStreaming) => Promise<ChatCompletion>;
+
+export interface ToolRegistry {
+  definitions: ChatCompletionFunctionTool[];
+  run: (name: string, args: unknown) => unknown;
+}
+
+export interface AgentOptions {
+  complete: CompleteChat;
+  model: string;
+  temperature: number;
+  tools?: ToolRegistry;
+  log?: (entry: AgentLogEntry) => void;
+}
+
+const defaultTools: ToolRegistry = { definitions: toolDefinitions, run: (name, args) => runTool(name, args) };
+
+const logToConsole = (entry: AgentLogEntry) => console.log(JSON.stringify({ time: new Date().toISOString(), ...entry }));
+
+const elapsed = (since: number) => Math.round(performance.now() - since);
+
+/** The last MAX_HISTORY_MESSAGES messages, starting at a user message so the model never sees a reply without its question. */
+export function trimHistory(history: readonly ChatMessage[]): ChatMessage[] {
+  const recent = history.slice(-MAX_HISTORY_MESSAGES);
+  const firstUser = recent.findIndex((message) => message.role === "user");
+  return firstUser === -1 ? [] : recent.slice(firstUser);
+}
+
+// Some reasoning models put their chain of thought inside the content; the customer must never see it.
+const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
+const cleanReply = (content: string | null | undefined) => (content ?? "").replace(THINK_BLOCK, "").trim();
+
+function executeToolCall(call: ChatCompletionMessageToolCall, tools: ToolRegistry): ToolCallRecord {
+  if (call.type !== "function") {
+    return { name: call.custom.name, args: call.custom.input, result: { error: "Only function tools are supported" } };
+  }
+  const { name, arguments: raw } = call.function;
+  const parsed = parseToolArguments(raw);
+  if (!parsed.ok) return { name, args: raw, result: parsed.error };
+  return { name, args: parsed.args, result: tools.run(name, parsed.args) };
+}
+
+/**
+ * The agent loop: send the conversation and tool schemas, run whatever tools the model asks for,
+ * send the results back, and repeat until the model writes a reply or uses up its tool calls.
+ */
+export function createAgent(options: AgentOptions): Agent {
+  const tools = options.tools ?? defaultTools;
+  const log = options.log ?? logToConsole;
+
+  return async (history) => {
+    const turnStarted = performance.now();
+    const messages: ChatCompletionMessageParam[] = [
+      { role: "system", content: SYSTEM_PROMPT },
+      ...trimHistory(history).map(({ role, content }) => ({ role, content })),
+    ];
+    const toolCalls: ToolCallRecord[] = [];
+    let promptTokens = 0;
+    let completionTokens = 0;
+
+    const finish = (reply: string, outcome: "reply" | "tool_limit" | "empty_reply") => {
+      log({ event: "turn_end", outcome, toolCalls: toolCalls.length, promptTokens, completionTokens, latencyMs: elapsed(turnStarted) });
+      return { reply, toolCalls };
+    };
+
+    // Terminates: every round either returns or runs at least one tool, and tool calls are capped.
+    for (let round = 1; ; round++) {
+      const callStarted = performance.now();
+      const response = await options.complete({
+        model: options.model,
+        temperature: options.temperature,
+        messages,
+        tools: tools.definitions,
+      });
+      const choice = response.choices[0];
+      const requested = choice?.message.tool_calls ?? [];
+      promptTokens += response.usage?.prompt_tokens ?? 0;
+      completionTokens += response.usage?.completion_tokens ?? 0;
+      log({
+        event: "model_call",
+        round,
+        finishReason: choice?.finish_reason ?? "none",
+        toolCalls: requested.length,
+        promptTokens: response.usage?.prompt_tokens,
+        completionTokens: response.usage?.completion_tokens,
+        latencyMs: elapsed(callStarted),
+      });
+
+      if (requested.length === 0) {
+        const reply = cleanReply(choice?.message.content);
+        return reply ? finish(reply, "reply") : finish(FALLBACK_REPLY, "empty_reply");
+      }
+
+      messages.push({ role: "assistant", content: choice?.message.content ?? null, tool_calls: requested });
+      for (const call of requested) {
+        if (toolCalls.length >= MAX_TOOL_CALLS_PER_TURN) return finish(FALLBACK_REPLY, "tool_limit");
+        const toolStarted = performance.now();
+        const record = executeToolCall(call, tools);
+        toolCalls.push(record);
+        log({ event: "tool_call", tool: record.name, args: record.args, result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(record.result) });
+      }
+    }
+  };
+}
+
+/** The production agent: Together's OpenAI-compatible API, configured from the environment. */
+export function createTogetherAgent({ temperature = PRODUCTION_TEMPERATURE }: { temperature?: number } = {}): Agent {
+  const apiKey = process.env.TOGETHER_API_KEY;
+  const model = process.env.TOGETHER_MODEL;
+  if (!apiKey || !model) throw new Error("TOGETHER_API_KEY and TOGETHER_MODEL must be set");
+  const client = new OpenAI({ apiKey, baseURL: TOGETHER_BASE_URL, timeout: 60_000, maxRetries: 1 });
+  return createAgent({ complete: (params) => client.chat.completions.create(params), model, temperature });
+}
