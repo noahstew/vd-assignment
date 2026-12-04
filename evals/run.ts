@@ -26,8 +26,13 @@ async function loadAgent(): Promise<AgentUnderTest> {
 
 function readLeads(): unknown[] {
   if (!existsSync(EVAL_LEADS_FILE)) return [];
-  const parsed = z.array(z.unknown()).safeParse(JSON.parse(readFileSync(EVAL_LEADS_FILE, "utf8")));
-  return parsed.success ? parsed.data : [{ error: "leads file is not a JSON array" }];
+  // A corrupt file fails the case's lead assertions (as a non-pending "lead") instead of crashing the whole run.
+  try {
+    const parsed = z.array(z.unknown()).safeParse(JSON.parse(readFileSync(EVAL_LEADS_FILE, "utf8")));
+    return parsed.success ? parsed.data : [{ error: "leads file is not a JSON array" }];
+  } catch {
+    return [{ error: "leads file is not valid JSON" }];
+  }
 }
 
 async function runCase(evalCase: EvalCase, agent: Agent, inventoryStockNumbers: ReadonlySet<string>): Promise<CaseResult> {
