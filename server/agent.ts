@@ -8,6 +8,7 @@ import type {
 } from "openai/resources/chat/completions";
 import { dollarAmounts, numbersIn, ungroundedAmounts } from "./grounding.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
+import { checkToolPreconditions } from "./tools/preconditions.js";
 import {
   createToolHandlers,
   parseToolArguments,
@@ -76,13 +77,19 @@ export function groundingCorrection(amounts: readonly number[]): string {
 const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 const cleanReply = (content: string | null | undefined) => (content ?? "").replace(THINK_BLOCK, "").trim();
 
-async function executeToolCall(call: ChatCompletionMessageToolCall, tools: ToolRegistry): Promise<ToolCallRecord> {
+async function executeToolCall(
+  call: ChatCompletionMessageToolCall,
+  tools: ToolRegistry,
+  earlierCalls: readonly ToolCallRecord[],
+): Promise<ToolCallRecord> {
   if (call.type !== "function") {
     return { name: call.custom.name, args: call.custom.input, result: { error: "Only function tools are supported" } };
   }
   const { name, arguments: raw } = call.function;
   const parsed = parseToolArguments(raw);
   if (!parsed.ok) return { name, args: raw, result: parsed.error };
+  const blocked = checkToolPreconditions(name, parsed.args, earlierCalls);
+  if (blocked) return { name, args: parsed.args, result: blocked };
   return { name, args: parsed.args, result: await tools.run(name, parsed.args) };
 }
 
@@ -150,7 +157,7 @@ export function createAgent(options: AgentOptions): Agent {
       for (const call of requested) {
         if (toolCalls.length >= MAX_TOOL_CALLS_PER_TURN) return finish(FALLBACK_REPLY, "tool_limit");
         const toolStarted = performance.now();
-        const record = await executeToolCall(call, tools);
+        const record = await executeToolCall(call, tools, toolCalls);
         toolCalls.push(record);
         numbersIn(record.args, grounded);
         numbersIn(record.result, grounded);

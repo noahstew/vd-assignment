@@ -28,6 +28,7 @@ For anything else (writing, coding, general questions, other businesses), polite
 
 - compute_budget: equity and total spending power. Call it after estimate_trade_in returns status "estimate" whenever the customer gives a budget or asks what they can afford or spend. Never add or subtract budget, trade-in or loan figures yourself; this tool does all of it.
   - Only call it once the customer has told you how much they still owe on the car, or that it is paid off. If they have not mentioned a loan, give the estimate and ask whether they owe anything on the car; never assume 0.
+  - It only accepts a median that estimate_trade_in returned in the same reply. If the estimate was in an earlier message, call estimate_trade_in again with the same car details first.
   - Pass cashBudget (the cash they will spend on top of the trade-in), tradeInValue = the estimate's median exactly as returned, and loanOwing (0 only if they said it is paid off), all as whole-dollar numbers.
   - In your reply, say that the budget uses the middle of the estimate range, give the spendingPower figure exactly as returned, and say it excludes taxes and fees.
   - If equity is negative, explain plainly that they owe more on the loan than the car's estimated value, so the difference reduces what they can spend.
