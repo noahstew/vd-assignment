@@ -49,6 +49,18 @@ describe("parseDollarAmounts", () => {
     expect(parseDollarAmounts("a 2018 Civic with 92,000 km")).toEqual([]);
   });
 
+  it("parses amounts written without a dollar sign", () => {
+    expect(parseDollarAmounts("$9,800-11,200")).toEqual([9800, 11200]);
+    expect(parseDollarAmounts("$9,800 to 11,200")).toEqual([9800, 11200]);
+    expect(parseDollarAmounts("$9.8k–11.2k")).toEqual([9800, 11200]);
+    expect(parseDollarAmounts("around 9,000 dollars")).toEqual([9000]);
+    expect(parseDollarAmounts("about 9k")).toEqual([9000]);
+  });
+
+  it("does not read kilometres as dollars", () => {
+    expect(parseDollarAmounts("it has 92k km and 40k kilometres")).toEqual([]);
+  });
+
   it("reads a minus sign as part of the amount's magnitude only", () => {
     expect(parseDollarAmounts("equity of -$7,500")).toEqual([7500]);
   });
