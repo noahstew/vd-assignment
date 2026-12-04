@@ -14,7 +14,7 @@ Each session: read the overview table, then **only the section for the current f
 | F6  | `create_lead`                                     | F5         |
 | F7  | Eval hardening                                    | F6         |
 | F8  | Express API, React chat UI, deploy                | F7         |
-| F9  | `/workflow` page (optional)                       | F8         |
+| F9  | Site pages: About, Demo, Workflow                 | F8         |
 
 If time runs out, stop after the last completed feature and list the rest as next steps in the case study.
 
@@ -301,11 +301,36 @@ Target: Render, as two services defined in one `render.yaml` blueprint.
 
 ---
 
-## F9: `/workflow` page (optional)
+## F9: Site pages: About, Demo, Workflow
 
-**Goal:** let reviewers see how the project was built and check the process for themselves.
+**Goal:** turn the chat app into a small case-study site. Reviewers can read what the project is and how it works, try the agent, and check how it was built.
 
-### Data
+### Navigation
+
+- A navbar on every page with three tabs: **About** (`/`), **Demo** (`/demo`) and **Workflow** (`/workflow`). The current tab is marked (`aria-current="page"`).
+- No routing library: a small router over `window.location.pathname` with `history.pushState` and `popstate`, so links, back/forward and direct loads all work. Unknown paths show a short "not found" message with a link home. The static host already rewrites `/*` to `index.html`.
+- The server status check starts on every page, so reading About wakes the free-tier API before the visitor opens Demo. The chat stays mounted while the visitor is on another tab, so switching tabs doesn't lose the conversation.
+
+### About (`/`)
+
+- **What this is:** a case study for "Part A: how I am currently using AI tools for building software". Built with Claude Code, with a link to the GitHub repo. A short section on the human's role (specs and rules, decisions, review gates, deploy checks) and Claude Code's role (implementation, tests, evals, logs).
+- **System overview:** browser → static React site → Express API → agent loop ↔ Together model, with tools reading JSON data. Core principle: the model decides, code does the math, a human approves anything binding.
+- **How the agent works:** the four tools, the order it uses them, the guardrails (reply check, tool preconditions, wrapped customer messages) and the evals.
+- **Model:** which model, how it was chosen (free, supports tool calling, verified with a live call) and the latency trade-off (D11). Changing the model only means changing an env var and rerunning the evals.
+- **Mock data:** the seeded generator, dataset sizes, deliberately rare models, placeholder valuation multipliers, leads written to JSON, and one leads file per eval case.
+- **Security:** key server-side only, input and rate limits, zod validation, CORS, no tool output over HTTP, prompt-injection handling, personal details kept out of logs.
+- **Deployment:** Render static site plus web service, cold starts and the status banner, ephemeral disk and in-memory sessions.
+- **Next steps:** scheduling in-person appraisals, routing leads to salespeople (CRM, notifications), a staff dashboard with authentication, real market data, Postgres, a faster model, financing and taxes.
+
+### Demo (`/demo`)
+
+The F8 chat UI, unchanged in behaviour.
+
+### Workflow (`/workflow`): data
+
+`scripts/build-workflow.ts` (`npm run workflow`) reads:
+
+- `docs/features.md` (overview table: feature IDs and names, so features without a build log entry still appear)
 
 `scripts/build-workflow.ts` (`npm run workflow`) reads:
 
@@ -316,16 +341,20 @@ Target: Render, as two services defined in one `render.yaml` blueprint.
 
 and writes `client/src/workflow.json`. Generate it locally and **commit** it, because the host may clone with shallow or no git history. Rerun before each deploy.
 
-### Page
+Parsing lives in pure functions with unit tests; the script only does file and git I/O. Eval runs are assigned to the feature being built when they ran (the first feature whose `Fx-done` tag is at or after the run).
 
-- One section per feature (F1, F2, …) in build order, showing its build log entry: what was built, review findings, eval change and known issues.
-- Inside each feature, its commits grouped by type (tests, implementation, fixes, eval, docs), each linking to the commit on GitHub (repo URL from a `REPO_URL` setting in the script).
+### Workflow (`/workflow`): page
+
+- An **accordion** with one item per feature (F1–F9) in build order. The collapsed header shows the ID, name, status, commit count and eval score. The expanded item shows the build log entry: what was built, tests, evals, review findings, known issues and handoff.
+- Inside each feature, its commits grouped by type (tests, implementation, fixes, eval, docs, other), each linking to the commit on GitHub (repo URL from a `REPO_URL` setting in the script).
 - A small line chart of eval score across runs, with feature boundaries marked (plain SVG; no charting library).
 - Clicking a decision shows its full entry; clicking an eval run shows which cases passed or failed.
-- A link to the GitHub repo, and a link to `/workflow` from the chat page header.
+- A link to the GitHub repo.
 
 ### Done when
 
-- [ ] `npm run workflow` produces `workflow.json` from real history
-- [ ] Page renders all completed features, commits, decisions and the eval chart
-- [ ] Deployed
+- [ ] Navbar with About, Demo and Workflow; direct loads, links and back/forward work; the chat survives switching tabs
+- [ ] About covers every topic listed above
+- [ ] `npm run workflow` produces `workflow.json` from real history; parsers are unit-tested
+- [ ] Workflow renders all nine features as an accordion with their commits, decisions, eval runs and the eval chart
+- [ ] Deployed, with all three routes verified live
