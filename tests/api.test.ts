@@ -31,6 +31,15 @@ async function start(overrides: Partial<AppOptions> = {}) {
   return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 }
 
+interface ApiBody {
+  sessionId?: string;
+  reply?: string;
+  error?: string;
+  code?: string;
+}
+
+const read = async (res: Response) => (await res.json()) as ApiBody;
+
 function chat(base: string, body: unknown, headers: Record<string, string> = {}) {
   return fetch(`${base}/api/chat`, {
     method: "POST",
@@ -45,7 +54,7 @@ describe("GET /api/health", () => {
     const base = await start({ agent });
     const res = await fetch(`${base}/api/health`);
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true });
+    expect(await read(res)).toEqual({ ok: true });
     expect(agent).not.toHaveBeenCalled();
   });
 });
@@ -55,7 +64,7 @@ describe("POST /api/chat", () => {
     const base = await start();
     const res = await chat(base, { message: "Hi" });
     expect(res.status).toBe(200);
-    const body = await res.json();
+    const body = await read(res);
     expect(Object.keys(body).sort()).toEqual(["reply", "sessionId"]);
     expect(body.reply).toBe("reply 1");
     expect(JSON.stringify(body)).not.toContain("secret@example.com");
@@ -64,7 +73,7 @@ describe("POST /api/chat", () => {
   it("keeps the history on the server and sends it to the agent", async () => {
     const { agent, histories } = recordingAgent();
     const base = await start({ agent });
-    const first = await (await chat(base, { message: "Hi" })).json();
+    const first = await read(await chat(base, { message: "Hi" }));
     await chat(base, { sessionId: first.sessionId, message: "Second" });
     expect(histories[1]).toEqual([
       { role: "user", content: "Hi" },
@@ -83,7 +92,7 @@ describe("POST /api/chat", () => {
     const base = await start();
     const res = await chat(base, { sessionId: "00000000-0000-4000-8000-000000000000", message: "Hi" });
     expect(res.status).toBe(410);
-    expect((await res.json()).code).toBe("session_expired");
+    expect((await read(res)).code).toBe("session_expired");
   });
 
   it.each([
@@ -97,7 +106,7 @@ describe("POST /api/chat", () => {
     const base = await start({ agent });
     const res = await chat(base, body);
     expect(res.status).toBe(400);
-    expect(typeof (await res.json()).error).toBe("string");
+    expect(typeof (await read(res)).error).toBe("string");
     expect(agent).not.toHaveBeenCalled();
   });
 
@@ -139,7 +148,7 @@ describe("POST /api/chat", () => {
       return { reply: "ok", toolCalls: [] };
     };
     const base = await start({ agent });
-    const { sessionId } = await (await chat(base, { message: "First" })).json();
+    const { sessionId } = await read(await chat(base, { message: "First" }));
     fail = true;
     await chat(base, { sessionId, message: "Lost" });
     fail = false;
@@ -149,11 +158,11 @@ describe("POST /api/chat", () => {
 
   it("limits the number of user turns per session", async () => {
     const base = await start({ maxUserTurns: 2 });
-    const { sessionId } = await (await chat(base, { message: "1" })).json();
+    const { sessionId } = await read(await chat(base, { message: "1" }));
     expect((await chat(base, { sessionId, message: "2" })).status).toBe(200);
     const res = await chat(base, { sessionId, message: "3" });
     expect(res.status).toBe(429);
-    expect((await res.json()).code).toBe("turn_limit");
+    expect((await read(res)).code).toBe("turn_limit");
   });
 
   it("refuses a second message while the first is still running", async () => {
@@ -163,7 +172,7 @@ describe("POST /api/chat", () => {
         ? Promise.resolve({ reply: "first", toolCalls: [] })
         : new Promise((resolve) => (release = () => resolve({ reply: "slow", toolCalls: [] })));
     const base = await start({ agent });
-    const { sessionId } = await (await chat(base, { message: "1" })).json();
+    const { sessionId } = await read(await chat(base, { message: "1" }));
     const slow = chat(base, { sessionId, message: "2" });
     await new Promise((resolve) => setTimeout(resolve, 50));
     const res = await chat(base, { sessionId, message: "3" });
@@ -178,7 +187,7 @@ describe("POST /api/chat", () => {
     expect((await chat(base, { message: "2" })).status).toBe(200);
     const res = await chat(base, { message: "3" });
     expect(res.status).toBe(429);
-    expect((await res.json()).code).toBe("rate_limited");
+    expect((await read(res)).code).toBe("rate_limited");
   });
 });
 
