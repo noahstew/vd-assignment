@@ -1,0 +1,235 @@
+import type { ChatCompletion, ChatCompletionCreateParamsNonStreaming } from "openai/resources/chat/completions";
+import { describe, expect, it } from "vitest";
+import {
+  createAgent,
+  FALLBACK_REPLY,
+  MAX_HISTORY_MESSAGES,
+  MAX_TOOL_CALLS_PER_TURN,
+  type ToolRegistry,
+} from "../server/agent.js";
+import { SYSTEM_PROMPT } from "../server/prompt.js";
+import type { AgentLogEntry, ChatMessage } from "../server/types.js";
+
+interface ScriptedCall {
+  name: string;
+  args: string;
+}
+
+/** One model response: either tool calls or a final text reply. */
+function completion(reply: { content?: string | null; calls?: ScriptedCall[] }): ChatCompletion {
+  const calls = reply.calls ?? [];
+  return {
+    id: "cmpl-test",
+    object: "chat.completion",
+    created: 0,
+    model: "test-model",
+    choices: [
+      {
+        index: 0,
+        logprobs: null,
+        finish_reason: calls.length > 0 ? "tool_calls" : "stop",
+        message: {
+          role: "assistant",
+          refusal: null,
+          content: reply.content ?? null,
+          ...(calls.length > 0 && {
+            tool_calls: calls.map((call, i) => ({
+              id: `call_${i}_${call.name}`,
+              type: "function" as const,
+              function: { name: call.name, arguments: call.args },
+            })),
+          }),
+        },
+      },
+    ],
+    usage: { prompt_tokens: 100, completion_tokens: 10, total_tokens: 110 },
+  };
+}
+
+/** A fake model that returns the scripted responses in order and records every request. */
+function scriptedModel(responses: ChatCompletion[] | ((round: number) => ChatCompletion)) {
+  const requests: ChatCompletionCreateParamsNonStreaming[] = [];
+  const complete = async (params: ChatCompletionCreateParamsNonStreaming) => {
+    requests.push(structuredClone(params));
+    const round = requests.length - 1;
+    const response = typeof responses === "function" ? responses(round) : responses[round];
+    if (!response) throw new Error(`No scripted response for round ${round}`);
+    return response;
+  };
+  return { complete, requests };
+}
+
+function fakeTools(): ToolRegistry & { runs: { name: string; args: unknown }[] } {
+  const runs: { name: string; args: unknown }[] = [];
+  return {
+    runs,
+    definitions: [{ type: "function", function: { name: "search_inventory", parameters: { type: "object" } } }],
+    run: (name, args) => {
+      runs.push({ name, args });
+      return { cars: [], totalMatches: 0 };
+    },
+  };
+}
+
+const user = (content: string): ChatMessage => ({ role: "user", content });
+const search = (args = '{"bodyType":"suv"}'): ScriptedCall => ({ name: "search_inventory", args });
+
+function setup(responses: Parameters<typeof scriptedModel>[0]) {
+  const model = scriptedModel(responses);
+  const tools = fakeTools();
+  const logs: AgentLogEntry[] = [];
+  const agent = createAgent({
+    complete: model.complete,
+    model: "test-model",
+    temperature: 0,
+    tools,
+    log: (entry) => logs.push(entry),
+  });
+  return { agent, model, tools, logs };
+}
+
+describe("agent loop", () => {
+  it("returns the model's reply when no tool is needed", async () => {
+    const { agent, model } = setup([completion({ content: "Hi! How can I help?" })]);
+    const result = await agent([user("hello")]);
+
+    expect(result).toEqual({ reply: "Hi! How can I help?", toolCalls: [] });
+    const request = model.requests[0];
+    expect(request?.model).toBe("test-model");
+    expect(request?.temperature).toBe(0);
+    expect(request?.tools?.length).toBe(1);
+    expect(request?.messages[0]).toEqual({ role: "system", content: SYSTEM_PROMPT });
+    expect(request?.messages[1]).toEqual({ role: "user", content: "hello" });
+  });
+
+  it("runs a requested tool, sends the result back and returns the final reply", async () => {
+    const { agent, model, tools } = setup([
+      completion({ calls: [search('{"bodyType":"truck","maxPrice":15000}')] }),
+      completion({ content: "No trucks under $15,000 right now." }),
+    ]);
+    const result = await agent([user("trucks under 15k?")]);
+
+    expect(tools.runs).toEqual([{ name: "search_inventory", args: { bodyType: "truck", maxPrice: 15000 } }]);
+    expect(result.reply).toBe("No trucks under $15,000 right now.");
+    expect(result.toolCalls).toEqual([
+      { name: "search_inventory", args: { bodyType: "truck", maxPrice: 15000 }, result: { cars: [], totalMatches: 0 } },
+    ]);
+
+    const second = model.requests[1]?.messages ?? [];
+    const assistant = second.at(-2);
+    const toolMessage = second.at(-1);
+    expect(assistant).toMatchObject({ role: "assistant", tool_calls: [{ id: "call_0_search_inventory" }] });
+    expect(toolMessage).toEqual({
+      role: "tool",
+      tool_call_id: "call_0_search_inventory",
+      content: JSON.stringify({ cars: [], totalMatches: 0 }),
+    });
+  });
+
+  it(`allows exactly ${MAX_TOOL_CALLS_PER_TURN} tool calls in a turn`, async () => {
+    const { agent, tools } = setup((round) =>
+      round < MAX_TOOL_CALLS_PER_TURN ? completion({ calls: [search()] }) : completion({ content: "Here you go." }),
+    );
+    const result = await agent([user("show me everything")]);
+
+    expect(tools.runs).toHaveLength(MAX_TOOL_CALLS_PER_TURN);
+    expect(result.reply).toBe("Here you go.");
+  });
+
+  it("stops with the fallback reply when the model wants more tool calls than allowed", async () => {
+    const { agent, model, tools, logs } = setup(() => completion({ calls: [search()] }));
+    const result = await agent([user("loop forever")]);
+
+    expect(tools.runs).toHaveLength(MAX_TOOL_CALLS_PER_TURN);
+    expect(result.toolCalls).toHaveLength(MAX_TOOL_CALLS_PER_TURN);
+    expect(result.reply).toBe(FALLBACK_REPLY);
+    expect(model.requests).toHaveLength(MAX_TOOL_CALLS_PER_TURN + 1);
+    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "tool_limit", toolCalls: MAX_TOOL_CALLS_PER_TURN });
+  });
+
+  it("counts each call in a parallel batch toward the limit", async () => {
+    const batch = Array.from({ length: 4 }, () => search());
+    const { agent, tools } = setup(() => completion({ calls: batch }));
+    const result = await agent([user("many at once")]);
+
+    expect(tools.runs).toHaveLength(MAX_TOOL_CALLS_PER_TURN);
+    expect(result.reply).toBe(FALLBACK_REPLY);
+  });
+
+  it("returns a ToolError to the model for malformed JSON arguments without running the tool", async () => {
+    const { agent, model, tools } = setup([
+      completion({ calls: [search("{bodyType: suv")] }),
+      completion({ content: "Let me try that again." }),
+    ]);
+    const result = await agent([user("suvs")]);
+
+    expect(tools.runs).toHaveLength(0);
+    expect(result.toolCalls[0]).toMatchObject({ name: "search_inventory", args: "{bodyType: suv" });
+    expect(result.toolCalls[0]?.result).toMatchObject({ error: expect.stringMatching(/json object/i) });
+    const toolMessage = model.requests[1]?.messages.at(-1);
+    expect(toolMessage).toMatchObject({ role: "tool", content: expect.stringMatching(/json object/i) });
+  });
+
+  it("uses the fallback reply when the model returns an empty final message", async () => {
+    const { agent, logs } = setup([completion({ content: "   " })]);
+    const result = await agent([user("hello")]);
+
+    expect(result.reply).toBe(FALLBACK_REPLY);
+    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "empty_reply" });
+  });
+
+  it("strips <think> reasoning blocks from the reply", async () => {
+    const { agent } = setup([completion({ content: "<think>the customer wants SUVs</think>\n\nWe have 3 SUVs." })]);
+    const result = await agent([user("suvs?")]);
+    expect(result.reply).toBe("We have 3 SUVs.");
+  });
+
+  it(`sends only the last ${MAX_HISTORY_MESSAGES} messages, starting with a user message`, async () => {
+    const history: ChatMessage[] = Array.from({ length: 31 }, (_, i) =>
+      i % 2 === 0 ? user(`question ${i}`) : { role: "assistant", content: `answer ${i}` },
+    );
+    const { agent, model } = setup([completion({ content: "ok" })]);
+    await agent(history);
+
+    const sent = model.requests[0]?.messages ?? [];
+    expect(sent[0]).toMatchObject({ role: "system" });
+    const conversation = sent.slice(1);
+    expect(conversation.length).toBeLessThanOrEqual(MAX_HISTORY_MESSAGES);
+    expect(conversation[0]).toMatchObject({ role: "user" });
+    expect(conversation.at(-1)).toEqual(user("question 30"));
+  });
+
+  it("logs each model call, tool call and the end of the turn", async () => {
+    const { agent, logs } = setup([
+      completion({ calls: [search('{"bodyType":"truck"}')] }),
+      completion({ content: "Done." }),
+    ]);
+    await agent([user("trucks")]);
+
+    expect(logs.map((entry) => entry.event)).toEqual(["model_call", "tool_call", "model_call", "turn_end"]);
+    expect(logs[0]).toMatchObject({
+      event: "model_call",
+      round: 1,
+      finishReason: "tool_calls",
+      toolCalls: 1,
+      promptTokens: 100,
+      completionTokens: 10,
+      latencyMs: expect.any(Number),
+    });
+    expect(logs[1]).toMatchObject({
+      event: "tool_call",
+      tool: "search_inventory",
+      args: { bodyType: "truck" },
+      result: "0 cars returned of 0 matches",
+      latencyMs: expect.any(Number),
+    });
+    expect(logs[3]).toMatchObject({
+      event: "turn_end",
+      outcome: "reply",
+      toolCalls: 1,
+      promptTokens: 200,
+      completionTokens: 20,
+      latencyMs: expect.any(Number),
+    });
+  });
+});
