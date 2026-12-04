@@ -82,7 +82,7 @@ function ServerBanner({ phase, elapsedSeconds, slow }: ServerStatus) {
 }
 
 /** The chat. The server status is owned by the app shell, so the API starts waking on any page. */
-export function Demo({ server }: { server: ReturnType<typeof useServerStatus> }) {
+export function Demo({ server, visible }: { server: ReturnType<typeof useServerStatus>; visible: boolean }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [sessionId, setSessionId] = useState<string>();
@@ -93,9 +93,10 @@ export function Demo({ server }: { server: ReturnType<typeof useServerStatus> })
   const connected = server.phase !== "waiting";
   const canSend = connected && !sending;
 
+  // Also re-run on becoming visible: a reply that arrived while another tab was open couldn't scroll a hidden element.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, sending]);
+    if (visible) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [messages, sending, visible]);
 
   async function send(text: string) {
     const message = text.trim();

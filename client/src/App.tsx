@@ -56,7 +56,7 @@ export function App() {
 
       {/* The chat stays mounted on other tabs so switching away doesn't lose the conversation. */}
       <div hidden={route !== "demo"} className="page page-demo">
-        <Demo server={server} />
+        <Demo server={server} visible={route === "demo"} />
       </div>
 
       {route === "about" && (
