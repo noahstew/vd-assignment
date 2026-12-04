@@ -60,6 +60,16 @@ function describeError(error: unknown): { error: string; status?: number } {
   return status === undefined ? { error: name } : { error: name, status };
 }
 
+/**
+ * The origin part of a URL ("https://x.onrender.com/" -> "https://x.onrender.com"), so a pasted
+ * trailing slash or path can't silently fail every CORS check. Throws on a value that isn't a URL.
+ */
+export function normalizeOrigin(value: string): string {
+  const origin = new URL(value.trim()).origin;
+  if (origin === "null") throw new Error(`Not an http(s) origin: ${value}`);
+  return origin;
+}
+
 function corsFor(clientOrigin: string): RequestHandler {
   return (req, res, next) => {
     const origin = req.headers.origin;

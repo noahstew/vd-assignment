@@ -1,7 +1,7 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createApp, MAX_MESSAGE_LENGTH, type AppOptions } from "../server/app.js";
+import { createApp, MAX_MESSAGE_LENGTH, normalizeOrigin, type AppOptions } from "../server/app.js";
 import { createSessionStore } from "../server/sessions.js";
 import type { Agent, ChatMessage } from "../server/types.js";
 
@@ -228,6 +228,21 @@ describe("POST /api/chat", () => {
     const res = await chat(base, { message: "3" });
     expect(res.status).toBe(429);
     expect((await read(res)).code).toBe("rate_limited");
+  });
+});
+
+describe("normalizeOrigin", () => {
+  it.each([
+    ["https://x.onrender.com/", "https://x.onrender.com"],
+    ["  https://x.onrender.com  ", "https://x.onrender.com"],
+    ["https://x.onrender.com/some/path", "https://x.onrender.com"],
+    ["http://localhost:5173", "http://localhost:5173"],
+  ])("turns %j into %j", (input, expected) => {
+    expect(normalizeOrigin(input)).toBe(expected);
+  });
+
+  it.each(["x.onrender.com", "", "file:///tmp/x"])("rejects %j", (input) => {
+    expect(() => normalizeOrigin(input)).toThrow();
   });
 });
 
