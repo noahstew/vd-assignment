@@ -198,6 +198,20 @@ describe("agent loop", () => {
     expect(model.requests[1]?.messages.at(-1)).toMatchObject({ role: "tool", content: "null" });
   });
 
+  it("awaits an async tool and sends its resolved result back", async () => {
+    const model = scriptedModel([completion({ calls: [search()] }), completion({ content: "ok" })]);
+    const agent = createAgent({
+      complete: model.complete,
+      model: "test-model",
+      temperature: 0,
+      tools: { definitions: [], run: async () => ({ leadId: "lead-1" }) },
+      log: () => {},
+    });
+    const result = await agent([user("hi")]);
+    expect(result.toolCalls[0]?.result).toEqual({ leadId: "lead-1" });
+    expect(model.requests[1]?.messages.at(-1)).toMatchObject({ role: "tool", content: '{"leadId":"lead-1"}' });
+  });
+
   it("lets the model recover from calling an unknown tool through the real dispatcher", async () => {
     const model = scriptedModel([
       completion({ calls: [{ name: "set_trade_in_value", args: '{"value":40000}' }] }),

@@ -62,40 +62,45 @@ describe("parseToolArguments", () => {
 });
 
 describe("runTool", () => {
-  it("runs search_inventory against the real inventory", () => {
-    const result = runTool("search_inventory", { bodyType: "truck", maxPrice: 15000 });
+  it("runs search_inventory against the real inventory", async () => {
+    const result = await runTool("search_inventory", { bodyType: "truck", maxPrice: 15000 });
     expect(result).toEqual({ cars: [], totalMatches: 0 });
   });
 
-  it("runs estimate_trade_in against the real trade-ins", () => {
-    const result = runTool("estimate_trade_in", { make: "Mazda", model: "MX-5", year: 2019, km: 40000, condition: "excellent" });
+  it("runs estimate_trade_in against the real trade-ins", async () => {
+    const result = await runTool("estimate_trade_in", { make: "Mazda", model: "MX-5", year: 2019, km: 40000, condition: "excellent" });
     expect(result).toMatchObject({ status: "needs_appraisal" });
   });
 
-  it("runs compute_budget, treating a null loan as omitted", () => {
-    const result = runTool("compute_budget", { cashBudget: 20000, tradeInValue: 6100, loanOwing: null });
+  it("runs compute_budget, treating a null loan as omitted", async () => {
+    const result = await runTool("compute_budget", { cashBudget: 20000, tradeInValue: 6100, loanOwing: null });
     expect(result).toMatchObject({ equity: 6100, spendingPower: 26100 });
   });
 
-  it("treats top-level null arguments as omitted", () => {
-    const withNulls = runTool("search_inventory", { bodyType: "suv", make: null, maxPrice: null });
-    const without = runTool("search_inventory", { bodyType: "suv" });
+  it("treats top-level null arguments as omitted", async () => {
+    const withNulls = await runTool("search_inventory", { bodyType: "suv", make: null, maxPrice: null });
+    const without = await runTool("search_inventory", { bodyType: "suv" });
     expect(withNulls).toEqual(without);
   });
 
-  it("returns a ToolError for an unknown tool", () => {
-    expect(runTool("delete_inventory", {})).toEqual({
+  it("returns a ToolError for an unknown tool", async () => {
+    expect(await runTool("delete_inventory", {})).toEqual({
       error: "Unknown tool: delete_inventory",
       details: ["Available tools: search_inventory, estimate_trade_in, compute_budget"],
     });
   });
 
-  it("returns a ToolError without internals when a tool throws", () => {
-    const result = runTool("explode", {}, {
+  it("returns a ToolError without internals when a tool throws", async () => {
+    const result = await runTool("explode", {}, {
       explode: () => {
         throw new Error("secret stack detail");
       },
     });
+    expect(result).toEqual({ error: "The explode tool failed. Try again or continue without it." });
+  });
+
+  it("returns a ToolError without internals when an async tool rejects", async () => {
+    const result = await runTool("explode", {}, { explode: () => Promise.reject(new Error("disk full at C:\\secret")) });
     expect(result).toEqual({ error: "The explode tool failed. Try again or continue without it." });
   });
 });

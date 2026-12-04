@@ -5,7 +5,7 @@ import { computeBudget } from "./computeBudget.js";
 import { estimateTradeIn } from "./estimateTradeIn.js";
 import { DEFAULT_LIMIT, MAX_LIMIT, searchInventory } from "./searchInventory.js";
 
-export type ToolHandler = (args: unknown) => unknown;
+export type ToolHandler = (args: unknown) => unknown | Promise<unknown>;
 
 /** JSON schemas the model sees. Keep in sync with each tool's zod schema (checked in tests/tools.test.ts). */
 export const toolDefinitions: ChatCompletionFunctionTool[] = [
@@ -117,14 +117,18 @@ function dropNulls(args: unknown): unknown {
   return Object.fromEntries(Object.entries(args).filter(([, value]) => value !== null));
 }
 
-/** Runs a tool by name. Never throws: unknown tools and tool failures come back as a ToolError. */
-export function runTool(name: string, args: unknown, handlers: Readonly<Record<string, ToolHandler>> = toolHandlers): unknown {
+/** Runs a tool by name. Never rejects: unknown tools and tool failures come back as a ToolError. */
+export async function runTool(
+  name: string,
+  args: unknown,
+  handlers: Readonly<Record<string, ToolHandler>> = toolHandlers,
+): Promise<unknown> {
   const handler = Object.hasOwn(handlers, name) ? handlers[name] : undefined;
   if (!handler) {
     return { error: `Unknown tool: ${name}`, details: [`Available tools: ${Object.keys(handlers).join(", ")}`] } satisfies ToolError;
   }
   try {
-    return handler(dropNulls(args));
+    return await handler(dropNulls(args));
   } catch (error) {
     // The model only needs to know the call failed; the detail goes to the server log only.
     console.error(JSON.stringify({ event: "tool_error", tool: name, message: error instanceof Error ? error.message : String(error) }));

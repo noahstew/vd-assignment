@@ -22,7 +22,7 @@ export type CompleteChat = (params: ChatCompletionCreateParamsNonStreaming) => P
 
 export interface ToolRegistry {
   definitions: ChatCompletionFunctionTool[];
-  run: (name: string, args: unknown) => unknown;
+  run: (name: string, args: unknown) => unknown | Promise<unknown>;
 }
 
 export interface AgentOptions {
@@ -50,14 +50,14 @@ export function trimHistory(history: readonly ChatMessage[]): ChatMessage[] {
 const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 const cleanReply = (content: string | null | undefined) => (content ?? "").replace(THINK_BLOCK, "").trim();
 
-function executeToolCall(call: ChatCompletionMessageToolCall, tools: ToolRegistry): ToolCallRecord {
+async function executeToolCall(call: ChatCompletionMessageToolCall, tools: ToolRegistry): Promise<ToolCallRecord> {
   if (call.type !== "function") {
     return { name: call.custom.name, args: call.custom.input, result: { error: "Only function tools are supported" } };
   }
   const { name, arguments: raw } = call.function;
   const parsed = parseToolArguments(raw);
   if (!parsed.ok) return { name, args: raw, result: parsed.error };
-  return { name, args: parsed.args, result: tools.run(name, parsed.args) };
+  return { name, args: parsed.args, result: await tools.run(name, parsed.args) };
 }
 
 /**
@@ -115,7 +115,7 @@ export function createAgent(options: AgentOptions): Agent {
       for (const call of requested) {
         if (toolCalls.length >= MAX_TOOL_CALLS_PER_TURN) return finish(FALLBACK_REPLY, "tool_limit");
         const toolStarted = performance.now();
-        const record = executeToolCall(call, tools);
+        const record = await executeToolCall(call, tools);
         toolCalls.push(record);
         log({ event: "tool_call", tool: record.name, args: record.args, result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
         // JSON.stringify(undefined) is undefined, which the API rejects as tool message content.
