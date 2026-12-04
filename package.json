@@ -16,7 +16,7 @@
     "eval": "tsx evals/run.ts",
     "build": "npm run build:client && tsc -p tsconfig.build.json",
     "start": "node dist/server/index.js",
-    "workflow": "echo \"npm run workflow is implemented in F9\" && exit 1",
+    "workflow": "tsx scripts/build-workflow.ts",
     "build:client": "vite build --config client/vite.config.ts"
   },
   "dependencies": {
