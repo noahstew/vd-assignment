@@ -8,3 +8,4 @@ client/dist/
 dist/
 *.log
 .DS_Store
+data/*.tmp
