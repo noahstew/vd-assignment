@@ -4,6 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { REPO_URL } from "../client/src/repo.js";
 import type { WorkflowData, WorkflowEvalRun } from "../client/src/workflowTypes.js";
 import {
   GIT_FIELD,
@@ -17,7 +18,6 @@ import {
   summarizeEvalRun,
 } from "./workflowData.js";
 
-const REPO_URL = "https://github.com/noahstew/vd-assignment";
 const RESULTS_DIR = "evals/results";
 const OUTPUT = "client/src/workflow.json";
 

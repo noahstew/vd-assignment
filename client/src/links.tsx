@@ -1,7 +1,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { pathForRoute, type PageRoute } from "./router";
 
-export const REPO_URL = "https://github.com/noahstew/vd-assignment";
+export { REPO_URL } from "./repo";
 
 export type Navigate = (route: PageRoute) => void;
 
