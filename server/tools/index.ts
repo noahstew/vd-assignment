@@ -1,6 +1,7 @@
 import type { ChatCompletionFunctionTool } from "openai/resources/chat/completions";
 import type { ToolError } from "../types.js";
 import { BODY_TYPES, CONDITIONS } from "../types.js";
+import { computeBudget } from "./computeBudget.js";
 import { estimateTradeIn } from "./estimateTradeIn.js";
 import { DEFAULT_LIMIT, MAX_LIMIT, searchInventory } from "./searchInventory.js";
 
@@ -61,11 +62,32 @@ export const toolDefinitions: ChatCompletionFunctionTool[] = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "compute_budget",
+      description:
+        "Trade-in equity (trade-in value minus loan owing) and total spending power (cash budget plus equity). " +
+        "Use it for every budget figure instead of adding or subtracting yourself. Negative equity is returned as-is. " +
+        "Taxes and fees are not included.",
+      parameters: {
+        type: "object",
+        properties: {
+          cashBudget: { type: "integer", description: "Cash the customer will spend on top of the trade-in, in whole dollars (e.g. 25000)." },
+          tradeInValue: { type: "integer", description: "The median from estimate_trade_in, in whole dollars." },
+          loanOwing: { type: "integer", description: "Amount still owed on the trade-in, in whole dollars. 0 if paid off." },
+        },
+        required: ["cashBudget", "tradeInValue"],
+        additionalProperties: false,
+      },
+    },
+  },
 ];
 
 export const toolHandlers: Readonly<Record<string, ToolHandler>> = {
   search_inventory: (args) => searchInventory(args),
   estimate_trade_in: (args) => estimateTradeIn(args),
+  compute_budget: (args) => computeBudget(args),
 };
 
 export type ParsedToolArguments = { ok: true; args: unknown } | { ok: false; error: ToolError };
@@ -119,5 +141,8 @@ export function summarizeToolResult(result: unknown): string {
   }
   if (result.status === "estimate") return `estimate ${result.low}-${result.high} from ${result.comparablesUsed} comparables`;
   if (result.status === "needs_appraisal") return "needs_appraisal";
+  if (typeof result.equity === "number" && typeof result.spendingPower === "number") {
+    return `equity ${result.equity}, spendingPower ${result.spendingPower}`;
+  }
   return `fields: ${Object.keys(result).join(", ")}`;
 }

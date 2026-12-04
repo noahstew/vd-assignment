@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { computeBudgetArgsSchema } from "../server/tools/computeBudget.js";
 import { estimateTradeInArgsSchema } from "../server/tools/estimateTradeIn.js";
 import { searchInventoryArgsSchema } from "../server/tools/searchInventory.js";
 import { parseToolArguments, runTool, summarizeToolResult, toolDefinitions } from "../server/tools/index.js";
@@ -25,6 +26,18 @@ describe("toolDefinitions", () => {
     const fields = Object.keys(estimateTradeInArgsSchema.shape).sort();
     expect(Object.keys(parameters.properties).sort()).toEqual(fields);
     expect([...parameters.required].sort()).toEqual(fields);
+    expect(parameters.additionalProperties).toBe(false);
+  });
+
+  it("describes exactly the fields the compute_budget validator accepts, with only loanOwing optional", () => {
+    const definition = toolDefinitions.find((tool) => tool.function.name === "compute_budget");
+    const parameters = definition?.function.parameters as {
+      properties: Record<string, unknown>;
+      required: string[];
+      additionalProperties: boolean;
+    };
+    expect(Object.keys(parameters.properties).sort()).toEqual(Object.keys(computeBudgetArgsSchema.shape).sort());
+    expect([...parameters.required].sort()).toEqual(["cashBudget", "tradeInValue"]);
     expect(parameters.additionalProperties).toBe(false);
   });
 });
@@ -59,6 +72,11 @@ describe("runTool", () => {
     expect(result).toMatchObject({ status: "needs_appraisal" });
   });
 
+  it("runs compute_budget, treating a null loan as omitted", () => {
+    const result = runTool("compute_budget", { cashBudget: 20000, tradeInValue: 6100, loanOwing: null });
+    expect(result).toMatchObject({ equity: 6100, spendingPower: 26100 });
+  });
+
   it("treats top-level null arguments as omitted", () => {
     const withNulls = runTool("search_inventory", { bodyType: "suv", make: null, maxPrice: null });
     const without = runTool("search_inventory", { bodyType: "suv" });
@@ -68,7 +86,7 @@ describe("runTool", () => {
   it("returns a ToolError for an unknown tool", () => {
     expect(runTool("delete_inventory", {})).toEqual({
       error: "Unknown tool: delete_inventory",
-      details: ["Available tools: search_inventory, estimate_trade_in"],
+      details: ["Available tools: search_inventory, estimate_trade_in, compute_budget"],
     });
   });
 
@@ -101,6 +119,10 @@ describe("summarizeToolResult", () => {
 
   it("summarises needs_appraisal", () => {
     expect(summarizeToolResult({ status: "needs_appraisal", reason: "x" })).toBe("needs_appraisal");
+  });
+
+  it("summarises a budget by equity and spending power", () => {
+    expect(summarizeToolResult({ equity: -7900, spendingPower: 12100, note: "x" })).toBe("equity -7900, spendingPower 12100");
   });
 
   it("falls back to the result's keys", () => {
