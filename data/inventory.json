@@ -1,0 +1,502 @@
+[
+  {
+    "stockNumber": "STK-1001",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2024,
+    "km": 38600,
+    "bodyType": "sedan",
+    "price": 27495,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1002",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2025,
+    "km": 19400,
+    "bodyType": "sedan",
+    "price": 30995,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1003",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2021,
+    "km": 52500,
+    "bodyType": "sedan",
+    "price": 22495,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1004",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2025,
+    "km": 22300,
+    "bodyType": "sedan",
+    "price": 28495,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1005",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2024,
+    "km": 35200,
+    "bodyType": "sedan",
+    "price": 25995,
+    "colour": "Green"
+  },
+  {
+    "stockNumber": "STK-1006",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2019,
+    "km": 74900,
+    "bodyType": "sedan",
+    "price": 16495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1007",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2019,
+    "km": 150800,
+    "bodyType": "sedan",
+    "price": 12495,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1008",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "km": 123500,
+    "bodyType": "sedan",
+    "price": 15495,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1009",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2023,
+    "km": 70200,
+    "bodyType": "sedan",
+    "price": 26495,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1010",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2024,
+    "km": 34400,
+    "bodyType": "sedan",
+    "price": 30995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1011",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2019,
+    "km": 100400,
+    "bodyType": "sedan",
+    "price": 20495,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1012",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2021,
+    "km": 61100,
+    "bodyType": "sedan",
+    "price": 18495,
+    "colour": "Green"
+  },
+  {
+    "stockNumber": "STK-1013",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2018,
+    "km": 101600,
+    "bodyType": "sedan",
+    "price": 13495,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1014",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2023,
+    "km": 66300,
+    "bodyType": "hatchback",
+    "price": 20495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1015",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2018,
+    "km": 118700,
+    "bodyType": "hatchback",
+    "price": 14495,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1016",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2019,
+    "km": 113700,
+    "bodyType": "hatchback",
+    "price": 17995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1017",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2019,
+    "km": 105000,
+    "bodyType": "hatchback",
+    "price": 18995,
+    "colour": "Green"
+  },
+  {
+    "stockNumber": "STK-1018",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2020,
+    "km": 98700,
+    "bodyType": "suv",
+    "price": 23495,
+    "colour": "Green"
+  },
+  {
+    "stockNumber": "STK-1019",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2022,
+    "km": 42500,
+    "bodyType": "suv",
+    "price": 29495,
+    "colour": "Red"
+  },
+  {
+    "stockNumber": "STK-1020",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2022,
+    "km": 91300,
+    "bodyType": "suv",
+    "price": 24995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1021",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 47900,
+    "bodyType": "suv",
+    "price": 31995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1022",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2024,
+    "km": 38400,
+    "bodyType": "suv",
+    "price": 34495,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1023",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2019,
+    "km": 84700,
+    "bodyType": "suv",
+    "price": 23495,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1024",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2025,
+    "km": 17100,
+    "bodyType": "suv",
+    "price": 39495,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1025",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2025,
+    "km": 14300,
+    "bodyType": "suv",
+    "price": 39495,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1026",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2020,
+    "km": 112800,
+    "bodyType": "suv",
+    "price": 20495,
+    "colour": "Red"
+  },
+  {
+    "stockNumber": "STK-1027",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2025,
+    "km": 11700,
+    "bodyType": "suv",
+    "price": 36495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1028",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2021,
+    "km": 85000,
+    "bodyType": "suv",
+    "price": 22495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1029",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2023,
+    "km": 41400,
+    "bodyType": "suv",
+    "price": 31995,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1030",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2017,
+    "km": 160700,
+    "bodyType": "suv",
+    "price": 15995,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1031",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2018,
+    "km": 134600,
+    "bodyType": "suv",
+    "price": 17495,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1032",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2019,
+    "km": 160800,
+    "bodyType": "suv",
+    "price": 15995,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1033",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2019,
+    "km": 81500,
+    "bodyType": "suv",
+    "price": 20495,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1034",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2019,
+    "km": 104100,
+    "bodyType": "suv",
+    "price": 19995,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1035",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2018,
+    "km": 164000,
+    "bodyType": "suv",
+    "price": 21995,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1036",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2025,
+    "km": 13000,
+    "bodyType": "suv",
+    "price": 49495,
+    "colour": "Red"
+  },
+  {
+    "stockNumber": "STK-1037",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2019,
+    "km": 111600,
+    "bodyType": "truck",
+    "price": 30495,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1038",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2022,
+    "km": 77400,
+    "bodyType": "truck",
+    "price": 40495,
+    "colour": "Red"
+  },
+  {
+    "stockNumber": "STK-1039",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2018,
+    "km": 184100,
+    "bodyType": "truck",
+    "price": 21495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1040",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2020,
+    "km": 126700,
+    "bodyType": "truck",
+    "price": 30495,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1041",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2020,
+    "km": 79700,
+    "bodyType": "truck",
+    "price": 29495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1042",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2021,
+    "km": 58600,
+    "bodyType": "truck",
+    "price": 31995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1043",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2018,
+    "km": 110500,
+    "bodyType": "truck",
+    "price": 24495,
+    "colour": "Green"
+  },
+  {
+    "stockNumber": "STK-1044",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2017,
+    "km": 91400,
+    "bodyType": "minivan",
+    "price": 23995,
+    "colour": "Silver"
+  },
+  {
+    "stockNumber": "STK-1045",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2021,
+    "km": 96500,
+    "bodyType": "minivan",
+    "price": 30995,
+    "colour": "Black"
+  },
+  {
+    "stockNumber": "STK-1046",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2019,
+    "km": 146000,
+    "bodyType": "minivan",
+    "price": 21995,
+    "colour": "Red"
+  },
+  {
+    "stockNumber": "STK-1047",
+    "make": "Toyota",
+    "model": "Sienna",
+    "year": 2025,
+    "km": 14800,
+    "bodyType": "minivan",
+    "price": 48495,
+    "colour": "Blue"
+  },
+  {
+    "stockNumber": "STK-1048",
+    "make": "Toyota",
+    "model": "Sienna",
+    "year": 2021,
+    "km": 110500,
+    "bodyType": "minivan",
+    "price": 30995,
+    "colour": "Grey"
+  },
+  {
+    "stockNumber": "STK-1049",
+    "make": "Toyota",
+    "model": "Sienna",
+    "year": 2025,
+    "km": 14300,
+    "bodyType": "minivan",
+    "price": 47995,
+    "colour": "White"
+  },
+  {
+    "stockNumber": "STK-1050",
+    "make": "Toyota",
+    "model": "Supra",
+    "year": 2020,
+    "km": 117700,
+    "bodyType": "sedan",
+    "price": 34495,
+    "colour": "Green"
+  }
+]

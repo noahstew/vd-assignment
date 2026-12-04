@@ -1,0 +1,2002 @@
+[
+  {
+    "id": "T0001",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2017,
+    "km": 172100,
+    "condition": "fair",
+    "pricePaid": 13600,
+    "date": "2023-01-16"
+  },
+  {
+    "id": "T0002",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2020,
+    "km": 114300,
+    "condition": "fair",
+    "pricePaid": 13900,
+    "date": "2023-01-17"
+  },
+  {
+    "id": "T0003",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2020,
+    "km": 112600,
+    "condition": "excellent",
+    "pricePaid": 12300,
+    "date": "2023-01-24"
+  },
+  {
+    "id": "T0004",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2023,
+    "km": 70800,
+    "condition": "fair",
+    "pricePaid": 27600,
+    "date": "2023-02-09"
+  },
+  {
+    "id": "T0005",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2021,
+    "km": 111400,
+    "condition": "good",
+    "pricePaid": 12500,
+    "date": "2023-02-19"
+  },
+  {
+    "id": "T0006",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2022,
+    "km": 73200,
+    "condition": "excellent",
+    "pricePaid": 18600,
+    "date": "2023-03-04"
+  },
+  {
+    "id": "T0007",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2021,
+    "km": 118600,
+    "condition": "fair",
+    "pricePaid": 11600,
+    "date": "2023-03-05"
+  },
+  {
+    "id": "T0008",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2015,
+    "km": 170000,
+    "condition": "good",
+    "pricePaid": 11900,
+    "date": "2023-03-13"
+  },
+  {
+    "id": "T0009",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2019,
+    "km": 154600,
+    "condition": "poor",
+    "pricePaid": 7700,
+    "date": "2023-03-14"
+  },
+  {
+    "id": "T0010",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2016,
+    "km": 119300,
+    "condition": "poor",
+    "pricePaid": 9200,
+    "date": "2023-03-27"
+  },
+  {
+    "id": "T0011",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2016,
+    "km": 220400,
+    "condition": "excellent",
+    "pricePaid": 8000,
+    "date": "2023-04-17"
+  },
+  {
+    "id": "T0012",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2023,
+    "km": 63200,
+    "condition": "poor",
+    "pricePaid": 16400,
+    "date": "2023-04-21"
+  },
+  {
+    "id": "T0013",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2016,
+    "km": 206900,
+    "condition": "good",
+    "pricePaid": 9400,
+    "date": "2023-05-05"
+  },
+  {
+    "id": "T0014",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2022,
+    "km": 71700,
+    "condition": "fair",
+    "pricePaid": 12100,
+    "date": "2023-05-10"
+  },
+  {
+    "id": "T0015",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2014,
+    "km": 178700,
+    "condition": "good",
+    "pricePaid": 10400,
+    "date": "2023-05-23"
+  },
+  {
+    "id": "T0016",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2018,
+    "km": 112800,
+    "condition": "excellent",
+    "pricePaid": 10900,
+    "date": "2023-05-25"
+  },
+  {
+    "id": "T0017",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2021,
+    "km": 50400,
+    "condition": "good",
+    "pricePaid": 16000,
+    "date": "2023-06-04"
+  },
+  {
+    "id": "T0018",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2019,
+    "km": 72800,
+    "condition": "good",
+    "pricePaid": 13100,
+    "date": "2023-06-12"
+  },
+  {
+    "id": "T0019",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2021,
+    "km": 77900,
+    "condition": "good",
+    "pricePaid": 13500,
+    "date": "2023-06-26"
+  },
+  {
+    "id": "T0020",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2014,
+    "km": 269300,
+    "condition": "good",
+    "pricePaid": 9900,
+    "date": "2023-07-13"
+  },
+  {
+    "id": "T0021",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2023,
+    "km": 39000,
+    "condition": "good",
+    "pricePaid": 29400,
+    "date": "2023-07-21"
+  },
+  {
+    "id": "T0022",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2015,
+    "km": 161600,
+    "condition": "good",
+    "pricePaid": 10600,
+    "date": "2023-07-28"
+  },
+  {
+    "id": "T0023",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2018,
+    "km": 137700,
+    "condition": "good",
+    "pricePaid": 12700,
+    "date": "2023-07-30"
+  },
+  {
+    "id": "T0024",
+    "make": "Subaru",
+    "model": "BRZ",
+    "year": 2024,
+    "km": 29700,
+    "condition": "good",
+    "pricePaid": 23300,
+    "date": "2023-08-18"
+  },
+  {
+    "id": "T0025",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2014,
+    "km": 179500,
+    "condition": "excellent",
+    "pricePaid": 8200,
+    "date": "2023-08-23"
+  },
+  {
+    "id": "T0026",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2023,
+    "km": 50200,
+    "condition": "excellent",
+    "pricePaid": 21700,
+    "date": "2023-08-26"
+  },
+  {
+    "id": "T0027",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2017,
+    "km": 90600,
+    "condition": "good",
+    "pricePaid": 10800,
+    "date": "2023-09-22"
+  },
+  {
+    "id": "T0028",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 55000,
+    "condition": "good",
+    "pricePaid": 21100,
+    "date": "2023-09-24"
+  },
+  {
+    "id": "T0029",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2015,
+    "km": 167400,
+    "condition": "excellent",
+    "pricePaid": 8600,
+    "date": "2023-10-04"
+  },
+  {
+    "id": "T0030",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2023,
+    "km": 64600,
+    "condition": "good",
+    "pricePaid": 32400,
+    "date": "2023-10-22"
+  },
+  {
+    "id": "T0031",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2015,
+    "km": 189900,
+    "condition": "fair",
+    "pricePaid": 7000,
+    "date": "2023-10-24"
+  },
+  {
+    "id": "T0032",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2022,
+    "km": 80900,
+    "condition": "good",
+    "pricePaid": 27200,
+    "date": "2023-11-09"
+  },
+  {
+    "id": "T0033",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2021,
+    "km": 99700,
+    "condition": "fair",
+    "pricePaid": 14400,
+    "date": "2023-11-21"
+  },
+  {
+    "id": "T0034",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2022,
+    "km": 56000,
+    "condition": "poor",
+    "pricePaid": 15900,
+    "date": "2023-11-22"
+  },
+  {
+    "id": "T0035",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2018,
+    "km": 117900,
+    "condition": "excellent",
+    "pricePaid": 15500,
+    "date": "2023-12-03"
+  },
+  {
+    "id": "T0036",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2014,
+    "km": 221600,
+    "condition": "fair",
+    "pricePaid": 9900,
+    "date": "2023-12-04"
+  },
+  {
+    "id": "T0037",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2023,
+    "km": 62700,
+    "condition": "good",
+    "pricePaid": 17000,
+    "date": "2023-12-09"
+  },
+  {
+    "id": "T0038",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2020,
+    "km": 91300,
+    "condition": "fair",
+    "pricePaid": 14500,
+    "date": "2023-12-25"
+  },
+  {
+    "id": "T0039",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2015,
+    "km": 118100,
+    "condition": "good",
+    "pricePaid": 16200,
+    "date": "2024-01-12"
+  },
+  {
+    "id": "T0040",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2016,
+    "km": 128700,
+    "condition": "poor",
+    "pricePaid": 8800,
+    "date": "2024-01-28"
+  },
+  {
+    "id": "T0041",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2016,
+    "km": 198200,
+    "condition": "excellent",
+    "pricePaid": 8800,
+    "date": "2024-02-13"
+  },
+  {
+    "id": "T0042",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2023,
+    "km": 49200,
+    "condition": "good",
+    "pricePaid": 15700,
+    "date": "2024-02-13"
+  },
+  {
+    "id": "T0043",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2021,
+    "km": 84500,
+    "condition": "good",
+    "pricePaid": 17600,
+    "date": "2024-02-13"
+  },
+  {
+    "id": "T0044",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2023,
+    "km": 45800,
+    "condition": "good",
+    "pricePaid": 21300,
+    "date": "2024-02-19"
+  },
+  {
+    "id": "T0045",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2017,
+    "km": 113700,
+    "condition": "poor",
+    "pricePaid": 8400,
+    "date": "2024-02-20"
+  },
+  {
+    "id": "T0046",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2024,
+    "km": 23500,
+    "condition": "good",
+    "pricePaid": 24400,
+    "date": "2024-03-07"
+  },
+  {
+    "id": "T0047",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2019,
+    "km": 88900,
+    "condition": "fair",
+    "pricePaid": 12700,
+    "date": "2024-03-24"
+  },
+  {
+    "id": "T0048",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2020,
+    "km": 143000,
+    "condition": "good",
+    "pricePaid": 19500,
+    "date": "2024-03-26"
+  },
+  {
+    "id": "T0049",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2024,
+    "km": 35600,
+    "condition": "fair",
+    "pricePaid": 15600,
+    "date": "2024-03-27"
+  },
+  {
+    "id": "T0050",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2020,
+    "km": 108000,
+    "condition": "fair",
+    "pricePaid": 13400,
+    "date": "2024-03-30"
+  },
+  {
+    "id": "T0051",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2024,
+    "km": 39300,
+    "condition": "excellent",
+    "pricePaid": 18500,
+    "date": "2024-03-31"
+  },
+  {
+    "id": "T0052",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2018,
+    "km": 153700,
+    "condition": "fair",
+    "pricePaid": 11700,
+    "date": "2024-04-02"
+  },
+  {
+    "id": "T0053",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2017,
+    "km": 203500,
+    "condition": "fair",
+    "pricePaid": 7100,
+    "date": "2024-04-21"
+  },
+  {
+    "id": "T0054",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2021,
+    "km": 54100,
+    "condition": "excellent",
+    "pricePaid": 17200,
+    "date": "2024-04-25"
+  },
+  {
+    "id": "T0055",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 44700,
+    "condition": "fair",
+    "pricePaid": 21800,
+    "date": "2024-04-25"
+  },
+  {
+    "id": "T0056",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2019,
+    "km": 88600,
+    "condition": "fair",
+    "pricePaid": 12400,
+    "date": "2024-05-01"
+  },
+  {
+    "id": "T0057",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2017,
+    "km": 127400,
+    "condition": "fair",
+    "pricePaid": 15800,
+    "date": "2024-05-07"
+  },
+  {
+    "id": "T0058",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2018,
+    "km": 181100,
+    "condition": "good",
+    "pricePaid": 10800,
+    "date": "2024-05-11"
+  },
+  {
+    "id": "T0059",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2016,
+    "km": 193000,
+    "condition": "excellent",
+    "pricePaid": 8600,
+    "date": "2024-05-21"
+  },
+  {
+    "id": "T0060",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2023,
+    "km": 65900,
+    "condition": "good",
+    "pricePaid": 21300,
+    "date": "2024-06-06"
+  },
+  {
+    "id": "T0061",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2014,
+    "km": 256800,
+    "condition": "excellent",
+    "pricePaid": 5400,
+    "date": "2024-06-12"
+  },
+  {
+    "id": "T0062",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2020,
+    "km": 66200,
+    "condition": "good",
+    "pricePaid": 18100,
+    "date": "2024-06-13"
+  },
+  {
+    "id": "T0063",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2020,
+    "km": 111600,
+    "condition": "good",
+    "pricePaid": 19300,
+    "date": "2024-06-28"
+  },
+  {
+    "id": "T0064",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2016,
+    "km": 141800,
+    "condition": "poor",
+    "pricePaid": 13200,
+    "date": "2024-07-04"
+  },
+  {
+    "id": "T0065",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2017,
+    "km": 159400,
+    "condition": "good",
+    "pricePaid": 15600,
+    "date": "2024-07-04"
+  },
+  {
+    "id": "T0066",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2014,
+    "km": 279200,
+    "condition": "fair",
+    "pricePaid": 5600,
+    "date": "2024-07-08"
+  },
+  {
+    "id": "T0067",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2017,
+    "km": 99400,
+    "condition": "good",
+    "pricePaid": 10100,
+    "date": "2024-07-11"
+  },
+  {
+    "id": "T0068",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2024,
+    "km": 29000,
+    "condition": "fair",
+    "pricePaid": 23900,
+    "date": "2024-07-14"
+  },
+  {
+    "id": "T0069",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2023,
+    "km": 66100,
+    "condition": "excellent",
+    "pricePaid": 17300,
+    "date": "2024-07-25"
+  },
+  {
+    "id": "T0070",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2016,
+    "km": 221800,
+    "condition": "poor",
+    "pricePaid": 6700,
+    "date": "2024-08-06"
+  },
+  {
+    "id": "T0071",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2014,
+    "km": 235700,
+    "condition": "good",
+    "pricePaid": 5700,
+    "date": "2024-09-18"
+  },
+  {
+    "id": "T0072",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2016,
+    "km": 194000,
+    "condition": "poor",
+    "pricePaid": 6200,
+    "date": "2024-09-21"
+  },
+  {
+    "id": "T0073",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2016,
+    "km": 232600,
+    "condition": "poor",
+    "pricePaid": 6000,
+    "date": "2024-09-22"
+  },
+  {
+    "id": "T0074",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2020,
+    "km": 113400,
+    "condition": "fair",
+    "pricePaid": 21600,
+    "date": "2024-09-26"
+  },
+  {
+    "id": "T0075",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2014,
+    "km": 167400,
+    "condition": "fair",
+    "pricePaid": 7100,
+    "date": "2024-10-04"
+  },
+  {
+    "id": "T0076",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2016,
+    "km": 127600,
+    "condition": "good",
+    "pricePaid": 8400,
+    "date": "2024-10-07"
+  },
+  {
+    "id": "T0077",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2018,
+    "km": 171300,
+    "condition": "fair",
+    "pricePaid": 13100,
+    "date": "2024-10-22"
+  },
+  {
+    "id": "T0078",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2017,
+    "km": 134600,
+    "condition": "poor",
+    "pricePaid": 8900,
+    "date": "2024-10-28"
+  },
+  {
+    "id": "T0079",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 60200,
+    "condition": "fair",
+    "pricePaid": 20400,
+    "date": "2024-11-06"
+  },
+  {
+    "id": "T0080",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2016,
+    "km": 182800,
+    "condition": "excellent",
+    "pricePaid": 9500,
+    "date": "2024-11-14"
+  },
+  {
+    "id": "T0081",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2022,
+    "km": 62200,
+    "condition": "good",
+    "pricePaid": 21400,
+    "date": "2024-11-16"
+  },
+  {
+    "id": "T0082",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2014,
+    "km": 217400,
+    "condition": "excellent",
+    "pricePaid": 6500,
+    "date": "2024-11-18"
+  },
+  {
+    "id": "T0083",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2015,
+    "km": 112100,
+    "condition": "fair",
+    "pricePaid": 7200,
+    "date": "2024-11-19"
+  },
+  {
+    "id": "T0084",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2018,
+    "km": 168600,
+    "condition": "good",
+    "pricePaid": 11100,
+    "date": "2024-11-24"
+  },
+  {
+    "id": "T0085",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2016,
+    "km": 145400,
+    "condition": "fair",
+    "pricePaid": 8500,
+    "date": "2024-11-26"
+  },
+  {
+    "id": "T0086",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2023,
+    "km": 70300,
+    "condition": "good",
+    "pricePaid": 30400,
+    "date": "2024-11-29"
+  },
+  {
+    "id": "T0087",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2015,
+    "km": 218600,
+    "condition": "poor",
+    "pricePaid": 5100,
+    "date": "2024-11-30"
+  },
+  {
+    "id": "T0088",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2021,
+    "km": 112600,
+    "condition": "good",
+    "pricePaid": 12900,
+    "date": "2024-12-05"
+  },
+  {
+    "id": "T0089",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2017,
+    "km": 153600,
+    "condition": "good",
+    "pricePaid": 11600,
+    "date": "2024-12-16"
+  },
+  {
+    "id": "T0090",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2021,
+    "km": 96500,
+    "condition": "good",
+    "pricePaid": 26700,
+    "date": "2024-12-18"
+  },
+  {
+    "id": "T0091",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2020,
+    "km": 65900,
+    "condition": "fair",
+    "pricePaid": 16400,
+    "date": "2025-01-03"
+  },
+  {
+    "id": "T0092",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2014,
+    "km": 229500,
+    "condition": "poor",
+    "pricePaid": 6700,
+    "date": "2025-01-08"
+  },
+  {
+    "id": "T0093",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2015,
+    "km": 167300,
+    "condition": "excellent",
+    "pricePaid": 15500,
+    "date": "2025-01-11"
+  },
+  {
+    "id": "T0094",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2023,
+    "km": 69900,
+    "condition": "good",
+    "pricePaid": 20400,
+    "date": "2025-01-15"
+  },
+  {
+    "id": "T0095",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2020,
+    "km": 122000,
+    "condition": "good",
+    "pricePaid": 13600,
+    "date": "2025-01-18"
+  },
+  {
+    "id": "T0096",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2021,
+    "km": 51500,
+    "condition": "good",
+    "pricePaid": 24800,
+    "date": "2025-01-31"
+  },
+  {
+    "id": "T0097",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2024,
+    "km": 39800,
+    "condition": "fair",
+    "pricePaid": 17200,
+    "date": "2025-02-14"
+  },
+  {
+    "id": "T0098",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2014,
+    "km": 201600,
+    "condition": "good",
+    "pricePaid": 7200,
+    "date": "2025-02-17"
+  },
+  {
+    "id": "T0099",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2017,
+    "km": 129300,
+    "condition": "good",
+    "pricePaid": 12700,
+    "date": "2025-02-20"
+  },
+  {
+    "id": "T0100",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2015,
+    "km": 237900,
+    "condition": "good",
+    "pricePaid": 5400,
+    "date": "2025-02-21"
+  },
+  {
+    "id": "T0101",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2024,
+    "km": 40600,
+    "condition": "fair",
+    "pricePaid": 17100,
+    "date": "2025-03-08"
+  },
+  {
+    "id": "T0102",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2020,
+    "km": 77800,
+    "condition": "fair",
+    "pricePaid": 19800,
+    "date": "2025-03-13"
+  },
+  {
+    "id": "T0103",
+    "make": "Volkswagen",
+    "model": "Golf R",
+    "year": 2016,
+    "km": 189900,
+    "condition": "fair",
+    "pricePaid": 11700,
+    "date": "2025-03-21"
+  },
+  {
+    "id": "T0104",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2018,
+    "km": 156800,
+    "condition": "poor",
+    "pricePaid": 13700,
+    "date": "2025-03-21"
+  },
+  {
+    "id": "T0105",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "km": 119000,
+    "condition": "good",
+    "pricePaid": 11300,
+    "date": "2025-04-05"
+  },
+  {
+    "id": "T0106",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2015,
+    "km": 177500,
+    "condition": "fair",
+    "pricePaid": 6500,
+    "date": "2025-04-12"
+  },
+  {
+    "id": "T0107",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2015,
+    "km": 166200,
+    "condition": "good",
+    "pricePaid": 8200,
+    "date": "2025-04-19"
+  },
+  {
+    "id": "T0108",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2024,
+    "km": 21800,
+    "condition": "good",
+    "pricePaid": 31100,
+    "date": "2025-05-01"
+  },
+  {
+    "id": "T0109",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2023,
+    "km": 55400,
+    "condition": "poor",
+    "pricePaid": 15300,
+    "date": "2025-05-05"
+  },
+  {
+    "id": "T0110",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2019,
+    "km": 162900,
+    "condition": "good",
+    "pricePaid": 11900,
+    "date": "2025-05-31"
+  },
+  {
+    "id": "T0111",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2022,
+    "km": 81700,
+    "condition": "good",
+    "pricePaid": 25200,
+    "date": "2025-06-01"
+  },
+  {
+    "id": "T0112",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2019,
+    "km": 108300,
+    "condition": "good",
+    "pricePaid": 13800,
+    "date": "2025-06-14"
+  },
+  {
+    "id": "T0113",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2020,
+    "km": 140200,
+    "condition": "excellent",
+    "pricePaid": 10500,
+    "date": "2025-06-23"
+  },
+  {
+    "id": "T0114",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2021,
+    "km": 61500,
+    "condition": "good",
+    "pricePaid": 18300,
+    "date": "2025-06-25"
+  },
+  {
+    "id": "T0115",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2023,
+    "km": 33300,
+    "condition": "poor",
+    "pricePaid": 16900,
+    "date": "2025-06-28"
+  },
+  {
+    "id": "T0116",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2014,
+    "km": 254900,
+    "condition": "poor",
+    "pricePaid": 7100,
+    "date": "2025-07-23"
+  },
+  {
+    "id": "T0117",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2018,
+    "km": 155700,
+    "condition": "good",
+    "pricePaid": 12300,
+    "date": "2025-07-27"
+  },
+  {
+    "id": "T0118",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2018,
+    "km": 171000,
+    "condition": "excellent",
+    "pricePaid": 9600,
+    "date": "2025-07-28"
+  },
+  {
+    "id": "T0119",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2018,
+    "km": 129800,
+    "condition": "good",
+    "pricePaid": 20000,
+    "date": "2025-08-15"
+  },
+  {
+    "id": "T0120",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2021,
+    "km": 72200,
+    "condition": "good",
+    "pricePaid": 17500,
+    "date": "2025-08-21"
+  },
+  {
+    "id": "T0121",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2015,
+    "km": 150600,
+    "condition": "good",
+    "pricePaid": 10300,
+    "date": "2025-08-29"
+  },
+  {
+    "id": "T0122",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2021,
+    "km": 69200,
+    "condition": "excellent",
+    "pricePaid": 23700,
+    "date": "2025-09-01"
+  },
+  {
+    "id": "T0123",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2020,
+    "km": 136500,
+    "condition": "good",
+    "pricePaid": 11700,
+    "date": "2025-09-02"
+  },
+  {
+    "id": "T0124",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2016,
+    "km": 201600,
+    "condition": "poor",
+    "pricePaid": 7500,
+    "date": "2025-09-18"
+  },
+  {
+    "id": "T0125",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2015,
+    "km": 143700,
+    "condition": "good",
+    "pricePaid": 14200,
+    "date": "2025-09-22"
+  },
+  {
+    "id": "T0126",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2022,
+    "km": 86900,
+    "condition": "fair",
+    "pricePaid": 14700,
+    "date": "2025-09-28"
+  },
+  {
+    "id": "T0127",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2016,
+    "km": 230900,
+    "condition": "good",
+    "pricePaid": 6200,
+    "date": "2025-10-10"
+  },
+  {
+    "id": "T0128",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2017,
+    "km": 150100,
+    "condition": "poor",
+    "pricePaid": 9100,
+    "date": "2025-10-11"
+  },
+  {
+    "id": "T0129",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2019,
+    "km": 117900,
+    "condition": "excellent",
+    "pricePaid": 15600,
+    "date": "2025-10-25"
+  },
+  {
+    "id": "T0130",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2024,
+    "km": 31000,
+    "condition": "good",
+    "pricePaid": 29400,
+    "date": "2025-10-28"
+  },
+  {
+    "id": "T0131",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2016,
+    "km": 113100,
+    "condition": "fair",
+    "pricePaid": 8600,
+    "date": "2025-11-06"
+  },
+  {
+    "id": "T0132",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2017,
+    "km": 145400,
+    "condition": "excellent",
+    "pricePaid": 13800,
+    "date": "2025-11-12"
+  },
+  {
+    "id": "T0133",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2015,
+    "km": 236700,
+    "condition": "good",
+    "pricePaid": 7500,
+    "date": "2025-11-13"
+  },
+  {
+    "id": "T0134",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2024,
+    "km": 46500,
+    "condition": "poor",
+    "pricePaid": 27200,
+    "date": "2025-11-22"
+  },
+  {
+    "id": "T0135",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2019,
+    "km": 152200,
+    "condition": "fair",
+    "pricePaid": 14600,
+    "date": "2025-12-02"
+  },
+  {
+    "id": "T0136",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2022,
+    "km": 87900,
+    "condition": "excellent",
+    "pricePaid": 17000,
+    "date": "2025-12-06"
+  },
+  {
+    "id": "T0137",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2024,
+    "km": 20100,
+    "condition": "poor",
+    "pricePaid": 18800,
+    "date": "2025-12-07"
+  },
+  {
+    "id": "T0138",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2022,
+    "km": 80000,
+    "condition": "poor",
+    "pricePaid": 13200,
+    "date": "2025-12-08"
+  },
+  {
+    "id": "T0139",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2023,
+    "km": 55200,
+    "condition": "fair",
+    "pricePaid": 14300,
+    "date": "2025-12-12"
+  },
+  {
+    "id": "T0140",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2017,
+    "km": 190900,
+    "condition": "good",
+    "pricePaid": 9000,
+    "date": "2025-12-15"
+  },
+  {
+    "id": "T0141",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2014,
+    "km": 129900,
+    "condition": "good",
+    "pricePaid": 10100,
+    "date": "2025-12-27"
+  },
+  {
+    "id": "T0142",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2014,
+    "km": 232600,
+    "condition": "good",
+    "pricePaid": 6500,
+    "date": "2025-12-28"
+  },
+  {
+    "id": "T0143",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2022,
+    "km": 67000,
+    "condition": "good",
+    "pricePaid": 21700,
+    "date": "2025-12-28"
+  },
+  {
+    "id": "T0144",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2015,
+    "km": 207500,
+    "condition": "good",
+    "pricePaid": 8700,
+    "date": "2026-01-05"
+  },
+  {
+    "id": "T0145",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2020,
+    "km": 70100,
+    "condition": "poor",
+    "pricePaid": 17800,
+    "date": "2026-01-14"
+  },
+  {
+    "id": "T0146",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2016,
+    "km": 212200,
+    "condition": "fair",
+    "pricePaid": 5800,
+    "date": "2026-01-19"
+  },
+  {
+    "id": "T0147",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2020,
+    "km": 137100,
+    "condition": "fair",
+    "pricePaid": 12800,
+    "date": "2026-01-22"
+  },
+  {
+    "id": "T0148",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2024,
+    "km": 22500,
+    "condition": "good",
+    "pricePaid": 24300,
+    "date": "2026-01-26"
+  },
+  {
+    "id": "T0149",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2020,
+    "km": 76400,
+    "condition": "fair",
+    "pricePaid": 13500,
+    "date": "2026-01-29"
+  },
+  {
+    "id": "T0150",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2023,
+    "km": 39000,
+    "condition": "good",
+    "pricePaid": 15900,
+    "date": "2026-02-02"
+  },
+  {
+    "id": "T0151",
+    "make": "Volkswagen",
+    "model": "Golf",
+    "year": 2022,
+    "km": 71300,
+    "condition": "good",
+    "pricePaid": 17700,
+    "date": "2026-02-06"
+  },
+  {
+    "id": "T0152",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2023,
+    "km": 67400,
+    "condition": "excellent",
+    "pricePaid": 24000,
+    "date": "2026-02-11"
+  },
+  {
+    "id": "T0153",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2021,
+    "km": 101100,
+    "condition": "good",
+    "pricePaid": 21900,
+    "date": "2026-02-19"
+  },
+  {
+    "id": "T0154",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2017,
+    "km": 122300,
+    "condition": "poor",
+    "pricePaid": 10200,
+    "date": "2026-03-06"
+  },
+  {
+    "id": "T0155",
+    "make": "Toyota",
+    "model": "Supra",
+    "year": 2016,
+    "km": 233500,
+    "condition": "good",
+    "pricePaid": 14700,
+    "date": "2026-03-06"
+  },
+  {
+    "id": "T0156",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2024,
+    "km": 43000,
+    "condition": "good",
+    "pricePaid": 21100,
+    "date": "2026-03-07"
+  },
+  {
+    "id": "T0157",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2024,
+    "km": 27300,
+    "condition": "poor",
+    "pricePaid": 27400,
+    "date": "2026-03-09"
+  },
+  {
+    "id": "T0158",
+    "make": "Mazda",
+    "model": "MX-5",
+    "year": 2018,
+    "km": 152600,
+    "condition": "fair",
+    "pricePaid": 12000,
+    "date": "2026-03-12"
+  },
+  {
+    "id": "T0159",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2016,
+    "km": 173500,
+    "condition": "poor",
+    "pricePaid": 13000,
+    "date": "2026-03-18"
+  },
+  {
+    "id": "T0160",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2019,
+    "km": 76000,
+    "condition": "fair",
+    "pricePaid": 17800,
+    "date": "2026-03-18"
+  },
+  {
+    "id": "T0161",
+    "make": "Honda",
+    "model": "Odyssey",
+    "year": 2023,
+    "km": 65900,
+    "condition": "poor",
+    "pricePaid": 19600,
+    "date": "2026-03-19"
+  },
+  {
+    "id": "T0162",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2014,
+    "km": 206700,
+    "condition": "fair",
+    "pricePaid": 6300,
+    "date": "2026-03-24"
+  },
+  {
+    "id": "T0163",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2021,
+    "km": 51300,
+    "condition": "good",
+    "pricePaid": 21300,
+    "date": "2026-03-30"
+  },
+  {
+    "id": "T0164",
+    "make": "Subaru",
+    "model": "BRZ",
+    "year": 2020,
+    "km": 71200,
+    "condition": "fair",
+    "pricePaid": 15700,
+    "date": "2026-04-09"
+  },
+  {
+    "id": "T0165",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2023,
+    "km": 44800,
+    "condition": "poor",
+    "pricePaid": 13200,
+    "date": "2026-04-24"
+  },
+  {
+    "id": "T0166",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2016,
+    "km": 211300,
+    "condition": "good",
+    "pricePaid": 8000,
+    "date": "2026-04-28"
+  },
+  {
+    "id": "T0167",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2017,
+    "km": 166600,
+    "condition": "good",
+    "pricePaid": 7600,
+    "date": "2026-04-30"
+  },
+  {
+    "id": "T0168",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2021,
+    "km": 54500,
+    "condition": "good",
+    "pricePaid": 21200,
+    "date": "2026-05-02"
+  },
+  {
+    "id": "T0169",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2022,
+    "km": 82200,
+    "condition": "good",
+    "pricePaid": 17400,
+    "date": "2026-05-05"
+  },
+  {
+    "id": "T0170",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2014,
+    "km": 168900,
+    "condition": "poor",
+    "pricePaid": 6000,
+    "date": "2026-05-08"
+  },
+  {
+    "id": "T0171",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2018,
+    "km": 100700,
+    "condition": "fair",
+    "pricePaid": 10400,
+    "date": "2026-05-12"
+  },
+  {
+    "id": "T0172",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2023,
+    "km": 45400,
+    "condition": "good",
+    "pricePaid": 21600,
+    "date": "2026-05-13"
+  },
+  {
+    "id": "T0173",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2022,
+    "km": 48700,
+    "condition": "good",
+    "pricePaid": 21300,
+    "date": "2026-05-21"
+  },
+  {
+    "id": "T0174",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2021,
+    "km": 86300,
+    "condition": "good",
+    "pricePaid": 17000,
+    "date": "2026-05-23"
+  },
+  {
+    "id": "T0175",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2021,
+    "km": 69200,
+    "condition": "excellent",
+    "pricePaid": 19000,
+    "date": "2026-05-24"
+  },
+  {
+    "id": "T0176",
+    "make": "Toyota",
+    "model": "Supra",
+    "year": 2021,
+    "km": 94200,
+    "condition": "good",
+    "pricePaid": 29200,
+    "date": "2026-06-09"
+  },
+  {
+    "id": "T0177",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2016,
+    "km": 186400,
+    "condition": "good",
+    "pricePaid": 9900,
+    "date": "2026-06-25"
+  },
+  {
+    "id": "T0178",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2022,
+    "km": 67500,
+    "condition": "poor",
+    "pricePaid": 14500,
+    "date": "2026-06-26"
+  },
+  {
+    "id": "T0179",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2014,
+    "km": 185900,
+    "condition": "fair",
+    "pricePaid": 8100,
+    "date": "2026-07-06"
+  },
+  {
+    "id": "T0180",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2023,
+    "km": 66300,
+    "condition": "good",
+    "pricePaid": 15600,
+    "date": "2026-07-07"
+  },
+  {
+    "id": "T0181",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2014,
+    "km": 145500,
+    "condition": "fair",
+    "pricePaid": 6300,
+    "date": "2026-07-17"
+  },
+  {
+    "id": "T0182",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2024,
+    "km": 42200,
+    "condition": "good",
+    "pricePaid": 16900,
+    "date": "2026-07-19"
+  },
+  {
+    "id": "T0183",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2023,
+    "km": 70000,
+    "condition": "good",
+    "pricePaid": 19100,
+    "date": "2026-07-27"
+  },
+  {
+    "id": "T0184",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2022,
+    "km": 93700,
+    "condition": "poor",
+    "pricePaid": 10800,
+    "date": "2026-07-30"
+  },
+  {
+    "id": "T0185",
+    "make": "Honda",
+    "model": "CR-V",
+    "year": 2021,
+    "km": 78800,
+    "condition": "good",
+    "pricePaid": 19200,
+    "date": "2026-08-04"
+  },
+  {
+    "id": "T0186",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2015,
+    "km": 231000,
+    "condition": "fair",
+    "pricePaid": 6200,
+    "date": "2026-08-05"
+  },
+  {
+    "id": "T0187",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2014,
+    "km": 155900,
+    "condition": "good",
+    "pricePaid": 6500,
+    "date": "2026-09-08"
+  },
+  {
+    "id": "T0188",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2023,
+    "km": 36100,
+    "condition": "excellent",
+    "pricePaid": 28900,
+    "date": "2026-09-13"
+  },
+  {
+    "id": "T0189",
+    "make": "Mazda",
+    "model": "CX-5",
+    "year": 2014,
+    "km": 144500,
+    "condition": "good",
+    "pricePaid": 9600,
+    "date": "2026-09-23"
+  },
+  {
+    "id": "T0190",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2014,
+    "km": 263600,
+    "condition": "good",
+    "pricePaid": 5800,
+    "date": "2026-09-26"
+  },
+  {
+    "id": "T0191",
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2019,
+    "km": 132500,
+    "condition": "good",
+    "pricePaid": 11000,
+    "date": "2026-10-02"
+  },
+  {
+    "id": "T0192",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2015,
+    "km": 158000,
+    "condition": "excellent",
+    "pricePaid": 12700,
+    "date": "2026-10-03"
+  },
+  {
+    "id": "T0193",
+    "make": "Toyota",
+    "model": "Highlander",
+    "year": 2016,
+    "km": 134400,
+    "condition": "fair",
+    "pricePaid": 15200,
+    "date": "2026-10-08"
+  },
+  {
+    "id": "T0194",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2024,
+    "km": 24200,
+    "condition": "good",
+    "pricePaid": 24700,
+    "date": "2026-10-22"
+  },
+  {
+    "id": "T0195",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 52200,
+    "condition": "excellent",
+    "pricePaid": 25400,
+    "date": "2026-10-24"
+  },
+  {
+    "id": "T0196",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2023,
+    "km": 61600,
+    "condition": "poor",
+    "pricePaid": 16200,
+    "date": "2026-10-25"
+  },
+  {
+    "id": "T0197",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2023,
+    "km": 64000,
+    "condition": "fair",
+    "pricePaid": 14900,
+    "date": "2026-10-29"
+  },
+  {
+    "id": "T0198",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2017,
+    "km": 147700,
+    "condition": "fair",
+    "pricePaid": 8300,
+    "date": "2026-11-10"
+  },
+  {
+    "id": "T0199",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2019,
+    "km": 152000,
+    "condition": "fair",
+    "pricePaid": 13700,
+    "date": "2026-11-11"
+  },
+  {
+    "id": "T0200",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2024,
+    "km": 39100,
+    "condition": "good",
+    "pricePaid": 22100,
+    "date": "2026-11-17"
+  }
+]
