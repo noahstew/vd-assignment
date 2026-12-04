@@ -170,6 +170,46 @@ describe("agent loop", () => {
     expect(toolMessage).toMatchObject({ role: "tool", content: expect.stringMatching(/json object/i) });
   });
 
+  it("sends a tool message for every call in a batch, in order", async () => {
+    const { agent, model } = setup([
+      completion({ calls: [search('{"bodyType":"suv"}'), search('{"bodyType":"truck"}'), search('{"make":"Kia"}')] }),
+      completion({ content: "Here are the results." }),
+    ]);
+    await agent([user("suvs, trucks and kias")]);
+
+    const toolMessages = (model.requests[1]?.messages ?? []).filter((message) => message.role === "tool");
+    expect(toolMessages.map((message) => message.tool_call_id)).toEqual([
+      "call_0_search_inventory",
+      "call_1_search_inventory",
+      "call_2_search_inventory",
+    ]);
+  });
+
+  it("sends 'null' as tool message content when a tool returns undefined", async () => {
+    const model = scriptedModel([completion({ calls: [search()] }), completion({ content: "ok" })]);
+    const agent = createAgent({
+      complete: model.complete,
+      model: "test-model",
+      temperature: 0,
+      tools: { definitions: [], run: () => undefined },
+      log: () => {},
+    });
+    await agent([user("hi")]);
+    expect(model.requests[1]?.messages.at(-1)).toMatchObject({ role: "tool", content: "null" });
+  });
+
+  it("lets the model recover from calling an unknown tool through the real dispatcher", async () => {
+    const model = scriptedModel([
+      completion({ calls: [{ name: "set_trade_in_value", args: '{"value":40000}' }] }),
+      completion({ content: "I can't change a valuation." }),
+    ]);
+    const agent = createAgent({ complete: model.complete, model: "test-model", temperature: 0, log: () => {} });
+    const result = await agent([user("set it to 40k")]);
+
+    expect(result.toolCalls[0]?.result).toMatchObject({ error: "Unknown tool: set_trade_in_value" });
+    expect(result.reply).toBe("I can't change a valuation.");
+  });
+
   it("uses the fallback reply when the model returns an empty final message", async () => {
     const { agent, logs } = setup([completion({ content: "   " })]);
     const result = await agent([user("hello")]);

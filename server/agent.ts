@@ -118,7 +118,8 @@ export function createAgent(options: AgentOptions): Agent {
         const record = executeToolCall(call, tools);
         toolCalls.push(record);
         log({ event: "tool_call", tool: record.name, args: record.args, result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
-        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(record.result) });
+        // JSON.stringify(undefined) is undefined, which the API rejects as tool message content.
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(record.result) ?? "null" });
       }
     }
   };
