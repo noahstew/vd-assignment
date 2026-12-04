@@ -13,7 +13,8 @@ export function useRoute(): { route: Route; navigate: (route: PageRoute) => void
 
   const navigate = useCallback((next: PageRoute) => {
     const path = pathForRoute(next);
-    if (window.location.pathname !== path) window.history.pushState(null, "", path);
+    // Compare routes, not paths, so /demo/ -> Demo doesn't push a duplicate entry.
+    if (routeFromPath(window.location.pathname) !== next) window.history.pushState(null, "", path);
     setRoute(next);
     window.scrollTo(0, 0);
   }, []);
