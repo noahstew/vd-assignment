@@ -14,9 +14,10 @@
     "test": "tsx scripts/test.ts run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p client",
     "eval": "tsx evals/run.ts",
-    "build": "vite build --config client/vite.config.ts && tsc -p tsconfig.build.json",
+    "build": "npm run build:client && tsc -p tsconfig.build.json",
     "start": "node dist/server/index.js",
-    "workflow": "echo \"npm run workflow is implemented in F9\" && exit 1"
+    "workflow": "echo \"npm run workflow is implemented in F9\" && exit 1",
+    "build:client": "vite build --config client/vite.config.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

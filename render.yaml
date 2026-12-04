@@ -1,0 +1,32 @@
+# Render Blueprint: the API as a web service and the React app as a static site.
+# Secrets and URLs use sync: false, so Render asks for them when the Blueprint is first created
+# and they are never stored in the repo. See README "Deploy".
+services:
+  - type: web
+    name: trade-in-agent-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: TOGETHER_API_KEY
+        sync: false
+      - key: TOGETHER_MODEL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+
+  - type: web
+    name: trade-in-agent-client
+    runtime: static
+    buildCommand: npm ci && npm run build:client
+    staticPublishPath: ./client/dist
+    routes:
+      # Client-side routes such as /workflow are served by index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        sync: false
