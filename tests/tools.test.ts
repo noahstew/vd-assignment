@@ -183,6 +183,10 @@ describe("redactToolArgs", () => {
     ).toEqual({ customerName: "[redacted]", contact: "[redacted]", notes: "[redacted]", carsOfInterest: ["STK-1001"] });
   });
 
+  it("hides create_lead args entirely when they did not parse as an object", () => {
+    expect(redactToolArgs("create_lead", '{"customerName":"Jo Lee","contact":"jo@x.com",')).toBe("[redacted]");
+  });
+
   it("leaves other tools' args unchanged", () => {
     const args = { bodyType: "suv", maxPrice: 30000 };
     expect(redactToolArgs("search_inventory", args)).toBe(args);

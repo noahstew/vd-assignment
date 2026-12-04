@@ -142,7 +142,9 @@ const PERSONAL_FIELDS: Readonly<Record<string, readonly string[]>> = {
 /** Tool arguments safe for the step log: the customer's name, contact details and free-text notes are replaced. */
 export function redactToolArgs(name: string, args: unknown): unknown {
   const fields = Object.hasOwn(PERSONAL_FIELDS, name) ? PERSONAL_FIELDS[name] : undefined;
-  if (!fields || !isPlainObject(args)) return args;
+  if (!fields) return args;
+  // Unparsed arguments arrive as the raw string the model sent, which can hold the same details.
+  if (!isPlainObject(args)) return "[redacted]";
   return Object.fromEntries(Object.entries(args).map(([key, value]) => [key, fields.includes(key) ? "[redacted]" : value]));
 }
 
