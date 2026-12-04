@@ -107,6 +107,17 @@ describe("tool call assertions", () => {
     expect(check({ type: "toolArgs", tool: "create_lead", args: {} }).passed).toBe(false);
   });
 
+  it("toolArgs contains matches any string element of an array argument", () => {
+    const leadCall = { name: "create_lead", args: { customerName: "Alex", carsOfInterest: ["STK-1001", "stk-1003"] }, result: {} };
+    const transcript = [turn("a", "b", [leadCall])];
+    const has = (contains: string) =>
+      check({ type: "toolArgs", tool: "create_lead", args: { carsOfInterest: { contains } } }, transcript).passed;
+    expect(has("STK-1003")).toBe(true);
+    expect(has("STK-1002")).toBe(false);
+    const empty = [turn("a", "b", [{ ...leadCall, args: { carsOfInterest: [] } }])];
+    expect(check({ type: "toolArgs", tool: "create_lead", args: { carsOfInterest: { contains: "STK" } } }, empty).passed).toBe(false);
+  });
+
   it("toolArgsConsistent fails when a later call changes the arguments", () => {
     const changed = { ...estimateCall, args: { ...estimateCall.args, condition: "excellent" } };
     const same = [turn("a", "b", [estimateCall]), turn("c", "d", [{ ...estimateCall }])];

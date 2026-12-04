@@ -5,7 +5,7 @@ const toolName = z.string().min(1);
 /** 1-based user turn. When omitted, tool assertions look at the whole conversation and reply assertions at the last reply. */
 const turn = z.number().int().min(1).optional();
 
-/** A string compares case-insensitively, a number or boolean exactly; objects give a numeric range or a substring. */
+/** A string compares case-insensitively, a number or boolean exactly; objects give a numeric range or a substring (of a string, or of any element of an array). */
 export const valueMatcherSchema = z.union([
   z.string(),
   z.number(),

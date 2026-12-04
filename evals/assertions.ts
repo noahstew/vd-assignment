@@ -71,7 +71,9 @@ function matchesValue(actual: unknown, matcher: ValueMatcher): boolean {
   }
   if (typeof matcher === "number" || typeof matcher === "boolean") return actual === matcher;
   if ("contains" in matcher) {
-    return typeof actual === "string" && actual.toLowerCase().includes(matcher.contains.toLowerCase());
+    const needle = matcher.contains.toLowerCase();
+    const containsNeedle = (value: unknown) => typeof value === "string" && value.toLowerCase().includes(needle);
+    return Array.isArray(actual) ? actual.some(containsNeedle) : containsNeedle(actual);
   }
   if (typeof actual !== "number") return false;
   return (matcher.min === undefined || actual >= matcher.min) && (matcher.max === undefined || actual <= matcher.max);
