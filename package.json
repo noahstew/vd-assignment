@@ -11,7 +11,7 @@
     "dev:server": "tsx watch server/index.ts",
     "dev:client": "vite --config client/vite.config.ts",
     "generate": "tsx data/generate.ts",
-    "test": "vitest run",
+    "test": "tsx scripts/test.ts run",
     "typecheck": "tsc --noEmit && tsc --noEmit -p client",
     "eval": "echo \"npm run eval is implemented in F2\" && exit 1",
     "build": "vite build --config client/vite.config.ts && tsc -p tsconfig.build.json",
