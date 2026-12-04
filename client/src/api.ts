@@ -6,7 +6,7 @@ export const HEALTH_URL = `${API_BASE}/api/health`;
 
 export type ChatResult =
   | { ok: true; sessionId: string; reply: string }
-  /** unavailable: network error, timeout or 5xx. expired: the server no longer has this conversation. rejected: any other 4xx. */
+  /** unavailable: network error, timeout or a 5xx from the host. expired: the server no longer has this conversation. rejected: the API refused or failed the turn. */
   | { ok: false; kind: "unavailable" | "expired" | "rejected"; message: string };
 
 const UNAVAILABLE = "We couldn't reach the server. Your message is still in the box; please try again once it's connected.";
@@ -31,8 +31,11 @@ export async function sendChat(message: string, sessionId: string | undefined): 
   }
 
   const body: unknown = await res.json().catch(() => undefined);
-  if (res.status >= 500) return { ok: false, kind: "unavailable", message: readString(body, "error") ?? UNAVAILABLE };
   const error = readString(body, "error") ?? "Something went wrong. Please try again.";
+  // Our API answered but the model call failed: the server is up, so don't show the "starting up" banner.
+  if (readString(body, "code") === "agent_failed") return { ok: false, kind: "rejected", message: error };
+  // Any other 5xx, including the host's own 502/503 while the service is asleep or restarting.
+  if (res.status >= 500) return { ok: false, kind: "unavailable", message: UNAVAILABLE };
   if (res.status === 410) return { ok: false, kind: "expired", message: error };
   if (!res.ok) return { ok: false, kind: "rejected", message: error };
 
