@@ -246,3 +246,36 @@ button.example:not(:disabled):hover {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.reply-text {
+  margin: 0;
+}
+
+.reply-text + .reply-text,
+.reply-table-wrap + .reply-text,
+.reply-text + .reply-table-wrap {
+  margin-top: 0.6rem;
+}
+
+.reply-table-wrap {
+  overflow-x: auto;
+}
+
+.reply-table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  background: var(--surface);
+}
+
+.reply-table th,
+.reply-table td {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.reply-table th {
+  background: var(--user);
+  font-weight: 600;
+}

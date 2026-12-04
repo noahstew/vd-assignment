@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { HEALTH_URL, sendChat } from "./api";
+import { replyBlocks } from "./replyBlocks";
 import { useServerStatus } from "./useServerStatus";
 import type { ServerStatus } from "./serverStatus";
 
@@ -19,6 +20,40 @@ interface Message {
 /** Renders the model's **bold** as <strong>; everything else stays plain text (never parsed as HTML). */
 function withBold(text: string) {
   return text.split(/\*\*(.+?)\*\*/g).map((part, index) => (index % 2 === 1 ? <strong key={index}>{part}</strong> : part));
+}
+
+/** An assistant reply: text runs plus markdown tables shown as real tables. Never parsed as HTML. */
+function AssistantReply({ content }: { content: string }) {
+  return replyBlocks(content).map((block, index) =>
+    block.type === "text" ? (
+      <p key={index} className="reply-text">
+        {withBold(block.text)}
+      </p>
+    ) : (
+      <div key={index} className="reply-table-wrap">
+        <table className="reply-table">
+          <thead>
+            <tr>
+              {block.header.map((cell, column) => (
+                <th key={column} scope="col">
+                  {withBold(cell)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, column) => (
+                  <td key={column}>{withBold(cell)}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ),
+  );
 }
 
 function ServerBanner({ phase, elapsedSeconds, slow }: ServerStatus) {
@@ -143,7 +178,7 @@ export function App() {
         {messages.map((message, index) => (
           <div key={index} className={`message message-${message.role}`}>
             <span className="visually-hidden">{message.role === "user" ? "You:" : "Assistant:"}</span>
-            {message.role === "assistant" ? withBold(message.content) : message.content}
+            {message.role === "assistant" ? <AssistantReply content={message.content} /> : message.content}
           </div>
         ))}
         {sending && (
