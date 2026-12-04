@@ -1,14 +1,14 @@
 import "dotenv/config";
-import express from "express";
+import { createTogetherAgent } from "./agent.js";
+import { createApp } from "./app.js";
 
-const app = express();
 const port = Number(process.env.PORT ?? 3000);
+const clientOrigin = process.env.CLIENT_ORIGIN ?? "http://localhost:5173";
 
-// Answers without touching the model so the host and client can check liveness cheaply.
-app.get("/api/health", (_req, res) => {
-  res.json({ ok: true });
-});
+const app = createApp({ agent: createTogetherAgent(), clientOrigin });
+// One proxy hop on Render, so the rate limit keys on the visitor's IP rather than the proxy's.
+app.set("trust proxy", 1);
 
 app.listen(port, () => {
-  console.log(JSON.stringify({ event: "server_started", port }));
+  console.log(JSON.stringify({ event: "server_started", port, clientOrigin }));
 });
