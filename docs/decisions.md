@@ -155,3 +155,17 @@ Design decisions and rejected alternatives, newest at the bottom.
 - Decision: `client/src/serverStatus.ts` holds the polling (health check every 3 s with a 5 s timeout, "Connected" for 3 s, slow message after 2 minutes, restart on a failed request) with no React. `useServerStatus` only starts it on mount, stops it on unmount, and reads it with `useSyncExternalStore`. The tests run the module with Vitest fake timers and a mocked `fetch`.
 - Rejected: Testing the hook itself, which needs jsdom and a React testing library (dependencies the project avoids); polling on a fixed interval (a hung check could overlap the next one, so the next check is scheduled 3 s after the previous one finishes).
 - Why: The timing rules are where the bugs would be, and a plain module tests them without extra dependencies. A generation counter discards a health check that finishes after a restart or stop, which also covers React StrictMode mounting the hook twice in development.
+
+## D23: A pathname router in the app, with the chat and the server check owned by the shell
+- Date: 2026-12-03
+- Feature: F9
+- Decision: Three routes (`/`, `/demo`, `/workflow`) come from `routeFromPath(window.location.pathname)`, with `history.pushState` and `popstate` in a small `useRoute` hook. The app shell owns `useServerStatus`, so the health check starts on any page. The Demo stays mounted (hidden) on other tabs, so a conversation survives switching. The Workflow page and its ~200 kB `workflow.json` load as a separate chunk.
+- Rejected: A routing library (a dependency for three routes); hash routes (uglier URLs, and the static host already rewrites `/*` to `index.html`); unmounting the chat on other tabs (loses the conversation and session id); starting the health check only on Demo (a visitor reading About would then wait up to a minute for a cold start).
+- Why: Fewest moving parts for the spec. Visitors land on About, and the free API takes up to a minute to wake, so starting the check there hides most of the cold start.
+
+## D24: workflow.json is generated from the repo, committed, and eval runs are assigned to features by tag time
+- Date: 2026-12-03
+- Feature: F9
+- Decision: `npm run workflow` parses `docs/features.md` (the feature list), `docs/build-log.md`, `docs/decisions.md`, the git log and tags, and `evals/results/*.json` with pure, unit-tested functions, and writes `client/src/workflow.json`, which is committed. An eval run belongs to the first feature whose `Fx-done` tag is at or after it, or else the next untagged feature. The chart plots the pass rate, not the count. Eval results are reduced to case names and failed-assertion messages, and no author emails are read.
+- Rejected: Reading git at build time on the host (Render may clone shallowly); assigning runs by the `eval(Fx)` commits that reference them (not every run has a commit, e.g. F7's intermediate runs); plotting the raw passed count (the suite grew from 10 to 20 cases in F7, which would look like a jump in quality).
+- Why: The page must show the real history, and every number on it must be checkable against the repo. Because the file is committed, it lags by the commit that regenerates it, so it is regenerated after the build log entry and before the tag.
