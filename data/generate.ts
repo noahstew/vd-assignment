@@ -8,6 +8,7 @@ export const SEED = 20261203;
 const CURRENT_YEAR = 2026;
 const TRADE_IN_START = Date.UTC(2023, 0, 1);
 const TRADE_IN_DAYS = 1430; // ~3.9 years of history, ending before Dec 2026
+const DAY_MS = 86400000;
 
 interface ModelSpec {
   make: string;
@@ -93,7 +94,10 @@ function generateTradeIns(rng: Rng): TradeIn[] {
       const condition = randomCondition(rng);
       const wholesale = WHOLESALE_DISCOUNT * baseValue(spec, year, km) * CONDITION_FACTOR[condition];
       const noise = 0.93 + rng() * 0.14;
-      const date = new Date(TRADE_IN_START + intBetween(rng, 0, TRADE_IN_DAYS) * 86400000);
+      // A car can't be traded in before its model year starts, so its window may begin later.
+      const windowStart = Math.max(TRADE_IN_START, Date.UTC(year, 0, 1));
+      const windowDays = TRADE_IN_DAYS - (windowStart - TRADE_IN_START) / DAY_MS;
+      const date = new Date(windowStart + (intBetween(rng, 0, TRADE_IN_DAYS) % (windowDays + 1)) * DAY_MS);
       rows.push({
         id: "",
         make: spec.make,

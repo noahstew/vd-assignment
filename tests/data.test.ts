@@ -55,6 +55,13 @@ describe("data generator", () => {
 describe("dataset requirements", () => {
   const byModel = groupByModel(tradeIns);
 
+  it("never dates a trade-in before its model year", () => {
+    for (const row of tradeIns) {
+      expect(Number(row.date.slice(0, 4)), row.id).toBeGreaterThanOrEqual(row.year);
+      expect(row.date >= "2023-01-01" && row.date <= "2026-12-01", row.id).toBe(true);
+    }
+  });
+
   it("includes several models with only 1-2 trade-in records", () => {
     const rare = [...byModel.values()].filter((rows) => rows.length <= 2);
     expect(rare.length).toBeGreaterThanOrEqual(3);

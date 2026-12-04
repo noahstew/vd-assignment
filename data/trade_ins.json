@@ -231,16 +231,6 @@
   },
   {
     "id": "T0024",
-    "make": "Subaru",
-    "model": "BRZ",
-    "year": 2024,
-    "km": 29700,
-    "condition": "good",
-    "pricePaid": 23300,
-    "date": "2023-08-18"
-  },
-  {
-    "id": "T0025",
     "make": "Honda",
     "model": "Civic",
     "year": 2014,
@@ -250,7 +240,7 @@
     "date": "2023-08-23"
   },
   {
-    "id": "T0026",
+    "id": "T0025",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2023,
@@ -260,7 +250,7 @@
     "date": "2023-08-26"
   },
   {
-    "id": "T0027",
+    "id": "T0026",
     "make": "Honda",
     "model": "Civic",
     "year": 2017,
@@ -270,7 +260,7 @@
     "date": "2023-09-22"
   },
   {
-    "id": "T0028",
+    "id": "T0027",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2023,
@@ -280,7 +270,7 @@
     "date": "2023-09-24"
   },
   {
-    "id": "T0029",
+    "id": "T0028",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2015,
@@ -290,7 +280,7 @@
     "date": "2023-10-04"
   },
   {
-    "id": "T0030",
+    "id": "T0029",
     "make": "Ford",
     "model": "F-150",
     "year": 2023,
@@ -300,7 +290,7 @@
     "date": "2023-10-22"
   },
   {
-    "id": "T0031",
+    "id": "T0030",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2015,
@@ -310,7 +300,7 @@
     "date": "2023-10-24"
   },
   {
-    "id": "T0032",
+    "id": "T0031",
     "make": "Ford",
     "model": "F-150",
     "year": 2022,
@@ -320,7 +310,7 @@
     "date": "2023-11-09"
   },
   {
-    "id": "T0033",
+    "id": "T0032",
     "make": "Toyota",
     "model": "Camry",
     "year": 2021,
@@ -330,7 +320,7 @@
     "date": "2023-11-21"
   },
   {
-    "id": "T0034",
+    "id": "T0033",
     "make": "Toyota",
     "model": "Camry",
     "year": 2022,
@@ -340,7 +330,7 @@
     "date": "2023-11-22"
   },
   {
-    "id": "T0035",
+    "id": "T0034",
     "make": "Honda",
     "model": "CR-V",
     "year": 2018,
@@ -350,7 +340,7 @@
     "date": "2023-12-03"
   },
   {
-    "id": "T0036",
+    "id": "T0035",
     "make": "Honda",
     "model": "Odyssey",
     "year": 2014,
@@ -360,7 +350,7 @@
     "date": "2023-12-04"
   },
   {
-    "id": "T0037",
+    "id": "T0036",
     "make": "Honda",
     "model": "Civic",
     "year": 2023,
@@ -370,7 +360,7 @@
     "date": "2023-12-09"
   },
   {
-    "id": "T0038",
+    "id": "T0037",
     "make": "Honda",
     "model": "CR-V",
     "year": 2020,
@@ -378,6 +368,16 @@
     "condition": "fair",
     "pricePaid": 14500,
     "date": "2023-12-25"
+  },
+  {
+    "id": "T0038",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2024,
+    "km": 20100,
+    "condition": "poor",
+    "pricePaid": 18800,
+    "date": "2024-01-06"
   },
   {
     "id": "T0039",
@@ -451,13 +451,13 @@
   },
   {
     "id": "T0046",
-    "make": "Hyundai",
-    "model": "Tucson",
+    "make": "Ford",
+    "model": "Escape",
     "year": 2024,
-    "km": 23500,
+    "km": 22500,
     "condition": "good",
-    "pricePaid": 24400,
-    "date": "2024-03-07"
+    "pricePaid": 24300,
+    "date": "2024-02-25"
   },
   {
     "id": "T0047",
@@ -481,16 +481,6 @@
   },
   {
     "id": "T0049",
-    "make": "Hyundai",
-    "model": "Elantra",
-    "year": 2024,
-    "km": 35600,
-    "condition": "fair",
-    "pricePaid": 15600,
-    "date": "2024-03-27"
-  },
-  {
-    "id": "T0050",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2020,
@@ -500,17 +490,7 @@
     "date": "2024-03-30"
   },
   {
-    "id": "T0051",
-    "make": "Toyota",
-    "model": "Corolla",
-    "year": 2024,
-    "km": 39300,
-    "condition": "excellent",
-    "pricePaid": 18500,
-    "date": "2024-03-31"
-  },
-  {
-    "id": "T0052",
+    "id": "T0050",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2018,
@@ -518,6 +498,26 @@
     "condition": "fair",
     "pricePaid": 11700,
     "date": "2024-04-02"
+  },
+  {
+    "id": "T0051",
+    "make": "Ford",
+    "model": "Escape",
+    "year": 2024,
+    "km": 43000,
+    "condition": "good",
+    "pricePaid": 21100,
+    "date": "2024-04-05"
+  },
+  {
+    "id": "T0052",
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2024,
+    "km": 27300,
+    "condition": "poor",
+    "pricePaid": 27400,
+    "date": "2024-04-07"
   },
   {
     "id": "T0053",
@@ -672,16 +672,6 @@
   {
     "id": "T0068",
     "make": "Toyota",
-    "model": "RAV4",
-    "year": 2024,
-    "km": 29000,
-    "condition": "fair",
-    "pricePaid": 23900,
-    "date": "2024-07-14"
-  },
-  {
-    "id": "T0069",
-    "make": "Toyota",
     "model": "Corolla",
     "year": 2023,
     "km": 66100,
@@ -690,7 +680,7 @@
     "date": "2024-07-25"
   },
   {
-    "id": "T0070",
+    "id": "T0069",
     "make": "Honda",
     "model": "CR-V",
     "year": 2016,
@@ -700,7 +690,27 @@
     "date": "2024-08-06"
   },
   {
+    "id": "T0070",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2024,
+    "km": 42200,
+    "condition": "good",
+    "pricePaid": 16900,
+    "date": "2024-08-17"
+  },
+  {
     "id": "T0071",
+    "make": "Subaru",
+    "model": "BRZ",
+    "year": 2024,
+    "km": 29700,
+    "condition": "good",
+    "pricePaid": 23300,
+    "date": "2024-08-17"
+  },
+  {
+    "id": "T0072",
     "make": "Hyundai",
     "model": "Elantra",
     "year": 2014,
@@ -710,7 +720,7 @@
     "date": "2024-09-18"
   },
   {
-    "id": "T0072",
+    "id": "T0073",
     "make": "Honda",
     "model": "Civic",
     "year": 2016,
@@ -720,7 +730,7 @@
     "date": "2024-09-21"
   },
   {
-    "id": "T0073",
+    "id": "T0074",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2016,
@@ -730,7 +740,7 @@
     "date": "2024-09-22"
   },
   {
-    "id": "T0074",
+    "id": "T0075",
     "make": "Ford",
     "model": "F-150",
     "year": 2020,
@@ -740,7 +750,7 @@
     "date": "2024-09-26"
   },
   {
-    "id": "T0075",
+    "id": "T0076",
     "make": "Honda",
     "model": "Civic",
     "year": 2014,
@@ -750,7 +760,7 @@
     "date": "2024-10-04"
   },
   {
-    "id": "T0076",
+    "id": "T0077",
     "make": "Hyundai",
     "model": "Elantra",
     "year": 2016,
@@ -760,7 +770,7 @@
     "date": "2024-10-07"
   },
   {
-    "id": "T0077",
+    "id": "T0078",
     "make": "Honda",
     "model": "Odyssey",
     "year": 2018,
@@ -770,7 +780,7 @@
     "date": "2024-10-22"
   },
   {
-    "id": "T0078",
+    "id": "T0079",
     "make": "Toyota",
     "model": "Camry",
     "year": 2017,
@@ -780,7 +790,7 @@
     "date": "2024-10-28"
   },
   {
-    "id": "T0079",
+    "id": "T0080",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2023,
@@ -790,7 +800,7 @@
     "date": "2024-11-06"
   },
   {
-    "id": "T0080",
+    "id": "T0081",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2016,
@@ -800,7 +810,7 @@
     "date": "2024-11-14"
   },
   {
-    "id": "T0081",
+    "id": "T0082",
     "make": "Honda",
     "model": "CR-V",
     "year": 2022,
@@ -810,7 +820,7 @@
     "date": "2024-11-16"
   },
   {
-    "id": "T0082",
+    "id": "T0083",
     "make": "Hyundai",
     "model": "Elantra",
     "year": 2014,
@@ -820,7 +830,7 @@
     "date": "2024-11-18"
   },
   {
-    "id": "T0083",
+    "id": "T0084",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2015,
@@ -830,7 +840,17 @@
     "date": "2024-11-19"
   },
   {
-    "id": "T0084",
+    "id": "T0085",
+    "make": "Toyota",
+    "model": "Camry",
+    "year": 2024,
+    "km": 24200,
+    "condition": "good",
+    "pricePaid": 24700,
+    "date": "2024-11-20"
+  },
+  {
+    "id": "T0086",
     "make": "Ford",
     "model": "Escape",
     "year": 2018,
@@ -840,7 +860,7 @@
     "date": "2024-11-24"
   },
   {
-    "id": "T0085",
+    "id": "T0087",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2016,
@@ -850,7 +870,7 @@
     "date": "2024-11-26"
   },
   {
-    "id": "T0086",
+    "id": "T0088",
     "make": "Ford",
     "model": "F-150",
     "year": 2023,
@@ -860,7 +880,7 @@
     "date": "2024-11-29"
   },
   {
-    "id": "T0087",
+    "id": "T0089",
     "make": "Honda",
     "model": "Civic",
     "year": 2015,
@@ -870,7 +890,7 @@
     "date": "2024-11-30"
   },
   {
-    "id": "T0088",
+    "id": "T0090",
     "make": "Honda",
     "model": "Civic",
     "year": 2021,
@@ -880,7 +900,7 @@
     "date": "2024-12-05"
   },
   {
-    "id": "T0089",
+    "id": "T0091",
     "make": "Honda",
     "model": "CR-V",
     "year": 2017,
@@ -890,7 +910,17 @@
     "date": "2024-12-16"
   },
   {
-    "id": "T0090",
+    "id": "T0092",
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2024,
+    "km": 39100,
+    "condition": "good",
+    "pricePaid": 22100,
+    "date": "2024-12-16"
+  },
+  {
+    "id": "T0093",
     "make": "Ford",
     "model": "F-150",
     "year": 2021,
@@ -900,7 +930,7 @@
     "date": "2024-12-18"
   },
   {
-    "id": "T0091",
+    "id": "T0094",
     "make": "Toyota",
     "model": "Camry",
     "year": 2020,
@@ -910,7 +940,7 @@
     "date": "2025-01-03"
   },
   {
-    "id": "T0092",
+    "id": "T0095",
     "make": "Honda",
     "model": "CR-V",
     "year": 2014,
@@ -920,7 +950,7 @@
     "date": "2025-01-08"
   },
   {
-    "id": "T0093",
+    "id": "T0096",
     "make": "Honda",
     "model": "Odyssey",
     "year": 2015,
@@ -930,7 +960,7 @@
     "date": "2025-01-11"
   },
   {
-    "id": "T0094",
+    "id": "T0097",
     "make": "Toyota",
     "model": "Camry",
     "year": 2023,
@@ -940,7 +970,7 @@
     "date": "2025-01-15"
   },
   {
-    "id": "T0095",
+    "id": "T0098",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2020,
@@ -950,7 +980,7 @@
     "date": "2025-01-18"
   },
   {
-    "id": "T0096",
+    "id": "T0099",
     "make": "Toyota",
     "model": "Tacoma",
     "year": 2021,
@@ -960,17 +990,7 @@
     "date": "2025-01-31"
   },
   {
-    "id": "T0097",
-    "make": "Mazda",
-    "model": "Mazda3",
-    "year": 2024,
-    "km": 39800,
-    "condition": "fair",
-    "pricePaid": 17200,
-    "date": "2025-02-14"
-  },
-  {
-    "id": "T0098",
+    "id": "T0100",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2014,
@@ -980,7 +1000,7 @@
     "date": "2025-02-17"
   },
   {
-    "id": "T0099",
+    "id": "T0101",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2017,
@@ -990,7 +1010,7 @@
     "date": "2025-02-20"
   },
   {
-    "id": "T0100",
+    "id": "T0102",
     "make": "Hyundai",
     "model": "Elantra",
     "year": 2015,
@@ -1000,17 +1020,17 @@
     "date": "2025-02-21"
   },
   {
-    "id": "T0101",
-    "make": "Honda",
-    "model": "Civic",
+    "id": "T0103",
+    "make": "Hyundai",
+    "model": "Tucson",
     "year": 2024,
-    "km": 40600,
-    "condition": "fair",
-    "pricePaid": 17100,
-    "date": "2025-03-08"
+    "km": 23500,
+    "condition": "good",
+    "pricePaid": 24400,
+    "date": "2025-03-07"
   },
   {
-    "id": "T0102",
+    "id": "T0104",
     "make": "Toyota",
     "model": "Tacoma",
     "year": 2020,
@@ -1020,7 +1040,7 @@
     "date": "2025-03-13"
   },
   {
-    "id": "T0103",
+    "id": "T0105",
     "make": "Volkswagen",
     "model": "Golf R",
     "year": 2016,
@@ -1030,7 +1050,7 @@
     "date": "2025-03-21"
   },
   {
-    "id": "T0104",
+    "id": "T0106",
     "make": "Ford",
     "model": "F-150",
     "year": 2018,
@@ -1040,7 +1060,27 @@
     "date": "2025-03-21"
   },
   {
-    "id": "T0105",
+    "id": "T0107",
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2024,
+    "km": 35600,
+    "condition": "fair",
+    "pricePaid": 15600,
+    "date": "2025-03-27"
+  },
+  {
+    "id": "T0108",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2024,
+    "km": 39300,
+    "condition": "excellent",
+    "pricePaid": 18500,
+    "date": "2025-03-31"
+  },
+  {
+    "id": "T0109",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2020,
@@ -1050,7 +1090,7 @@
     "date": "2025-04-05"
   },
   {
-    "id": "T0106",
+    "id": "T0110",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2015,
@@ -1060,7 +1100,7 @@
     "date": "2025-04-12"
   },
   {
-    "id": "T0107",
+    "id": "T0111",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2015,
@@ -1070,17 +1110,7 @@
     "date": "2025-04-19"
   },
   {
-    "id": "T0108",
-    "make": "Honda",
-    "model": "Odyssey",
-    "year": 2024,
-    "km": 21800,
-    "condition": "good",
-    "pricePaid": 31100,
-    "date": "2025-05-01"
-  },
-  {
-    "id": "T0109",
+    "id": "T0112",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2023,
@@ -1090,7 +1120,7 @@
     "date": "2025-05-05"
   },
   {
-    "id": "T0110",
+    "id": "T0113",
     "make": "Honda",
     "model": "CR-V",
     "year": 2019,
@@ -1100,7 +1130,7 @@
     "date": "2025-05-31"
   },
   {
-    "id": "T0111",
+    "id": "T0114",
     "make": "Honda",
     "model": "Odyssey",
     "year": 2022,
@@ -1110,7 +1140,7 @@
     "date": "2025-06-01"
   },
   {
-    "id": "T0112",
+    "id": "T0115",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2019,
@@ -1120,7 +1150,7 @@
     "date": "2025-06-14"
   },
   {
-    "id": "T0113",
+    "id": "T0116",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2020,
@@ -1130,7 +1160,7 @@
     "date": "2025-06-23"
   },
   {
-    "id": "T0114",
+    "id": "T0117",
     "make": "Toyota",
     "model": "Camry",
     "year": 2021,
@@ -1140,7 +1170,7 @@
     "date": "2025-06-25"
   },
   {
-    "id": "T0115",
+    "id": "T0118",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2023,
@@ -1150,7 +1180,17 @@
     "date": "2025-06-28"
   },
   {
-    "id": "T0116",
+    "id": "T0119",
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2024,
+    "km": 29000,
+    "condition": "fair",
+    "pricePaid": 23900,
+    "date": "2025-07-14"
+  },
+  {
+    "id": "T0120",
     "make": "Toyota",
     "model": "Highlander",
     "year": 2014,
@@ -1160,7 +1200,7 @@
     "date": "2025-07-23"
   },
   {
-    "id": "T0117",
+    "id": "T0121",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2018,
@@ -1170,7 +1210,7 @@
     "date": "2025-07-27"
   },
   {
-    "id": "T0118",
+    "id": "T0122",
     "make": "Honda",
     "model": "Civic",
     "year": 2018,
@@ -1180,7 +1220,7 @@
     "date": "2025-07-28"
   },
   {
-    "id": "T0119",
+    "id": "T0123",
     "make": "Ford",
     "model": "F-150",
     "year": 2018,
@@ -1190,7 +1230,7 @@
     "date": "2025-08-15"
   },
   {
-    "id": "T0120",
+    "id": "T0124",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2021,
@@ -1200,7 +1240,7 @@
     "date": "2025-08-21"
   },
   {
-    "id": "T0121",
+    "id": "T0125",
     "make": "Toyota",
     "model": "Camry",
     "year": 2015,
@@ -1210,7 +1250,7 @@
     "date": "2025-08-29"
   },
   {
-    "id": "T0122",
+    "id": "T0126",
     "make": "Toyota",
     "model": "Tacoma",
     "year": 2021,
@@ -1220,7 +1260,7 @@
     "date": "2025-09-01"
   },
   {
-    "id": "T0123",
+    "id": "T0127",
     "make": "Honda",
     "model": "Civic",
     "year": 2020,
@@ -1230,7 +1270,7 @@
     "date": "2025-09-02"
   },
   {
-    "id": "T0124",
+    "id": "T0128",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2016,
@@ -1240,7 +1280,7 @@
     "date": "2025-09-18"
   },
   {
-    "id": "T0125",
+    "id": "T0129",
     "make": "Toyota",
     "model": "Highlander",
     "year": 2015,
@@ -1250,7 +1290,7 @@
     "date": "2025-09-22"
   },
   {
-    "id": "T0126",
+    "id": "T0130",
     "make": "Ford",
     "model": "Escape",
     "year": 2022,
@@ -1260,7 +1300,7 @@
     "date": "2025-09-28"
   },
   {
-    "id": "T0127",
+    "id": "T0131",
     "make": "Honda",
     "model": "Civic",
     "year": 2016,
@@ -1270,7 +1310,7 @@
     "date": "2025-10-10"
   },
   {
-    "id": "T0128",
+    "id": "T0132",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2017,
@@ -1280,7 +1320,7 @@
     "date": "2025-10-11"
   },
   {
-    "id": "T0129",
+    "id": "T0133",
     "make": "Toyota",
     "model": "Camry",
     "year": 2019,
@@ -1290,17 +1330,7 @@
     "date": "2025-10-25"
   },
   {
-    "id": "T0130",
-    "make": "Toyota",
-    "model": "Tacoma",
-    "year": 2024,
-    "km": 31000,
-    "condition": "good",
-    "pricePaid": 29400,
-    "date": "2025-10-28"
-  },
-  {
-    "id": "T0131",
+    "id": "T0134",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2016,
@@ -1310,7 +1340,7 @@
     "date": "2025-11-06"
   },
   {
-    "id": "T0132",
+    "id": "T0135",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2017,
@@ -1320,7 +1350,7 @@
     "date": "2025-11-12"
   },
   {
-    "id": "T0133",
+    "id": "T0136",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2015,
@@ -1330,17 +1360,7 @@
     "date": "2025-11-13"
   },
   {
-    "id": "T0134",
-    "make": "Ford",
-    "model": "F-150",
-    "year": 2024,
-    "km": 46500,
-    "condition": "poor",
-    "pricePaid": 27200,
-    "date": "2025-11-22"
-  },
-  {
-    "id": "T0135",
+    "id": "T0137",
     "make": "Honda",
     "model": "Odyssey",
     "year": 2019,
@@ -1350,7 +1370,7 @@
     "date": "2025-12-02"
   },
   {
-    "id": "T0136",
+    "id": "T0138",
     "make": "Ford",
     "model": "Escape",
     "year": 2022,
@@ -1360,17 +1380,7 @@
     "date": "2025-12-06"
   },
   {
-    "id": "T0137",
-    "make": "Ford",
-    "model": "Escape",
-    "year": 2024,
-    "km": 20100,
-    "condition": "poor",
-    "pricePaid": 18800,
-    "date": "2025-12-07"
-  },
-  {
-    "id": "T0138",
+    "id": "T0139",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2022,
@@ -1380,7 +1390,7 @@
     "date": "2025-12-08"
   },
   {
-    "id": "T0139",
+    "id": "T0140",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2023,
@@ -1390,7 +1400,7 @@
     "date": "2025-12-12"
   },
   {
-    "id": "T0140",
+    "id": "T0141",
     "make": "Toyota",
     "model": "Camry",
     "year": 2017,
@@ -1400,7 +1410,7 @@
     "date": "2025-12-15"
   },
   {
-    "id": "T0141",
+    "id": "T0142",
     "make": "Honda",
     "model": "CR-V",
     "year": 2014,
@@ -1410,7 +1420,7 @@
     "date": "2025-12-27"
   },
   {
-    "id": "T0142",
+    "id": "T0143",
     "make": "Volkswagen",
     "model": "Golf",
     "year": 2014,
@@ -1420,7 +1430,7 @@
     "date": "2025-12-28"
   },
   {
-    "id": "T0143",
+    "id": "T0144",
     "make": "Honda",
     "model": "CR-V",
     "year": 2022,
@@ -1430,7 +1440,7 @@
     "date": "2025-12-28"
   },
   {
-    "id": "T0144",
+    "id": "T0145",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2015,
@@ -1440,7 +1450,7 @@
     "date": "2026-01-05"
   },
   {
-    "id": "T0145",
+    "id": "T0146",
     "make": "Toyota",
     "model": "Highlander",
     "year": 2020,
@@ -1450,7 +1460,7 @@
     "date": "2026-01-14"
   },
   {
-    "id": "T0146",
+    "id": "T0147",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2016,
@@ -1460,7 +1470,7 @@
     "date": "2026-01-19"
   },
   {
-    "id": "T0147",
+    "id": "T0148",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2020,
@@ -1468,16 +1478,6 @@
     "condition": "fair",
     "pricePaid": 12800,
     "date": "2026-01-22"
-  },
-  {
-    "id": "T0148",
-    "make": "Ford",
-    "model": "Escape",
-    "year": 2024,
-    "km": 22500,
-    "condition": "good",
-    "pricePaid": 24300,
-    "date": "2026-01-26"
   },
   {
     "id": "T0149",
@@ -1521,6 +1521,16 @@
   },
   {
     "id": "T0153",
+    "make": "Mazda",
+    "model": "Mazda3",
+    "year": 2024,
+    "km": 39800,
+    "condition": "fair",
+    "pricePaid": 17200,
+    "date": "2026-02-14"
+  },
+  {
+    "id": "T0154",
     "make": "Toyota",
     "model": "Highlander",
     "year": 2021,
@@ -1530,7 +1540,7 @@
     "date": "2026-02-19"
   },
   {
-    "id": "T0154",
+    "id": "T0155",
     "make": "Hyundai",
     "model": "Tucson",
     "year": 2017,
@@ -1540,7 +1550,7 @@
     "date": "2026-03-06"
   },
   {
-    "id": "T0155",
+    "id": "T0156",
     "make": "Toyota",
     "model": "Supra",
     "year": 2016,
@@ -1550,24 +1560,14 @@
     "date": "2026-03-06"
   },
   {
-    "id": "T0156",
-    "make": "Ford",
-    "model": "Escape",
-    "year": 2024,
-    "km": 43000,
-    "condition": "good",
-    "pricePaid": 21100,
-    "date": "2026-03-07"
-  },
-  {
     "id": "T0157",
-    "make": "Ford",
-    "model": "F-150",
+    "make": "Honda",
+    "model": "Civic",
     "year": 2024,
-    "km": 27300,
-    "condition": "poor",
-    "pricePaid": 27400,
-    "date": "2026-03-09"
+    "km": 40600,
+    "condition": "fair",
+    "pricePaid": 17100,
+    "date": "2026-03-08"
   },
   {
     "id": "T0158",
@@ -1672,6 +1672,16 @@
   {
     "id": "T0168",
     "make": "Honda",
+    "model": "Odyssey",
+    "year": 2024,
+    "km": 21800,
+    "condition": "good",
+    "pricePaid": 31100,
+    "date": "2026-05-01"
+  },
+  {
+    "id": "T0169",
+    "make": "Honda",
     "model": "CR-V",
     "year": 2021,
     "km": 54500,
@@ -1680,7 +1690,7 @@
     "date": "2026-05-02"
   },
   {
-    "id": "T0169",
+    "id": "T0170",
     "make": "Ford",
     "model": "Escape",
     "year": 2022,
@@ -1690,7 +1700,7 @@
     "date": "2026-05-05"
   },
   {
-    "id": "T0170",
+    "id": "T0171",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2014,
@@ -1700,7 +1710,7 @@
     "date": "2026-05-08"
   },
   {
-    "id": "T0171",
+    "id": "T0172",
     "make": "Honda",
     "model": "Civic",
     "year": 2018,
@@ -1710,7 +1720,7 @@
     "date": "2026-05-12"
   },
   {
-    "id": "T0172",
+    "id": "T0173",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2023,
@@ -1720,7 +1730,7 @@
     "date": "2026-05-13"
   },
   {
-    "id": "T0173",
+    "id": "T0174",
     "make": "Honda",
     "model": "CR-V",
     "year": 2022,
@@ -1730,7 +1740,7 @@
     "date": "2026-05-21"
   },
   {
-    "id": "T0174",
+    "id": "T0175",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2021,
@@ -1740,7 +1750,7 @@
     "date": "2026-05-23"
   },
   {
-    "id": "T0175",
+    "id": "T0176",
     "make": "Toyota",
     "model": "Camry",
     "year": 2021,
@@ -1750,7 +1760,7 @@
     "date": "2026-05-24"
   },
   {
-    "id": "T0176",
+    "id": "T0177",
     "make": "Toyota",
     "model": "Supra",
     "year": 2021,
@@ -1760,7 +1770,7 @@
     "date": "2026-06-09"
   },
   {
-    "id": "T0177",
+    "id": "T0178",
     "make": "Honda",
     "model": "CR-V",
     "year": 2016,
@@ -1770,7 +1780,7 @@
     "date": "2026-06-25"
   },
   {
-    "id": "T0178",
+    "id": "T0179",
     "make": "Mazda",
     "model": "CX-5",
     "year": 2022,
@@ -1780,7 +1790,7 @@
     "date": "2026-06-26"
   },
   {
-    "id": "T0179",
+    "id": "T0180",
     "make": "Ford",
     "model": "Escape",
     "year": 2014,
@@ -1790,7 +1800,7 @@
     "date": "2026-07-06"
   },
   {
-    "id": "T0180",
+    "id": "T0181",
     "make": "Mazda",
     "model": "Mazda3",
     "year": 2023,
@@ -1800,7 +1810,7 @@
     "date": "2026-07-07"
   },
   {
-    "id": "T0181",
+    "id": "T0182",
     "make": "Toyota",
     "model": "Corolla",
     "year": 2014,
@@ -1808,16 +1818,6 @@
     "condition": "fair",
     "pricePaid": 6300,
     "date": "2026-07-17"
-  },
-  {
-    "id": "T0182",
-    "make": "Hyundai",
-    "model": "Elantra",
-    "year": 2024,
-    "km": 42200,
-    "condition": "good",
-    "pricePaid": 16900,
-    "date": "2026-07-19"
   },
   {
     "id": "T0183",
@@ -1932,16 +1932,6 @@
   {
     "id": "T0194",
     "make": "Toyota",
-    "model": "Camry",
-    "year": 2024,
-    "km": 24200,
-    "condition": "good",
-    "pricePaid": 24700,
-    "date": "2026-10-22"
-  },
-  {
-    "id": "T0195",
-    "make": "Toyota",
     "model": "RAV4",
     "year": 2023,
     "km": 52200,
@@ -1950,7 +1940,7 @@
     "date": "2026-10-24"
   },
   {
-    "id": "T0196",
+    "id": "T0195",
     "make": "Toyota",
     "model": "RAV4",
     "year": 2023,
@@ -1958,6 +1948,16 @@
     "condition": "poor",
     "pricePaid": 16200,
     "date": "2026-10-25"
+  },
+  {
+    "id": "T0196",
+    "make": "Toyota",
+    "model": "Tacoma",
+    "year": 2024,
+    "km": 31000,
+    "condition": "good",
+    "pricePaid": 29400,
+    "date": "2026-10-28"
   },
   {
     "id": "T0197",
@@ -1991,12 +1991,12 @@
   },
   {
     "id": "T0200",
-    "make": "Hyundai",
-    "model": "Tucson",
+    "make": "Ford",
+    "model": "F-150",
     "year": 2024,
-    "km": 39100,
-    "condition": "good",
-    "pricePaid": 22100,
-    "date": "2026-11-17"
+    "km": 46500,
+    "condition": "poor",
+    "pricePaid": 27200,
+    "date": "2026-11-22"
   }
 ]
