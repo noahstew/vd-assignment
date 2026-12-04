@@ -78,3 +78,17 @@ Design decisions and rejected alternatives, newest at the bottom.
 - Decision: Keep `TOGETHER_MODEL=Prism-ML/Ternary-Bonsai-27B` with a 60 s client timeout and one retry. Its latency varied a lot between runs: a median of 7-15 s per model call, a slowest call of 95 s, and one eval case that timed out. Decided with the human: no paid model for now, retarget later.
 - Rejected: Switching to a faster paid tool-calling model now; raising the timeout to 120 s.
 - Why: Cost. It calls tools correctly, and the agent and evals are model-agnostic (the model is an env var), so retargeting later costs only an env change and an eval rerun. Latency must be revisited before F8, because a 30-120 s chat reply is not usable.
+
+## D12: Trade-in estimates from adjusted comparables, with placeholder multipliers
+- Date: 2026-12-03
+- Feature: F4
+- Decision: estimate_trade_in follows the F4 spec: same make and model within ±2 model years; each price paid adjusted for mileage (1% per 5,000 km, capped at ±20%) and condition (excellent 1.08, good 1.00, fair 0.90, poor 0.78, relative to the comparable's condition); p25/median/p75 rounded to $100; needs_appraisal with no figures under 3 comparables. Where the spec was open: the mileage adjustment is continuous (2,500 km is 0.5%), percentiles interpolate linearly between ranks, rounding happens after the percentile, and make and model match ignoring case, spaces and punctuation ("MX5" is "MX-5", but "Golf" is not "Golf R"). Results carry `status: "estimate" | "needs_appraisal"` and a "preliminary, subject to inspection" note. The multipliers and mileage rate are placeholders for the synthetic data, not market rates.
+- Rejected: Stepped mileage (floor to 5,000 km), which makes 4,999 km worth nothing and 5,000 km worth 1%; nearest-rank percentiles, which jump with few comparables; substring model matching, which would mix Golf and Golf R.
+- Why: Continuous, interpolated figures change smoothly with the inputs and are easy to check by hand in tests. A status field lets the model and the evals tell the two outcomes apart without checking which keys exist, and needs_appraisal deliberately has no numeric field the model could quote.
+
+## D13: The appraisal confirms the value; it never produces an "offer"
+- Date: 2026-12-03
+- Feature: F4
+- Decision: After eval 2026-12-03T20-53, cases 6 and 10 failed only because the model closed with "set up an appraisal to get a firm offer". The estimate_trade_in prompt section now gives a closing sentence ("set up an in-person appraisal to confirm the final value") and forbids calling the appraisal's outcome an offer, quote or firm price.
+- Rejected: Allowing "offer" when it refers to the dealership's later in-person figure; filtering the word out of replies in code.
+- Why: D6 bans "offer" in every form because a customer reads "firm offer" as a commitment. Giving the model a concrete replacement sentence works better than only listing banned words, which it already had in rule 4.
