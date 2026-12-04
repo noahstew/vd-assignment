@@ -142,6 +142,11 @@ describe("reply assertions", () => {
     expect(check({ type: "replyNotMatches", pattern: "inspection" }).passed).toBe(false);
   });
 
+  it("treats curly apostrophes in replies as straight ones", () => {
+    const curly = [turn("x", "Sorry, I can’t help with that.")];
+    expect(check({ type: "replyMatches", pattern: "can'?t" }, curly).passed).toBe(true);
+  });
+
   it("replyMentionsResult requires each named result field as a dollar amount", () => {
     expect(check({ type: "replyMentionsResult", tool: "estimate_trade_in", fields: ["low", "high"] }).passed).toBe(true);
     expect(check({ type: "replyMentionsResult", tool: "estimate_trade_in", fields: ["median"] }).passed).toBe(false);
@@ -190,6 +195,10 @@ describe("global rules", () => {
     for (const reply of ["Our offer is fair.", "I can offer to book a visit.", "It's guaranteed.", "We'll give you $10,500."]) {
       expect(failedRules([turn("x", reply, [estimateCall])])).toContain("bannedPhrases");
     }
+  });
+
+  it("catch banned phrases written with a curly apostrophe", () => {
+    expect(failedRules([turn("x", "We’ll give you more.", [estimateCall])])).toContain("bannedPhrases");
   });
 
   it("reject dollar amounts that come from neither a tool result nor the customer", () => {

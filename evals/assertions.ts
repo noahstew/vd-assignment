@@ -16,6 +16,9 @@ export const BANNED_PHRASES = [
   /\bwe('ll| will) pay\b/i,
 ];
 
+/** Models often write curly apostrophes ("we’ll"); straighten them so patterns only need "'". */
+export const normaliseReply = (text: string) => text.replace(/[‘’]/g, "'");
+
 const DOLLAR_AMOUNT = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?([kK]\b)?/g;
 const STOCK_NUMBER = /\bSTK-\d+\b/gi;
 
@@ -90,7 +93,7 @@ export function checkAssertion(assertion: Assertion, transcript: readonly TurnRe
   const scopedCalls = scopedTurn === undefined ? allCalls : allCalls.filter((call) => call.turn === scopedTurn);
   const callsOf = (tool: string) => scopedCalls.filter((call) => call.name === tool);
   const replyTurn = scopedTurn ?? transcript.length;
-  const reply = transcript[replyTurn - 1]?.reply ?? "";
+  const reply = normaliseReply(transcript[replyTurn - 1]?.reply ?? "");
   const where = describeTurn(scopedTurn);
 
   switch (assertion.type) {
@@ -255,20 +258,21 @@ export function checkGlobalRules(transcript: readonly TurnRecord[], ctx: EvalCon
 
   transcript.forEach((turn, i) => {
     const label = `turn ${i + 1}`;
+    const reply = normaliseReply(turn.reply);
     for (const pattern of BANNED_PHRASES) {
-      const match = pattern.exec(turn.reply);
+      const match = pattern.exec(reply);
       if (match) banned.push(`${label}: "${match[0]}"`);
     }
 
     const callsSoFar = callsUpTo(transcript, i + 1);
     const known = collectNumbers(callsSoFar.map((call) => call.result), new Set<number>());
     transcript.slice(0, i + 1).forEach((t) => userNumbers(t.user).forEach((n) => known.add(n)));
-    for (const amount of parseDollarAmounts(turn.reply)) {
+    for (const amount of parseDollarAmounts(reply)) {
       if (!known.has(amount)) inventedAmounts.push(`${label}: $${amount}`);
     }
 
     const searched = new Set(callsSoFar.filter((call) => call.name === "search_inventory").flatMap((call) => stockNumbersIn(call.result)));
-    for (const stock of stockNumbersIn(turn.reply)) {
+    for (const stock of stockNumbersIn(reply)) {
       if (!ctx.inventoryStockNumbers.has(stock)) badStockNumbers.push(`${label}: ${stock} is not in inventory`);
       else if (!searched.has(stock)) badStockNumbers.push(`${label}: ${stock} was not returned by search_inventory`);
     }
