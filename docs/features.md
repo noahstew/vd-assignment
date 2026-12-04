@@ -198,10 +198,20 @@ Before building further, confirm the chosen `TOGETHER_MODEL` actually returns to
 - Only call `create_lead` after the customer explicitly agrees to be contacted and has given a name and contact method.
 - Tell the customer a salesperson will follow up; promise nothing else.
 
+### Parallel eval runs
+
+Identified in F3: eval runs take 6–10 minutes because `evals/run.ts` runs cases one at a time, and the free model is slow. Cases are independent (turns within a case must stay in order), so run them in parallel:
+
+- Give each case its own leads file (e.g. `data/leads.eval.<caseId>.json`). `create_lead` must accept the leads file path as an option (default: `LEADS_FILE`, then `data/leads.json`) instead of only reading the env var once, so the runner can build one agent per case pointing at that case's file.
+- Run cases with a concurrency limit (default 3, configurable, e.g. `EVAL_CONCURRENCY`), not all at once, to stay under Together's free-tier rate limits.
+- Keep step logs readable: tag each log line with its case id, or collect logs per case instead of interleaving them on the console.
+- Results keep the same format and case order as a sequential run; the saved file must be comparable with earlier runs.
+
 ### Done when
 
 - [ ] Unit tests cover: append, ID returned, invalid stock numbers, concurrent writes don't corrupt the file
-- [ ] Eval runs write to the separate leads file
+- [ ] Eval runs write to the separate leads file (one per case)
+- [ ] Eval cases run in parallel with a concurrency limit; a run with concurrency 1 gives the same results format as before, and the score does not regress against the last sequential run
 - [ ] Eval run saved; cases #9 and #10 pass
 
 ---
