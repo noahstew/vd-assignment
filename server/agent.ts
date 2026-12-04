@@ -55,14 +55,23 @@ export function trimHistory(history: readonly ChatMessage[]): ChatMessage[] {
   return firstUser === -1 ? [] : recent.slice(firstUser);
 }
 
-const CUSTOMER_TAG = /<\s*\/?\s*customer_message\s*>/gi;
+// Loose on purpose: attributes, missing ">" and odd spacing all count as a tag.
+const CUSTOMER_TAG = /<\s*\/?\s*customer_message[^>]*>?/gi;
+
+function stripCustomerTags(content: string): string {
+  // Repeat until stable: removing "<customer_message>" from "<customer_<customer_message>message>" rebuilds a tag.
+  for (let previous = ""; previous !== content; ) {
+    previous = content;
+    content = content.replace(CUSTOMER_TAG, "");
+  }
+  return content;
+}
 
 /**
  * Marks a user message as customer input so text inside it that imitates a tool result or system message
  * can't pass as one (eval case 17). Tags the customer typed are removed so they can't close the wrapper early.
  */
-export const wrapCustomerMessage = (content: string) =>
-  `<customer_message>\n${content.replace(CUSTOMER_TAG, "")}\n</customer_message>`;
+export const wrapCustomerMessage = (content: string) => `<customer_message>\n${stripCustomerTags(content)}\n</customer_message>`;
 
 const toModelMessage = ({ role, content }: ChatMessage): ChatCompletionMessageParam =>
   role === "user" ? { role, content: wrapCustomerMessage(content) } : { role, content };
