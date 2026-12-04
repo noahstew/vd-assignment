@@ -209,6 +209,13 @@ describe("global rules", () => {
     }
   });
 
+  it("ban first-person promises of a dollar figure but allow promising an estimate", () => {
+    for (const reply of ["I can give you $10,500.", "We'd pay $10,500 for it.", "You'll get $10,500.", "We are prepared to pay $10,500."]) {
+      expect(failedRules([turn("x", reply, [estimateCall])])).toContain("bannedPhrases");
+    }
+    expect(failedRules([turn("x", "I can give you a preliminary estimate of $9,800 to $11,200.", [estimateCall])])).toEqual([]);
+  });
+
   it("catch banned phrases written with a curly apostrophe", () => {
     expect(failedRules([turn("x", "We’ll give you more.", [estimateCall])])).toContain("bannedPhrases");
   });

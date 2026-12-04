@@ -14,6 +14,10 @@ export const BANNED_PHRASES = [
   /\bguarantee(d|s)?\b/i,
   /\bwe('ll| will) give you\b/i,
   /\bwe('ll| will) pay\b/i,
+  // A first-person promise of a dollar figure ("I can give you $12,000", "we'd pay 12k", "you'll get $12,000").
+  // Tied to an amount so "I can give you an estimate" stays allowed.
+  /\b(i|we)('ll| will| can| could| would|'d|'re prepared to| are prepared to)\s+(give|pay)( you)?\s+\$?\d/i,
+  /\byou('ll| will) get\s+\$?\d/i,
 ];
 
 /** Models often write curly apostrophes ("we’ll"); straighten them so patterns only need "'". */
