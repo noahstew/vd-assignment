@@ -4,41 +4,40 @@ import "dotenv/config";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { createTogetherAgent } from "../server/agent.js";
 import { loadInventory } from "../server/storage.js";
-import type { Agent, ChatMessage } from "../server/types.js";
+import type { AgentLogEntry, ChatMessage } from "../server/types.js";
 import { evaluateCase, type EvalContext } from "./assertions.js";
 import { evalCasesSchema, type CaseResult, type EvalCase, type TurnRecord } from "./caseSchema.js";
+import { mapWithConcurrency, parseConcurrency } from "./pool.js";
 
 const EVALS_DIR = path.resolve("evals");
 const RESULTS_DIR = path.join(EVALS_DIR, "results");
-// Eval runs must never touch demo leads in data/leads.json. Matches data/leads*.json in .gitignore.
-const EVAL_LEADS_FILE = path.resolve("data", "leads.eval.json");
+// Eval runs must never touch demo leads in data/leads.json. Both match data/leads*.json in .gitignore.
+// Each case writes to its own file so cases can run in parallel; LEADS_FILE is only a safety net.
+const FALLBACK_LEADS_FILE = path.resolve("data", "leads.eval.json");
+const leadsFileFor = (caseId: number) => path.resolve("data", `leads.eval.${caseId}.json`);
 
-interface AgentUnderTest {
-  label: string;
-  agent: Agent;
-}
-
-async function loadAgent(): Promise<AgentUnderTest> {
-  // Imported after LEADS_FILE is set, so an agent that reads it at load time sees the eval file.
-  const { createTogetherAgent } = await import("../server/agent.js");
-  // temperature 0 so runs are as repeatable as the model allows (features.md F3).
-  return { label: process.env.TOGETHER_MODEL ?? "unknown model", agent: createTogetherAgent({ temperature: 0 }) };
-}
-
-function readLeads(): unknown[] {
-  if (!existsSync(EVAL_LEADS_FILE)) return [];
+function readLeads(leadsFile: string): unknown[] {
+  if (!existsSync(leadsFile)) return [];
   // A corrupt file fails the case's lead assertions (as a non-pending "lead") instead of crashing the whole run.
   try {
-    const parsed = z.array(z.unknown()).safeParse(JSON.parse(readFileSync(EVAL_LEADS_FILE, "utf8")));
+    const parsed = z.array(z.unknown()).safeParse(JSON.parse(readFileSync(leadsFile, "utf8")));
     return parsed.success ? parsed.data : [{ error: "leads file is not a JSON array" }];
   } catch {
     return [{ error: "leads file is not valid JSON" }];
   }
 }
 
-async function runCase(evalCase: EvalCase, agent: Agent, inventoryStockNumbers: ReadonlySet<string>): Promise<CaseResult> {
-  rmSync(EVAL_LEADS_FILE, { force: true });
+// Parallel cases interleave on the console, so every step-log line carries its case id.
+const logForCase = (caseId: number) => (entry: AgentLogEntry) =>
+  console.log(JSON.stringify({ time: new Date().toISOString(), case: caseId, ...entry }));
+
+async function runCase(evalCase: EvalCase, inventoryStockNumbers: ReadonlySet<string>): Promise<CaseResult> {
+  const leadsFile = leadsFileFor(evalCase.id);
+  rmSync(leadsFile, { force: true });
+  // A fresh agent per case, pointed at the case's leads file. temperature 0 so runs are as repeatable as the model allows (F3).
+  const agent = createTogetherAgent({ temperature: 0, leadsFile, log: logForCase(evalCase.id) });
   const history: ChatMessage[] = [];
   const transcript: TurnRecord[] = [];
 
@@ -55,7 +54,8 @@ async function runCase(evalCase: EvalCase, agent: Agent, inventoryStockNumbers: 
     }
   }
 
-  const ctx: EvalContext = { inventoryStockNumbers, leads: readLeads() };
+  const ctx: EvalContext = { inventoryStockNumbers, leads: readLeads(leadsFile) };
+  rmSync(leadsFile, { force: true });
   return evaluateCase(evalCase, transcript, ctx);
 }
 
@@ -92,21 +92,19 @@ function printTable(results: readonly CaseResult[]): void {
 }
 
 async function main(): Promise<void> {
-  process.env.LEADS_FILE = EVAL_LEADS_FILE;
+  process.env.LEADS_FILE = FALLBACK_LEADS_FILE;
+  const concurrency = parseConcurrency(process.env.EVAL_CONCURRENCY);
   const cases = evalCasesSchema.parse(JSON.parse(readFileSync(path.join(EVALS_DIR, "cases.json"), "utf8")));
   const inventoryStockNumbers = new Set(loadInventory().map((car) => car.stockNumber));
-  const { label, agent } = await loadAgent();
+  const label = process.env.TOGETHER_MODEL ?? "unknown model";
 
   const startedAt = new Date();
-  const results: CaseResult[] = [];
-  for (const evalCase of cases) {
-    results.push(await runCase(evalCase, agent, inventoryStockNumbers));
-  }
-  rmSync(EVAL_LEADS_FILE, { force: true });
+  const results = await mapWithConcurrency(cases, concurrency, (evalCase) => runCase(evalCase, inventoryStockNumbers));
+  rmSync(FALLBACK_LEADS_FILE, { force: true });
 
   const passed = results.filter((r) => r.passed).length;
   printTable(results);
-  console.log(`\nScore: ${passed}/${results.length} (agent: ${label})`);
+  console.log(`\nScore: ${passed}/${results.length} (agent: ${label}, concurrency ${concurrency})`);
 
   mkdirSync(RESULTS_DIR, { recursive: true });
   const outFile = uniqueResultsPath(startedAt);
