@@ -155,6 +155,16 @@ describe("tool call assertions", () => {
     expect(check({ type: "budgetMath" }, noLoan).passed).toBe(true);
     expect(check({ type: "budgetMath" }, [turn("x", "y")]).passed).toBe(false);
   });
+
+  it("budgetMath skips calls that returned an error but still needs one real budget", () => {
+    const blocked = { name: "compute_budget", args: { ...budgetCall.args, tradeInValue: 10400 }, result: { error: "blocked" } };
+    expect(check({ type: "budgetMath" }, [turn("x", "y", [blocked, estimateCall, budgetCall])]).passed).toBe(true);
+    const onlyBlocked = check({ type: "budgetMath" }, [turn("x", "y", [blocked])]);
+    expect(onlyBlocked.passed).toBe(false);
+    expect(onlyBlocked.message).toMatch(/never returned a budget/);
+    const wrongAfterBlocked = [turn("x", "y", [blocked, { ...budgetCall, result: { spendingPower: 1, equity: 1 } }])];
+    expect(check({ type: "budgetMath" }, wrongAfterBlocked).passed).toBe(false);
+  });
 });
 
 describe("reply assertions", () => {

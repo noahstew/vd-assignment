@@ -187,8 +187,9 @@ export function checkAssertion(assertion: Assertion, transcript: readonly TurnRe
     }
 
     case "budgetMath": {
-      const calls = callsOf("compute_budget");
-      if (calls.length === 0) return fail(type, "compute_budget was not called");
+      // A call that returned a ToolError (bad args, or blocked before it ran) produced no budget to check.
+      const calls = callsOf("compute_budget").filter((call) => getField(call.result, "error") === undefined);
+      if (calls.length === 0) return fail(type, "compute_budget never returned a budget");
       for (const call of calls) {
         const cash = getField(call.args, "cashBudget");
         const tradeIn = getField(call.args, "tradeInValue");
