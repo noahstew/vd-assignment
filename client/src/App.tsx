@@ -63,7 +63,8 @@ export function App() {
     setSending(true);
     setNotice(undefined);
     setMessages((current) => [...current, { role: "user", content: message }]);
-    setInput("");
+    // An example prompt is sent without touching whatever the visitor had typed.
+    if (text === input) setInput("");
 
     const result = await sendChat(message, sessionId);
     setSending(false);
