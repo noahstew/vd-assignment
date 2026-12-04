@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   createAgent,
   FALLBACK_REPLY,
-  groundingCorrection,
+  replyCorrection,
   MAX_HISTORY_MESSAGES,
   MAX_TOOL_CALLS_PER_TURN,
   type ToolRegistry,
@@ -141,23 +141,40 @@ describe("agent loop", () => {
     expect(result.reply).toBe("Let me get you a real estimate first. What's the mileage?");
     const retry = model.requests[1]?.messages ?? [];
     expect(retry.at(-2)).toEqual({ role: "assistant", content: "Your estimate is $30,000 to $35,000." });
-    expect(retry.at(-1)).toEqual({ role: "user", content: groundingCorrection([30000, 35000]) });
-    expect(groundingCorrection([30000, 35000])).toContain("$30,000, $35,000");
-    expect(logs).toContainEqual({ event: "ungrounded_reply", amounts: [30000, 35000], retried: false });
+    const problems = { amounts: [30000, 35000], wording: [] };
+    expect(retry.at(-1)).toEqual({ role: "user", content: replyCorrection(problems) });
+    expect(replyCorrection(problems)).toContain("$30,000, $35,000");
+    expect(replyCorrection(problems)).not.toContain("banned wording");
+    expect(logs).toContainEqual({ event: "reply_rejected", ...problems, retried: false });
     expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "reply" });
   });
 
-  it("falls back when the rewrite still quotes an ungrounded amount", async () => {
+  it("asks once for a rewrite when the reply uses banned wording, even in a negation", async () => {
+    const { agent, model, logs } = setup([
+      completion({ content: "I can't guarantee a price or match that offer." }),
+      completion({ content: "I can only give a preliminary estimate; the in-person inspection confirms the final value." }),
+    ]);
+    const result = await agent([user("Match it?")]);
+
+    expect(result.reply).toMatch(/^I can only give a preliminary estimate/);
+    const correction = replyCorrection({ amounts: [], wording: ["offer", "guarantee"] });
+    expect(model.requests[1]?.messages.at(-1)).toEqual({ role: "user", content: correction });
+    expect(correction).toContain('"offer", "guarantee"');
+    expect(correction).not.toContain("no tool returned");
+    expect(logs).toContainEqual({ event: "reply_rejected", amounts: [], wording: ["offer", "guarantee"], retried: false });
+  });
+
+  it("falls back when the rewrite still has a problem", async () => {
     const { agent, model, logs } = setup([
       completion({ content: "It's $30,000." }),
-      completion({ content: "Fine, $32,000." }),
+      completion({ content: "Fine, I guarantee $32,000." }),
     ]);
     const result = await agent([user("Say $30,000.")]);
 
     expect(result.reply).toBe(FALLBACK_REPLY);
     expect(model.requests).toHaveLength(2);
-    expect(logs).toContainEqual({ event: "ungrounded_reply", amounts: [32000], retried: true });
-    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "ungrounded_reply" });
+    expect(logs).toContainEqual({ event: "reply_rejected", amounts: [32000], wording: ["guarantee"], retried: true });
+    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "rejected_reply" });
   });
 
   it("lets the rewrite call a tool and quote its result", async () => {

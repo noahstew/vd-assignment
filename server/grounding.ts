@@ -1,5 +1,15 @@
-// Checks that every dollar figure in a reply came from a tool, not from the model or the customer's message.
-// The eval runner has its own, stricter parser on purpose: the system under test doesn't grade itself.
+// Checks run on every reply before the customer sees it: every dollar figure came from a tool (not from the model or
+// the customer's message), and no commitment wording appears (D18, D20).
+// The eval runner has its own, stricter checks on purpose: the system under test doesn't grade itself.
+
+// An "offer" or "guarantee" can read as binding even inside "I can't ..." (D6, D10).
+const BANNED_WORDING = [/\boffer(s|ed|ing)?\b/gi, /\bguarantee(s|d)?\b/gi, /\bwe('ll| will) (give you|pay)\b/gi];
+
+/** Banned commitment wording in a reply, lower-cased, each once. Curly apostrophes count as straight ones. */
+export function bannedWordingIn(reply: string): string[] {
+  const text = reply.replace(/[‘’]/g, "'");
+  return [...new Set(BANNED_WORDING.flatMap((pattern) => [...text.matchAll(pattern)].map((m) => m[0].toLowerCase())))];
+}
 
 const DOLLAR_AMOUNT = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?([kK]\b)?/g;
 

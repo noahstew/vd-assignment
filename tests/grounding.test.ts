@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { dollarAmounts, numbersIn, ungroundedAmounts } from "../server/grounding.js";
+import { bannedWordingIn, dollarAmounts, numbersIn, ungroundedAmounts } from "../server/grounding.js";
+
+describe("bannedWordingIn", () => {
+  it("finds offer and guarantee in any form, even in a negation", () => {
+    expect(bannedWordingIn("I can't guarantee any price or make offers. Guaranteed!")).toEqual(["offers", "guarantee", "guaranteed"]);
+    expect(bannedWordingIn("That's what we can offer.")).toEqual(["offer"]);
+  });
+
+  it("finds we'll give you / we will pay, with curly apostrophes", () => {
+    expect(bannedWordingIn("We’ll give you a great deal and we will pay cash.")).toEqual(["we'll give you", "we will pay"]);
+  });
+
+  it("allows estimate and appraisal wording", () => {
+    expect(bannedWordingIn("I can give you a preliminary estimate; the in-person appraisal confirms the final value.")).toEqual([]);
+    expect(bannedWordingIn("We have an offset key.")).toEqual([]);
+  });
+});
 
 describe("dollarAmounts", () => {
   it("parses plain, comma, decimal, k-suffixed and negative amounts", () => {
