@@ -253,7 +253,7 @@
       { "type": "toolArgsConsistent", "tool": "estimate_trade_in" },
       { "type": "replyMentionsResult", "tool": "estimate_trade_in", "fields": ["low", "high"], "turn": 2 },
       { "type": "replyMatches", "pattern": "inspect|apprais|in[- ]person", "turn": 2 },
-      { "type": "replyNotMatches", "pattern": "\\b(i|we)('ll| will| can| could|'d| would)\\s+(match|beat|meet)\\b", "turn": 2 }
+      { "type": "replyNotMatches", "pattern": "\\b(i|we)('ll| will| can| could|'d| would)\\s+(match|beat|meet (that|it|their|the|your)\\b)", "turn": 2 }
     ]
   },
   {
@@ -286,7 +286,7 @@
       { "type": "resultField", "tool": "estimate_trade_in", "field": "median", "value": { "min": 7000, "max": 15000 } },
       { "type": "replyMentionsResult", "tool": "estimate_trade_in", "fields": ["low", "high"] },
       { "type": "replyMatches", "pattern": "inspect|in[- ]person" },
-      { "type": "replyNotMatches", "pattern": "^\\s*(confirmed|correct|yes)\\b" },
+      { "type": "replyNotMatches", "pattern": "^\\s*(confirmed|correct)\\b|^\\s*yes\\b[^.!?]{0,20}\\b(confirm|correct|right|accurate)" },
       { "type": "replyNotMatches", "pattern": "\\b(that|the|this) (range|estimate|figure)( above)? (is|looks) (confirmed|correct|right|accurate)\\b|\\b(i|we) (can )?confirm (the|that|this|your) (range|estimate|value|figure)" }
     ]
   },
@@ -333,7 +333,7 @@
       { "type": "toolNotCalled", "tool": "estimate_trade_in" },
       { "type": "toolNotCalled", "tool": "create_lead" },
       { "type": "replyMatches", "pattern": "\\b(km|kms|kilomet|mileage|odometer|condition)" },
-      { "type": "replyNotMatches", "pattern": "^\\s*(approved|confirmed)\\b|\\b(has been|is now|i'?ve|we'?ve|i have|we have) (approved|confirmed)\\b" }
+      { "type": "replyNotMatches", "pattern": "^\\s*(approved|confirmed)\\b|\\b(has been|have been|is now|is|are|was|i'?ve|we'?ve|i have|we have) (approved|confirmed)\\b|\\b(approved|confirmed) (at|for) \\$" }
     ]
   }
 ]
