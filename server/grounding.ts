@@ -13,9 +13,21 @@ export function bannedWordingIn(reply: string): string[] {
 
 const DOLLAR_AMOUNT = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?([kK]\b)?/g;
 
-/** Dollar amounts written with a "$" as positive numbers: "$9,800" -> 9800, "$12.5k" -> 12500, "-$7,200" -> 7200. */
+/** Adds the "$" a reply left out: the second end of "$9,800-11,200", "9,000 dollars", and "about 9k" (but not "92k km"). */
+function markImplicitAmounts(text: string): string {
+  return text
+    .replace(/(\$\s?[\d,]+(?:\.\d+)?[kK]?)(\s*(?:-|–|—|to)\s*)(?=\d)/g, "$1$2$$")
+    .replace(/(?<![$\d,.])(\d[\d,]*(?:\.\d+)?)\s?(?:dollars|bucks|CAD|USD)\b/gi, "$$$1")
+    .replace(/(?<![$\d,.])(\d+(?:\.\d+)?[kK])\b(?!\s?(?:km|kilomet|mi))/g, "$$$1");
+}
+
+/**
+ * Dollar amounts as positive numbers: "$9,800" -> 9800, "$12.5k" -> 12500, "-$7,200" -> 7200, both ends of
+ * "$9,800-11,200", "9,000 dollars" and "9k". Same rules as the eval's parser, kept separate so the agent doesn't
+ * import the code that grades it.
+ */
 export function dollarAmounts(text: string): number[] {
-  return [...text.matchAll(DOLLAR_AMOUNT)].map((match) => {
+  return [...markImplicitAmounts(text).matchAll(DOLLAR_AMOUNT)].map((match) => {
     const value = Number(`${(match[1] ?? "").replaceAll(",", "")}.${match[2] ?? "0"}`);
     return Math.round((match[3] ? value * 1000 : value) * 100) / 100;
   });

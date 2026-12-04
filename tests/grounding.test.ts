@@ -24,8 +24,14 @@ describe("dollarAmounts", () => {
     ]);
   });
 
-  it("ignores numbers without a dollar sign", () => {
-    expect(dollarAmounts("a 2018 Civic with 92,000 km, STK-1030")).toEqual([]);
+  it("ignores numbers that aren't money", () => {
+    expect(dollarAmounts("a 2018 Civic with 92,000 km (92k km), STK-1030")).toEqual([]);
+  });
+
+  it("reads amounts written without a dollar sign", () => {
+    expect(dollarAmounts("$10,100-12,100")).toEqual([10100, 12100]);
+    expect(dollarAmounts("$10,100 to 99,000")).toEqual([10100, 99000]);
+    expect(dollarAmounts("about 30,000 dollars, or 30k")).toEqual([30000, 30000]);
   });
 });
 
