@@ -198,6 +198,25 @@ describe("agent loop", () => {
     expect(model.requests[1]?.messages.at(-1)).toMatchObject({ role: "tool", content: "null" });
   });
 
+  it("redacts the customer's details from create_lead args in the step log but not in the result", async () => {
+    const lead = '{"customerName":"Jordan Lee","contact":"j@example.com","carsOfInterest":["STK-1001"]}';
+    const model = scriptedModel([completion({ calls: [{ name: "create_lead", args: lead }] }), completion({ content: "Done." })]);
+    const logs: AgentLogEntry[] = [];
+    const agent = createAgent({
+      complete: model.complete,
+      model: "test-model",
+      temperature: 0,
+      tools: { definitions: [], run: () => ({ leadId: "lead-1", status: "pending_review" }) },
+      log: (entry) => logs.push(entry),
+    });
+    const result = await agent([user("yes, contact me")]);
+    expect(result.toolCalls[0]?.args).toEqual(JSON.parse(lead));
+    expect(logs.find((entry) => entry.event === "tool_call")).toMatchObject({
+      args: { customerName: "[redacted]", contact: "[redacted]", carsOfInterest: ["STK-1001"] },
+    });
+    expect(JSON.stringify(logs)).not.toContain("Jordan");
+  });
+
   it("awaits an async tool and sends its resolved result back", async () => {
     const model = scriptedModel([completion({ calls: [search()] }), completion({ content: "ok" })]);
     const agent = createAgent({

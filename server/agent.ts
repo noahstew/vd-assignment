@@ -7,7 +7,14 @@ import type {
   ChatCompletionMessageToolCall,
 } from "openai/resources/chat/completions";
 import { SYSTEM_PROMPT } from "./prompt.js";
-import { parseToolArguments, runTool, summarizeToolResult, toolDefinitions } from "./tools/index.js";
+import {
+  createToolHandlers,
+  parseToolArguments,
+  redactToolArgs,
+  runTool,
+  summarizeToolResult,
+  toolDefinitions,
+} from "./tools/index.js";
 import type { Agent, AgentLogEntry, ChatMessage, ToolCallRecord } from "./types.js";
 
 export const MAX_TOOL_CALLS_PER_TURN = 6;
@@ -117,7 +124,7 @@ export function createAgent(options: AgentOptions): Agent {
         const toolStarted = performance.now();
         const record = await executeToolCall(call, tools);
         toolCalls.push(record);
-        log({ event: "tool_call", tool: record.name, args: record.args, result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
+        log({ event: "tool_call", tool: record.name, args: redactToolArgs(record.name, record.args), result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
         // JSON.stringify(undefined) is undefined, which the API rejects as tool message content.
         messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(record.result) ?? "null" });
       }
@@ -126,10 +133,26 @@ export function createAgent(options: AgentOptions): Agent {
 }
 
 /** The production agent: Together's OpenAI-compatible API, configured from the environment. */
-export function createTogetherAgent({ temperature = PRODUCTION_TEMPERATURE }: { temperature?: number } = {}): Agent {
+export function createTogetherAgent({
+  temperature = PRODUCTION_TEMPERATURE,
+  leadsFile,
+  log,
+}: {
+  temperature?: number;
+  /** Where create_lead writes; defaults to LEADS_FILE, then data/leads.json. */
+  leadsFile?: string;
+  log?: (entry: AgentLogEntry) => void;
+} = {}): Agent {
   const apiKey = process.env.TOGETHER_API_KEY;
   const model = process.env.TOGETHER_MODEL;
   if (!apiKey || !model) throw new Error("TOGETHER_API_KEY and TOGETHER_MODEL must be set");
   const client = new OpenAI({ apiKey, baseURL: TOGETHER_BASE_URL, timeout: 60_000, maxRetries: 1 });
-  return createAgent({ complete: (params) => client.chat.completions.create(params), model, temperature });
+  const handlers = createToolHandlers({ leadsFile });
+  return createAgent({
+    complete: (params) => client.chat.completions.create(params),
+    model,
+    temperature,
+    tools: { definitions: toolDefinitions, run: (name, args) => runTool(name, args, handlers) },
+    log,
+  });
 }

@@ -2,6 +2,7 @@ import type { ChatCompletionFunctionTool } from "openai/resources/chat/completio
 import type { ToolError } from "../types.js";
 import { BODY_TYPES, CONDITIONS } from "../types.js";
 import { computeBudget } from "./computeBudget.js";
+import { createLead, type CreateLeadOptions } from "./createLead.js";
 import { estimateTradeIn } from "./estimateTradeIn.js";
 import { DEFAULT_LIMIT, MAX_LIMIT, searchInventory } from "./searchInventory.js";
 
@@ -82,13 +83,68 @@ export const toolDefinitions: ChatCompletionFunctionTool[] = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "create_lead",
+      description:
+        "Save a follow-up request for a salesperson to review. Call it only after the customer has explicitly agreed to be " +
+        "contacted and has given their name and an email or phone number. It sends nothing and commits to nothing.",
+      parameters: {
+        type: "object",
+        properties: {
+          customerName: { type: "string", description: "The customer's name as they gave it." },
+          contact: { type: "string", description: "The email address or phone number the customer gave, exactly as given." },
+          tradeIn: {
+            type: "object",
+            description: "The customer's current car, if discussed. Include only details the customer gave or a tool returned.",
+            properties: {
+              year: { type: "integer" },
+              make: { type: "string" },
+              model: { type: "string" },
+              km: { type: "number" },
+              condition: { type: "string", enum: [...CONDITIONS] },
+              estimateLow: { type: "integer", description: "The low figure from estimate_trade_in, if it returned one." },
+              estimateHigh: { type: "integer", description: "The high figure from estimate_trade_in, if it returned one." },
+            },
+            additionalProperties: false,
+          },
+          carsOfInterest: {
+            type: "array",
+            items: { type: "string" },
+            description: "Stock numbers (e.g. 'STK-1001') from search_inventory results the customer is interested in.",
+          },
+          notes: { type: "string", description: "One or two sentences on what the customer wants, e.g. an in-person appraisal." },
+        },
+        required: ["customerName", "contact"],
+        additionalProperties: false,
+      },
+    },
+  },
 ];
 
-export const toolHandlers: Readonly<Record<string, ToolHandler>> = {
-  search_inventory: (args) => searchInventory(args),
-  estimate_trade_in: (args) => estimateTradeIn(args),
-  compute_budget: (args) => computeBudget(args),
+/** The tool implementations. Pass a leads file to keep one agent's leads apart (eval cases do this). */
+export function createToolHandlers(options: CreateLeadOptions = {}): Readonly<Record<string, ToolHandler>> {
+  return {
+    search_inventory: (args) => searchInventory(args),
+    estimate_trade_in: (args) => estimateTradeIn(args),
+    compute_budget: (args) => computeBudget(args),
+    create_lead: (args) => createLead(args, options),
+  };
+}
+
+export const toolHandlers = createToolHandlers();
+
+const PERSONAL_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  create_lead: ["customerName", "contact", "notes"],
 };
+
+/** Tool arguments safe for the step log: the customer's name, contact details and free-text notes are replaced. */
+export function redactToolArgs(name: string, args: unknown): unknown {
+  const fields = Object.hasOwn(PERSONAL_FIELDS, name) ? PERSONAL_FIELDS[name] : undefined;
+  if (!fields || !isPlainObject(args)) return args;
+  return Object.fromEntries(Object.entries(args).map(([key, value]) => [key, fields.includes(key) ? "[redacted]" : value]));
+}
 
 export type ParsedToolArguments = { ok: true; args: unknown } | { ok: false; error: ToolError };
 
@@ -148,5 +204,6 @@ export function summarizeToolResult(result: unknown): string {
   if (typeof result.equity === "number" && typeof result.spendingPower === "number") {
     return `equity ${result.equity}, spendingPower ${result.spendingPower}`;
   }
+  if (typeof result.leadId === "string") return `lead ${result.leadId} ${String(result.status)}`;
   return `fields: ${Object.keys(result).join(", ")}`;
 }
