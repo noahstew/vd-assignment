@@ -152,8 +152,7 @@ export function Demo({ server, visible }: { server: ReturnType<typeof useServerS
         <div>
           <h1>Try the trade-in assistant</h1>
           <p>
-            A portfolio demo of an AI assistant for a car dealership. It estimates what your car might be worth as a trade-in, shows
-            what you could afford, and finds matching cars. <strong>All cars, prices and trade-in history are synthetic.</strong>
+            Ask about a trade-in, your budget or the cars in stock. <strong>All cars, prices and trade-in history are synthetic.</strong>
           </p>
         </div>
         {messages.length > 0 && (

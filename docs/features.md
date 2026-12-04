@@ -313,7 +313,7 @@ Target: Render, as two services defined in one `render.yaml` blueprint.
 
 ### About (`/`)
 
-- **What this is:** a case study for "Part A: how I am currently using AI tools for building software". Built with Claude Code, with a link to the GitHub repo. A short section on the human's role (specs and rules, decisions, review gates, deploy checks) and Claude Code's role (implementation, tests, evals, logs).
+- **What this is:** what the assistant does, that it was built with Claude Code, and a link to the GitHub repo. No repeated labels ("case study", "Part A") in the page or navbar. A short section on the human's role (specs and rules, decisions, review gates, deploy checks) and Claude Code's role (implementation, tests, evals, logs).
 - **System overview:** browser → static React site → Express API → agent loop ↔ Together model, with tools reading JSON data. Core principle: the model decides, code does the math, a human approves anything binding.
 - **How the agent works:** the four tools, the order it uses them, the guardrails (reply check, tool preconditions, wrapped customer messages) and the evals.
 - **Model:** which model, how it was chosen (free, supports tool calling, verified with a live call) and the latency trade-off (D11). Changing the model only means changing an env var and rerunning the evals.

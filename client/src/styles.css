@@ -90,12 +90,6 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.brand-sub {
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
 .tabs {
   display: flex;
   gap: 0.25rem;
@@ -148,7 +142,6 @@ a:focus-visible {
   .navbar-inner {
     gap: 0.5rem;
   }
-  .brand-sub,
   .server-pill {
     display: none;
   }
@@ -425,13 +418,6 @@ button.example:not(:disabled):hover {
   background: var(--user);
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
-}
-
-.eyebrow {
-  margin: 0;
-  color: var(--accent);
-  font-weight: 600;
-  font-size: 0.9rem;
 }
 
 .lede {

@@ -310,14 +310,14 @@ export function Workflow() {
       <header>
         <h1>How it was built</h1>
         <p className="lede">
-          Nine features, built in order, one Claude Code session each. Every feature followed the same cycle: plan, tests first,
+          Nine features, built in order. Each followed the same cycle: plan, tests first,
           small commits, a review gate (tests, typecheck, evals, own diff review and a fresh reviewer subagent), then a build log
           entry and a tag. This page is generated from the repo itself: the build log, the decision log, git history and every saved
           eval run.
         </p>
         <p className="workflow-stats">
           {done}/{data.features.length} features done · {data.commits.length} commits · {data.decisions.length} decisions ·{" "}
-          {data.evalRuns.length} eval runs · generated {formatDate(data.generatedAt)} ·{" "}
+          {data.evalRuns.length} eval runs ·{" "}
           <ExternalLink href={data.repoUrl}>GitHub repo</ExternalLink>
         </p>
       </header>

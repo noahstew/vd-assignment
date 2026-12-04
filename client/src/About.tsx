@@ -53,12 +53,11 @@ export function About({ navigate }: { navigate: Navigate }) {
   return (
     <article className="about">
       <header className="hero">
-        <p className="eyebrow">Case study · Part A: how I am currently using AI tools for building software</p>
         <h1>A trade-in assistant for a car dealership</h1>
         <p className="lede">
           A chat assistant that helps a car shopper understand what their current car might be worth as a trade-in, what they could
           afford with it, and which cars in stock fit. It then hands the lead to a human salesperson. I built it with{" "}
-          <strong>Claude Code</strong> as my AI pair, and every step of the build is recorded and shown on the Workflow page.
+          <strong>Claude Code</strong>.
         </p>
         <div className="hero-actions">
           <PageLink to="demo" navigate={navigate} className="button-link">
@@ -86,8 +85,8 @@ export function About({ navigate }: { navigate: Navigate }) {
 
       <Section id="built" title="How it was built">
         <p>
-          The project was planned as a ~3-hour build where correctness, safety and a testable design matter more than features. It was
-          built in nine features, one Claude Code session each, with a written handoff between sessions.
+          A ~3-hour build where correctness, safety and a testable design came before features: nine features, one session each, with a
+          written handoff between sessions.
         </p>
         <div className="two-col">
           <div className="card">
@@ -205,8 +204,7 @@ export function About({ navigate }: { navigate: Navigate }) {
             so a reply can take a while. I kept it for cost and recorded that as a decision (D11).
           </li>
           <li>
-            <strong>Easy to swap:</strong> the model is one environment variable. Because every number comes from code and every
-            behaviour is covered by evals, changing the model means changing an env var and rerunning the evals.
+            <strong>Easy to swap:</strong> the model is one environment variable; switching means changing it and rerunning the evals.
           </li>
         </ul>
       </Section>
@@ -251,9 +249,8 @@ export function About({ navigate }: { navigate: Navigate }) {
             traces, and fixed error messages. CORS allows only this site's origin.
           </li>
           <li>
-            <strong>Prompt injection:</strong> customer text is wrapped and treated as data, and the history stays on the server so a
-            forged "assistant" turn can't be slipped in. The reply check blocks any dollar figure a tool didn't produce. Evals include a
-            pasted fake tool result and a role-change attempt.
+            <strong>Prompt injection:</strong> besides the agent's checks above, the history stays on the server so a forged
+            "assistant" turn can't be slipped in. Evals include a pasted fake tool result and a role-change attempt.
           </li>
           <li>
             <strong>Least power:</strong> tools can only read the datasets and append a pending lead. Nothing is sent to customers or
@@ -274,12 +271,11 @@ export function About({ navigate }: { navigate: Navigate }) {
           </li>
           <li>
             <strong>Not serverless:</strong> Vercel functions were rejected because their filesystem can't keep <code>leads.json</code>.
-            Even on Render, the free disk and the in-memory conversations reset on restart. That's acceptable for a demo; production
-            would use Postgres.
+            Even on Render, the free disk and the in-memory conversations reset on restart, which is acceptable for a demo.
           </li>
           <li>
-            <strong>Build history:</strong> the Workflow page reads <code>workflow.json</code>, which is generated locally from git and
-            the docs and then committed, because the host clones without full git history.
+            <strong>Build history:</strong> <code>workflow.json</code> is generated locally from git and the docs and committed, because
+            the host clones without full git history.
           </li>
         </ul>
       </Section>

@@ -37,7 +37,7 @@ export function App() {
       <nav className="navbar" aria-label="Main">
         <div className="navbar-inner">
           <PageLink to="about" navigate={navigate} className="brand">
-            Trade-in Agent <span className="brand-sub">case study</span>
+            Trade-in Agent
           </PageLink>
           <ul className="tabs">
             {TABS.map((tab) => (
