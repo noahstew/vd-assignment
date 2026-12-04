@@ -230,7 +230,7 @@ function EvalRunButtons({ runs }: { runs: WorkflowEvalRun[] }) {
             aria-expanded={run.id === openId}
             onClick={() => setOpenId(run.id === openId ? undefined : run.id)}
           >
-            {run.id.slice(11).replace("-", ":")} · <strong>{score(run)}</strong>
+            {formatDate(run.runAt)} · <strong>{score(run)}</strong>
           </button>
         ))}
       </div>
