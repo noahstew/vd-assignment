@@ -88,7 +88,8 @@ describe("createLead", () => {
     ["unknown field", { customerName: "Sam", contact: "a@b.co", offerAmount: 40000 }],
     ["notes too long", { customerName: "Sam", contact: "a@b.co", notes: "x".repeat(1001) }],
     ["bad trade-in condition", { customerName: "Sam", contact: "a@b.co", tradeIn: { condition: "mint" } }],
-    ["unknown trade-in field", { customerName: "Sam", contact: "a@b.co", tradeIn: { value: 50000 } }],
+    ["estimate low above high", { customerName: "Sam", contact: "a@b.co", tradeIn: { estimateLow: 12100, estimateHigh: 10100 } }],
+    ["unknown trade-in field",{ customerName: "Sam", contact: "a@b.co", tradeIn: { value: 50000 } }],
     ["carsOfInterest not an array", { customerName: "Sam", contact: "a@b.co", carsOfInterest: "STK-1001" }],
     ["not an object", "Jordan Lee"],
   ])("returns a ToolError for %s and writes nothing", async (_label, args) => {

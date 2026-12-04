@@ -31,6 +31,10 @@ export const createLeadArgsSchema = z
       })
       .partial()
       .strict()
+      .refine(
+        ({ estimateLow, estimateHigh }) => estimateLow === undefined || estimateHigh === undefined || estimateLow <= estimateHigh,
+        { message: "estimateLow must not be greater than estimateHigh", path: ["estimateLow"] },
+      )
       .optional(),
     carsOfInterest: z.array(z.string().trim().toUpperCase().min(1).max(20)).max(10).default([]),
     notes: z.string().trim().max(1000).optional(),
