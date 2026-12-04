@@ -1,4 +1,4 @@
-import type { WorkflowEvalRun } from "./workflowTypes";
+import type { WorkflowEvalRun } from "./workflowTypes.js";
 
 export interface ChartBox {
   width: number;
