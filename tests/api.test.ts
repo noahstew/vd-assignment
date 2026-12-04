@@ -2,6 +2,7 @@ import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createApp, MAX_MESSAGE_LENGTH, type AppOptions } from "../server/app.js";
+import { createSessionStore } from "../server/sessions.js";
 import type { Agent, ChatMessage } from "../server/types.js";
 
 const ORIGIN = "http://localhost:5173";
@@ -165,6 +166,34 @@ describe("POST /api/chat", () => {
     fail = false;
     await chat(base, { sessionId, message: "Retry" });
     expect(histories[2]?.map((m) => m.content)).toEqual(["First", "ok", "Retry"]);
+  });
+
+  it("fails a turn that passes the deadline and does not save it", async () => {
+    let calls = 0;
+    const histories: ChatMessage[][] = [];
+    const agent: Agent = (history) => {
+      histories.push([...history]);
+      calls++;
+      if (calls === 2) return new Promise((resolve) => setTimeout(() => resolve({ reply: "too late", toolCalls: [] }), 200));
+      return Promise.resolve({ reply: `reply ${calls}`, toolCalls: [] });
+    };
+    const base = await start({ agent, agentDeadlineMs: 50 });
+    const { sessionId } = await read(await chat(base, { message: "First" }));
+    expect((await chat(base, { sessionId, message: "Slow" })).status).toBe(502);
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    expect((await chat(base, { sessionId, message: "Retry" })).status).toBe(200);
+    expect(histories[2]?.map((m) => m.content)).toEqual(["First", "reply 1", "Retry"]);
+  });
+
+  it("creates no session when the first message fails", async () => {
+    const store = createSessionStore({ ttlMs: 60_000, maxSessions: 10 });
+    const create = vi.spyOn(store, "create");
+    const agent: Agent = async () => {
+      throw new Error("boom");
+    };
+    const base = await start({ agent, sessions: store });
+    expect((await chat(base, { message: "Hi" })).status).toBe(502);
+    expect(create).not.toHaveBeenCalled();
   });
 
   it("limits the number of user turns per session", async () => {

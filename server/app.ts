@@ -6,6 +6,7 @@ import type { Agent, ChatMessage } from "./types.js";
 
 export const MAX_MESSAGE_LENGTH = 1000;
 export const MAX_USER_TURNS = 20;
+const AGENT_DEADLINE_MS = 100_000;
 const SESSION_TTL_MS = 30 * 60 * 1000;
 const MAX_SESSIONS = 1000;
 const DEFAULT_RATE_LIMIT = { windowMs: 10 * 60 * 1000, limit: 30 };
@@ -17,6 +18,8 @@ export interface AppOptions {
   rateLimit?: { windowMs: number; limit: number };
   sessions?: SessionStore;
   maxUserTurns?: number;
+  /** How long one turn may take; kept under the client's 120 s request timeout. */
+  agentDeadlineMs?: number;
   log?: (entry: Record<string, unknown>) => void;
 }
 
@@ -30,6 +33,22 @@ type ErrorCode = "invalid_request" | "forbidden_origin" | "session_expired" | "s
 
 /** Every error response is a fixed, server-written message: never tool output or a stack trace. */
 const sendError = (res: Response, status: number, code: ErrorCode, error: string) => res.status(status).json({ error, code });
+
+class DeadlineExceeded extends Error {
+  override name = "DeadlineExceeded";
+}
+
+/**
+ * Fails the turn if the agent takes longer than the client will wait (D21). The agent keeps
+ * running in the background, but its reply is discarded and never saved to the history.
+ */
+function withDeadline<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new DeadlineExceeded()), ms);
+  });
+  return Promise.race([work, deadline]).finally(() => clearTimeout(timer));
+}
 
 /**
  * Error name and HTTP status only. Provider error messages can echo request details
@@ -58,7 +77,7 @@ function corsFor(clientOrigin: string): RequestHandler {
 }
 
 export function createApp(options: AppOptions) {
-  const { agent, clientOrigin, maxUserTurns = MAX_USER_TURNS } = options;
+  const { agent, clientOrigin, maxUserTurns = MAX_USER_TURNS, agentDeadlineMs = AGENT_DEADLINE_MS } = options;
   const log = options.log ?? ((entry) => console.log(JSON.stringify({ time: new Date().toISOString(), ...entry })));
   const sessions = options.sessions ?? createSessionStore({ ttlMs: SESSION_TTL_MS, maxSessions: MAX_SESSIONS });
   const limits = options.rateLimit ?? DEFAULT_RATE_LIMIT;
@@ -87,19 +106,22 @@ export function createApp(options: AppOptions) {
       if (!parsed.success) return sendError(res, 400, "invalid_request", parsed.error.issues[0]?.message ?? "Invalid request.");
       const { sessionId, message } = parsed.data;
 
-      const session = sessionId === undefined ? sessions.create() : sessions.get(sessionId);
-      if (!session) return sendError(res, 410, "session_expired", "This conversation has expired. Please start a new one.");
-      if (session.busy) return sendError(res, 409, "session_busy", "Please wait for the current reply before sending another message.");
-      if (session.history.filter((m) => m.role === "user").length >= maxUserTurns) {
+      const existing = sessionId === undefined ? undefined : sessions.get(sessionId);
+      if (sessionId !== undefined && !existing) return sendError(res, 410, "session_expired", "This conversation has expired. Please start a new one.");
+      if (existing?.busy) return sendError(res, 409, "session_busy", "Please wait for the current reply before sending another message.");
+      const history = existing?.history ?? [];
+      if (history.filter((m) => m.role === "user").length >= maxUserTurns) {
         return sendError(res, 429, "turn_limit", "This conversation has reached its message limit. Please start a new one.");
       }
 
       const userMessage: ChatMessage = { role: "user", content: message };
       const started = performance.now();
-      session.busy = true;
+      if (existing) existing.busy = true;
       try {
-        const { reply } = await agent([...session.history, userMessage]);
-        // Saved only on success, so a failed turn can be retried without a dangling question.
+        const { reply } = await withDeadline(agent([...history, userMessage]), agentDeadlineMs);
+        // Saved only on success, so a failed turn can be retried without a dangling question,
+        // and a first message that fails leaves no empty session behind.
+        const session = existing ?? sessions.create();
         session.history.push(userMessage, { role: "assistant", content: reply });
         log({ event: "chat_turn", status: 200, latencyMs: Math.round(performance.now() - started) });
         return res.json({ sessionId: session.id, reply });
@@ -107,7 +129,7 @@ export function createApp(options: AppOptions) {
         log({ event: "chat_error", ...describeError(error), latencyMs: Math.round(performance.now() - started) });
         return sendError(res, 502, "agent_failed", "Sorry, something went wrong on our side. Please try again.");
       } finally {
-        session.busy = false;
+        if (existing) existing.busy = false;
       }
     },
   );
