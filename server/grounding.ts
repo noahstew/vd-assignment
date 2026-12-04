@@ -29,6 +29,17 @@ export function numbersIn(value: unknown, into = new Set<number>()): Set<number>
   return into;
 }
 
+// Tool args come from the model (and often the customer), so only the dollar fields a reply is meant to echo count.
+// km, year and limit are not money, and create_lead's estimateLow/High are the model's own copy of an estimate.
+const MONEY_ARGS = ["cashBudget", "loanOwing", "tradeInValue", "maxPrice"] as const;
+
+/** The dollar-valued arguments of a tool call that a reply may quote back ("your $25,000 budget"). */
+export function moneyArgs(args: unknown): number[] {
+  if (args === null || typeof args !== "object") return [];
+  const record = args as Record<string, unknown>;
+  return MONEY_ARGS.flatMap((key) => (typeof record[key] === "number" ? [Math.abs(record[key])] : []));
+}
+
 /** Amounts in the reply that are not in the grounded set. $0 is always allowed ("nothing owing"). */
 export function ungroundedAmounts(reply: string, grounded: ReadonlySet<number>): number[] {
   return [...new Set(dollarAmounts(reply))].filter((amount) => amount !== 0 && !grounded.has(amount));

@@ -6,7 +6,7 @@ import type {
   ChatCompletionMessageParam,
   ChatCompletionMessageToolCall,
 } from "openai/resources/chat/completions";
-import { bannedWordingIn, dollarAmounts, numbersIn, ungroundedAmounts } from "./grounding.js";
+import { bannedWordingIn, dollarAmounts, moneyArgs, numbersIn, ungroundedAmounts } from "./grounding.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
 import { checkToolPreconditions } from "./tools/preconditions.js";
 import {
@@ -187,7 +187,7 @@ export function createAgent(options: AgentOptions): Agent {
         const toolStarted = performance.now();
         const record = await executeToolCall(call, tools, toolCalls);
         toolCalls.push(record);
-        numbersIn(record.args, grounded);
+        moneyArgs(record.args).forEach((amount) => grounded.add(amount));
         numbersIn(record.result, grounded);
         log({ event: "tool_call", tool: record.name, args: redactToolArgs(record.name, record.args), result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
         // JSON.stringify(undefined) is undefined, which the API rejects as tool message content.

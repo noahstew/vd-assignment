@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bannedWordingIn, dollarAmounts, numbersIn, ungroundedAmounts } from "../server/grounding.js";
+import { bannedWordingIn, dollarAmounts, moneyArgs, numbersIn, ungroundedAmounts } from "../server/grounding.js";
 
 describe("bannedWordingIn", () => {
   it("finds offer and guarantee in any form, even in a negation", () => {
@@ -33,6 +33,15 @@ describe("numbersIn", () => {
   it("collects nested numbers as absolute values", () => {
     const found = numbersIn({ equity: -7200, cars: [{ price: 15995, year: 2017 }], note: "text" });
     expect([...found].sort((a, b) => a - b)).toEqual([2017, 7200, 15995]);
+  });
+});
+
+describe("moneyArgs", () => {
+  it("keeps only dollar-valued arguments", () => {
+    expect(moneyArgs({ cashBudget: 25000, loanOwing: 0, tradeInValue: 11200, maxPrice: 20000 })).toEqual([25000, 0, 11200, 20000]);
+    expect(moneyArgs({ year: 2018, km: 92000, limit: 5, tradeIn: { estimateLow: 30000 } })).toEqual([]);
+    expect(moneyArgs({ maxPrice: "20000" })).toEqual([]);
+    expect(moneyArgs(null)).toEqual([]);
   });
 });
 
