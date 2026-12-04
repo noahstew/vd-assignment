@@ -5,8 +5,8 @@ import { evalCasesSchema } from "../evals/caseSchema.js";
 const cases = evalCasesSchema.parse(JSON.parse(readFileSync("evals/cases.json", "utf8")));
 
 describe("evals/cases.json", () => {
-  it("has the 10 cases from docs/features.md with unique ids 1-10", () => {
-    expect(cases.map((c) => c.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it("has the 10 cases from docs/features.md and the 10 F7 cases, with unique ids 1-20", () => {
+    expect(cases.map((c) => c.id)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
   });
 
   it("only uses regex patterns that compile", () => {
