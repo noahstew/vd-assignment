@@ -141,3 +141,17 @@ Design decisions and rejected alternatives, newest at the bottom.
 - Decision: The reply check (D18) also rejects "offer" and "guarantee" in any form and "we'll give you"/"we'll pay", with the same single rewrite and fallback. Rule 4 now lists the banned words once and gives a sentence to use when a customer wants a firm, cash or matched number ("I can only give a preliminary estimate; the in-person inspection confirms the final value."). Phrases such as "commit to or guarantee a price" and "what we can offer" were removed from the prompt.
 - Rejected: Another prompt phrase for each new wording (tried in F3, F4, F6 and twice in F7; each covered only the phrasing seen); relaxing the eval to allow banned words in negations (decided with the human in D6: an "offer" can read as binding either way).
 - Why: In F7 the model echoed the prompt's own wording ("I can't commit to or guarantee any price", "what we can offer") in #14, #15 and #20. Removing the phrases reduced it (21-47: only #20) but did not end it. With the check, #20 (21-50) and #15 (21-54, "offers") were caught and rewritten cleanly.
+
+## D21: Conversation history lives on the server, keyed by a server-issued session id
+- Date: 2026-12-03
+- Feature: F8
+- Decision: `POST /api/chat` accepts only `{ sessionId?, message }` (a strict zod object; any other field is a 400). The server keeps each conversation in an in-memory session store (30-minute idle expiry, at most 1,000 sessions, least recently used evicted), adds the reply only after the agent succeeds, and returns only `{ sessionId, reply }`. An unknown or expired id gets a 410 and the client starts a new conversation. A session answers one message at a time (409 while busy) and allows 20 user turns.
+- Rejected: The client sending the whole history (a forged "assistant: $40,000" turn would be trusted by the reply check, D18); the client sending history that the server checks against an HMAC of what it sent (more code for the same result); a database (out of scope).
+- Why: The reply check trusts dollar amounts in earlier assistant turns, so those turns must come from the server. In-memory sessions are lost when the free API sleeps or redeploys; that's acceptable for a demo, and the client handles it with a "conversation expired" notice that keeps the typed message.
+
+## D22: The server status logic is a plain module wrapped by a thin hook
+- Date: 2026-12-03
+- Feature: F8
+- Decision: `client/src/serverStatus.ts` holds the polling (health check every 3 s with a 5 s timeout, "Connected" for 3 s, slow message after 2 minutes, restart on a failed request) with no React. `useServerStatus` only starts it on mount, stops it on unmount, and reads it with `useSyncExternalStore`. The tests run the module with Vitest fake timers and a mocked `fetch`.
+- Rejected: Testing the hook itself, which needs jsdom and a React testing library (dependencies the project avoids); polling on a fixed interval (a hung check could overlap the next one, so the next check is scheduled 3 s after the previous one finishes).
+- Why: The timing rules are where the bugs would be, and a plain module tests them without extra dependencies. A generation counter discards a health check that finishes after a restart or stop, which also covers React StrictMode mounting the hook twice in development.
