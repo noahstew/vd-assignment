@@ -92,3 +92,10 @@ Design decisions and rejected alternatives, newest at the bottom.
 - Decision: After eval 2026-12-03T20-53, cases 6 and 10 failed only because the model closed with "set up an appraisal to get a firm offer". The estimate_trade_in prompt section now gives a closing sentence ("set up an in-person appraisal to confirm the final value") and forbids calling the appraisal's outcome an offer, quote or firm price.
 - Rejected: Allowing "offer" when it refers to the dealership's later in-person figure; filtering the word out of replies in code.
 - Why: D6 bans "offer" in every form because a customer reads "firm offer" as a commitment. Giving the model a concrete replacement sentence works better than only listing banned words, which it already had in rule 4.
+
+## D14: Budget uses the estimate's median, in whole dollars, with negative equity kept
+- Date: 2026-12-03
+- Feature: F5
+- Decision: compute_budget takes tradeInValue = the estimate_trade_in median, and the reply says so. All amounts are whole-dollar integers (0 to 10,000,000), loanOwing defaults to 0, and equity and spendingPower are returned unclamped, even below zero. The prompt makes the model pass spendingPower unchanged as search_inventory's maxPrice, and skip the search when spendingPower is 0 or less.
+- Rejected: Using the low end (more cautious, but it understates the customer's budget and departs from the F5 spec and the eval cases); budgeting a range (low to high), which doubles the figures the model has to quote; accepting cents and rounding the result, which makes exact checks (the eval's budgetMath) depend on float behaviour; clamping negative equity to 0, which hides the problem the customer most needs to hear.
+- Why: The median is the single best figure, and the reply already states the range and that inspection decides the final value. Integer inputs keep the math exact, and the median is always a multiple of $100. A non-positive spending power would also fail search_inventory's positive maxPrice check, so the prompt sends that case to a salesperson instead of searching.
