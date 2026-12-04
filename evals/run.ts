@@ -1,5 +1,6 @@
 // Runs every case in evals/cases.json through the agent, checks its assertions in code,
 // prints a score table and saves the run to evals/results/<timestamp>.json.
+import "dotenv/config";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -20,8 +21,9 @@ interface AgentUnderTest {
 
 async function loadAgent(): Promise<AgentUnderTest> {
   // Imported after LEADS_FILE is set, so an agent that reads it at load time sees the eval file.
-  const { stubAgent } = await import("./stubAgent.js");
-  return { label: "stub", agent: stubAgent };
+  const { createTogetherAgent } = await import("../server/agent.js");
+  // temperature 0 so runs are as repeatable as the model allows (features.md F3).
+  return { label: process.env.TOGETHER_MODEL ?? "unknown model", agent: createTogetherAgent({ temperature: 0 }) };
 }
 
 function readLeads(): unknown[] {
