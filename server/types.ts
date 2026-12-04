@@ -69,9 +69,10 @@ export type AgentLogEntry =
       latencyMs: number;
     }
   | { event: "tool_call"; tool: string; args: unknown; result: string; latencyMs: number }
+  | { event: "ungrounded_reply"; amounts: number[]; retried: boolean }
   | {
       event: "turn_end";
-      outcome: "reply" | "tool_limit" | "empty_reply";
+      outcome: "reply" | "tool_limit" | "empty_reply" | "ungrounded_reply";
       toolCalls: number;
       promptTokens: number;
       completionTokens: number;

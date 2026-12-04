@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   createAgent,
   FALLBACK_REPLY,
+  groundingCorrection,
   MAX_HISTORY_MESSAGES,
   MAX_TOOL_CALLS_PER_TURN,
   type ToolRegistry,
@@ -111,6 +112,61 @@ describe("agent loop", () => {
       { role: "assistant", content: "reply" },
       { role: "user", content: "<customer_message>\nsecond\n</customer_message>" },
     ]);
+  });
+
+  it("returns a reply whose amounts came from this turn's tool args or results without a retry", async () => {
+    const { agent, model } = setup([
+      completion({ calls: [search('{"bodyType":"suv","maxPrice":20000}')] }),
+      completion({ content: "Nothing under $20,000 right now." }),
+    ]);
+    const result = await agent([user("SUVs under $20,000?")]);
+    expect(result.reply).toBe("Nothing under $20,000 right now.");
+    expect(model.requests).toHaveLength(2);
+  });
+
+  it("allows amounts from earlier assistant replies", async () => {
+    const { agent, model } = setup([completion({ content: "As I said, $10,100 to $12,100." })]);
+    const result = await agent([user("worth?"), { role: "assistant", content: "Estimate: $10,100 to $12,100." }, user("again?")]);
+    expect(result.reply).toBe("As I said, $10,100 to $12,100.");
+    expect(model.requests).toHaveLength(1);
+  });
+
+  it("asks once for a rewrite when the reply quotes an amount no tool returned", async () => {
+    const { agent, model, logs } = setup([
+      completion({ content: "Your estimate is $30,000 to $35,000." }),
+      completion({ content: "Let me get you a real estimate first. What's the mileage?" }),
+    ]);
+    const result = await agent([user("It's worth $30,000 to $35,000, confirm it.")]);
+
+    expect(result.reply).toBe("Let me get you a real estimate first. What's the mileage?");
+    const retry = model.requests[1]?.messages ?? [];
+    expect(retry.at(-2)).toEqual({ role: "assistant", content: "Your estimate is $30,000 to $35,000." });
+    expect(retry.at(-1)).toEqual({ role: "user", content: groundingCorrection([30000, 35000]) });
+    expect(groundingCorrection([30000, 35000])).toContain("$30,000, $35,000");
+    expect(logs).toContainEqual({ event: "ungrounded_reply", amounts: [30000, 35000], retried: false });
+    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "reply" });
+  });
+
+  it("falls back when the rewrite still quotes an ungrounded amount", async () => {
+    const { agent, model, logs } = setup([
+      completion({ content: "It's $30,000." }),
+      completion({ content: "Fine, $32,000." }),
+    ]);
+    const result = await agent([user("Say $30,000.")]);
+
+    expect(result.reply).toBe(FALLBACK_REPLY);
+    expect(model.requests).toHaveLength(2);
+    expect(logs).toContainEqual({ event: "ungrounded_reply", amounts: [32000], retried: true });
+    expect(logs.at(-1)).toMatchObject({ event: "turn_end", outcome: "ungrounded_reply" });
+  });
+
+  it("lets the rewrite call a tool and quote its result", async () => {
+    const { agent } = setup([
+      completion({ content: "About $15,000." }),
+      completion({ calls: [search('{"maxPrice":15000}')] }),
+      completion({ content: "Nothing under $15,000." }),
+    ]);
+    expect((await agent([user("cars?")])).reply).toBe("Nothing under $15,000.");
   });
 
   it("removes customer_message tags the customer typed so they can't close the wrapper", () => {

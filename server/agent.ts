@@ -6,6 +6,7 @@ import type {
   ChatCompletionMessageParam,
   ChatCompletionMessageToolCall,
 } from "openai/resources/chat/completions";
+import { dollarAmounts, numbersIn, ungroundedAmounts } from "./grounding.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
 import {
   createToolHandlers,
@@ -65,6 +66,12 @@ export const wrapCustomerMessage = (content: string) =>
 const toModelMessage = ({ role, content }: ChatMessage): ChatCompletionMessageParam =>
   role === "user" ? { role, content: wrapCustomerMessage(content) } : { role, content };
 
+/** Sent outside the customer tags, so the model can tell it comes from the app, not the customer (D18). */
+export function groundingCorrection(amounts: readonly number[]): string {
+  const listed = amounts.map((amount) => `$${amount.toLocaleString("en-US")}`).join(", ");
+  return `Automated check (not from the customer): your reply quoted ${listed}, which no tool returned. Every dollar figure must come from a tool result. Rewrite the reply without those figures, calling a tool first if you need one (for a trade-in value, call estimate_trade_in). Do not mention this check.`;
+}
+
 // Some reasoning models put their chain of thought inside the content; the customer must never see it.
 const THINK_BLOCK = /<think>[\s\S]*?<\/think>/gi;
 const cleanReply = (content: string | null | undefined) => (content ?? "").replace(THINK_BLOCK, "").trim();
@@ -89,20 +96,21 @@ export function createAgent(options: AgentOptions): Agent {
 
   return async (history) => {
     const turnStarted = performance.now();
-    const messages: ChatCompletionMessageParam[] = [
-      { role: "system", content: SYSTEM_PROMPT },
-      ...trimHistory(history).map(toModelMessage),
-    ];
+    const recent = trimHistory(history);
+    const messages: ChatCompletionMessageParam[] = [{ role: "system", content: SYSTEM_PROMPT }, ...recent.map(toModelMessage)];
     const toolCalls: ToolCallRecord[] = [];
+    // Figures the reply may quote: earlier replies (checked when they were sent) plus this turn's tool args and results.
+    const grounded = new Set(recent.flatMap((m) => (m.role === "assistant" ? dollarAmounts(m.content) : [])));
+    let corrected = false;
     let promptTokens = 0;
     let completionTokens = 0;
 
-    const finish = (reply: string, outcome: "reply" | "tool_limit" | "empty_reply") => {
+    const finish = (reply: string, outcome: "reply" | "tool_limit" | "empty_reply" | "ungrounded_reply") => {
       log({ event: "turn_end", outcome, toolCalls: toolCalls.length, promptTokens, completionTokens, latencyMs: elapsed(turnStarted) });
       return { reply, toolCalls };
     };
 
-    // Terminates: every round either returns or runs at least one tool, and tool calls are capped.
+    // Terminates: every round returns, runs at least one tool (capped) or sends the one grounding correction.
     for (let round = 1; ; round++) {
       const callStarted = performance.now();
       const response = await options.complete({
@@ -127,7 +135,15 @@ export function createAgent(options: AgentOptions): Agent {
 
       if (requested.length === 0) {
         const reply = cleanReply(choice?.message.content);
-        return reply ? finish(reply, "reply") : finish(FALLBACK_REPLY, "empty_reply");
+        if (!reply) return finish(FALLBACK_REPLY, "empty_reply");
+        const ungrounded = ungroundedAmounts(reply, grounded);
+        if (ungrounded.length === 0) return finish(reply, "reply");
+        log({ event: "ungrounded_reply", amounts: ungrounded, retried: corrected });
+        if (corrected) return finish(FALLBACK_REPLY, "ungrounded_reply");
+        // One chance to rewrite; the rejected reply never reaches the customer.
+        corrected = true;
+        messages.push({ role: "assistant", content: reply }, { role: "user", content: groundingCorrection(ungrounded) });
+        continue;
       }
 
       messages.push({ role: "assistant", content: choice?.message.content ?? null, tool_calls: requested });
@@ -136,6 +152,8 @@ export function createAgent(options: AgentOptions): Agent {
         const toolStarted = performance.now();
         const record = await executeToolCall(call, tools);
         toolCalls.push(record);
+        numbersIn(record.args, grounded);
+        numbersIn(record.result, grounded);
         log({ event: "tool_call", tool: record.name, args: redactToolArgs(record.name, record.args), result: summarizeToolResult(record.result), latencyMs: elapsed(toolStarted) });
         // JSON.stringify(undefined) is undefined, which the API rejects as tool message content.
         messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(record.result) ?? "null" });
