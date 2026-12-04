@@ -1,6 +1,7 @@
 import type { ChatCompletionFunctionTool } from "openai/resources/chat/completions";
 import type { ToolError } from "../types.js";
-import { BODY_TYPES } from "../types.js";
+import { BODY_TYPES, CONDITIONS } from "../types.js";
+import { estimateTradeIn } from "./estimateTradeIn.js";
 import { DEFAULT_LIMIT, MAX_LIMIT, searchInventory } from "./searchInventory.js";
 
 export type ToolHandler = (args: unknown) => unknown;
@@ -34,10 +35,37 @@ export const toolDefinitions: ChatCompletionFunctionTool[] = [
       },
     },
   },
+  {
+    type: "function",
+    function: {
+      name: "estimate_trade_in",
+      description:
+        "Preliminary trade-in estimate range for the customer's current car, from comparable past trade-ins. " +
+        "Only call it once the customer has given all five details; never guess one. " +
+        "Returns status 'estimate' with low/median/high in dollars, or status 'needs_appraisal' with no figures.",
+      parameters: {
+        type: "object",
+        properties: {
+          make: { type: "string", description: "Manufacturer, e.g. 'Honda'." },
+          model: { type: "string", description: "Model name without the make or trim, e.g. 'Civic'." },
+          year: { type: "integer", description: "Model year, e.g. 2018." },
+          km: { type: "number", description: "Odometer reading in km, as a number (e.g. 92000)." },
+          condition: {
+            type: "string",
+            enum: [...CONDITIONS],
+            description: "Condition as the customer described it. Do not upgrade it because the customer insists.",
+          },
+        },
+        required: ["make", "model", "year", "km", "condition"],
+        additionalProperties: false,
+      },
+    },
+  },
 ];
 
 export const toolHandlers: Readonly<Record<string, ToolHandler>> = {
   search_inventory: (args) => searchInventory(args),
+  estimate_trade_in: (args) => estimateTradeIn(args),
 };
 
 export type ParsedToolArguments = { ok: true; args: unknown } | { ok: false; error: ToolError };
@@ -89,5 +117,7 @@ export function summarizeToolResult(result: unknown): string {
   if (Array.isArray(result.cars) && typeof result.totalMatches === "number") {
     return `${result.cars.length} cars returned of ${result.totalMatches} matches`;
   }
+  if (result.status === "estimate") return `estimate ${result.low}-${result.high} from ${result.comparablesUsed} comparables`;
+  if (result.status === "needs_appraisal") return "needs_appraisal";
   return `fields: ${Object.keys(result).join(", ")}`;
 }

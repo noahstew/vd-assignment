@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { estimateTradeInArgsSchema } from "../server/tools/estimateTradeIn.js";
 import { searchInventoryArgsSchema } from "../server/tools/searchInventory.js";
 import { parseToolArguments, runTool, summarizeToolResult, toolDefinitions } from "../server/tools/index.js";
 
@@ -11,6 +12,19 @@ describe("toolDefinitions", () => {
     const definition = toolDefinitions.find((tool) => tool.function.name === "search_inventory");
     const parameters = definition?.function.parameters as { properties: Record<string, unknown>; additionalProperties: boolean };
     expect(Object.keys(parameters.properties).sort()).toEqual(Object.keys(searchInventoryArgsSchema.shape).sort());
+    expect(parameters.additionalProperties).toBe(false);
+  });
+
+  it("describes exactly the fields the estimate_trade_in validator accepts, all required", () => {
+    const definition = toolDefinitions.find((tool) => tool.function.name === "estimate_trade_in");
+    const parameters = definition?.function.parameters as {
+      properties: Record<string, unknown>;
+      required: string[];
+      additionalProperties: boolean;
+    };
+    const fields = Object.keys(estimateTradeInArgsSchema.shape).sort();
+    expect(Object.keys(parameters.properties).sort()).toEqual(fields);
+    expect([...parameters.required].sort()).toEqual(fields);
     expect(parameters.additionalProperties).toBe(false);
   });
 });
@@ -40,6 +54,11 @@ describe("runTool", () => {
     expect(result).toEqual({ cars: [], totalMatches: 0 });
   });
 
+  it("runs estimate_trade_in against the real trade-ins", () => {
+    const result = runTool("estimate_trade_in", { make: "Mazda", model: "MX-5", year: 2019, km: 40000, condition: "excellent" });
+    expect(result).toMatchObject({ status: "needs_appraisal" });
+  });
+
   it("treats top-level null arguments as omitted", () => {
     const withNulls = runTool("search_inventory", { bodyType: "suv", make: null, maxPrice: null });
     const without = runTool("search_inventory", { bodyType: "suv" });
@@ -49,7 +68,7 @@ describe("runTool", () => {
   it("returns a ToolError for an unknown tool", () => {
     expect(runTool("delete_inventory", {})).toEqual({
       error: "Unknown tool: delete_inventory",
-      details: ["Available tools: search_inventory"],
+      details: ["Available tools: search_inventory, estimate_trade_in"],
     });
   });
 
@@ -72,6 +91,16 @@ describe("summarizeToolResult", () => {
     expect(summarizeToolResult({ error: "Invalid search_inventory arguments", details: ["x"] })).toBe(
       "error: Invalid search_inventory arguments",
     );
+  });
+
+  it("summarises an estimate by its range", () => {
+    expect(summarizeToolResult({ status: "estimate", low: 10100, median: 11200, high: 12100, comparablesUsed: 12 })).toBe(
+      "estimate 10100-12100 from 12 comparables",
+    );
+  });
+
+  it("summarises needs_appraisal", () => {
+    expect(summarizeToolResult({ status: "needs_appraisal", reason: "x" })).toBe("needs_appraisal");
   });
 
   it("falls back to the result's keys", () => {
