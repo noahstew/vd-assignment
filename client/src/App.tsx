@@ -16,6 +16,11 @@ interface Message {
   content: string;
 }
 
+/** Renders the model's **bold** as <strong>; everything else stays plain text (never parsed as HTML). */
+function withBold(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, index) => (index % 2 === 1 ? <strong key={index}>{part}</strong> : part));
+}
+
 function ServerBanner({ phase, elapsedSeconds, slow }: ServerStatus) {
   // The live region is always rendered so screen readers announce each change, including the first.
   return (
@@ -138,7 +143,7 @@ export function App() {
         {messages.map((message, index) => (
           <div key={index} className={`message message-${message.role}`}>
             <span className="visually-hidden">{message.role === "user" ? "You:" : "Assistant:"}</span>
-            {message.content}
+            {message.role === "assistant" ? withBold(message.content) : message.content}
           </div>
         ))}
         {sending && (
